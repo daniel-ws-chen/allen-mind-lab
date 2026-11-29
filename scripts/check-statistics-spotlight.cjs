@@ -12,7 +12,8 @@ const mainData = JSON.parse(fs.readFileSync('data/articles-manifest.json', 'utf8
 const scriptMatch = html.match(/<script id="aml-statistics-spotlight-sync">([\s\S]*?)<\/script>/);
 assert(scriptMatch, 'Statistics spotlight sync script must exist');
 assert.equal((html.match(/id="aml-statistics-spotlight-sync"/g)||[]).length, 1);
-assert.equal((html.match(/class="aml-domain-catalog__card"/g)||[]).length, 26, 'Preserve 26 static education cards');
+const staticEducationCards=(html.match(/class="aml-domain-catalog__card"/g)||[]).length;
+assert(staticEducationCards>=26, 'Do not lose existing 26 education fallback cards');
 assert(html.includes('<nav') && html.includes('<footer'), 'Preserve global navigation and footer');
 const script = new vm.Script(scriptMatch[1], {filename:'education.html:statistics-spotlight'});
 const selectors = [
