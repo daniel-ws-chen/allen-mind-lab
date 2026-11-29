@@ -950,14 +950,22 @@
 }
 /* ===== /AML 2.0 Navigation v1.1 ===== */
 
-/* AML 2.0 Content Display System v1.0 */
-/* Curated reading: one full-width poster per row; preserve the whole artwork. */
-body .aml-curated-grid{grid-template-columns:1fr;gap:34px}
-body .aml-curated-card{grid-template-columns:1fr;min-height:0}
-body .aml-curated-card__media{min-height:0;background:#f5f2ec}
-body .aml-curated-card__media img{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
-body .aml-curated-card__body{padding:24px 28px 28px}
-body .aml-curated-card__go{margin-top:16px}
+/* AML 2.0 Content Display System v1.1 — shared, compact curated reading in six topic halls. */
+/* Preserve poster artwork inside fixed-height previews without enlarging cards. */
+body .aml-curated-reading .aml-curated-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+body .aml-curated-reading .aml-curated-card{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:20px}
+body .aml-curated-reading .aml-curated-card__media{flex:0 0 220px;height:220px;min-height:0;overflow:hidden;background:#f5f2ec;display:flex;align-items:center;justify-content:center}
+body .aml-curated-reading .aml-curated-card__media img{display:block;width:100%;height:100%;min-height:0;max-height:220px;aspect-ratio:auto;object-fit:contain}
+body .aml-curated-reading .aml-curated-card__body{flex:1;padding:22px 24px 24px}
+body .aml-curated-reading .aml-curated-card h3{margin:9px 0;font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.45}
+body .aml-curated-reading .aml-curated-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+body .aml-curated-reading .aml-curated-card__go{margin-top:auto;padding-top:14px}
+@media(max-width:760px){
+ body .aml-curated-reading .aml-curated-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ body .aml-curated-reading .aml-curated-card__media{flex-basis:180px;height:180px}
+ body .aml-curated-reading .aml-curated-card__media img{max-height:180px}
+ body .aml-curated-reading .aml-curated-card__body{padding:20px}
+}
 /* Domain libraries: compact chronological index instead of card wall. */
 body .aml-domain-catalog__grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #e4dccf}
 body .aml-domain-catalog__card{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);column-gap:28px;row-gap:6px;align-items:start;background:transparent;border:0;border-bottom:1px solid #e4dccf;border-radius:0;box-shadow:none;padding:20px 6px;transform:none}
