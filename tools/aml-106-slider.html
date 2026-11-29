@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AML 第106篇｜誰被問到？統計滑桿實驗室</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#18324d;background:#f8fbff;font-size:16px}
+*{box-sizing:border-box}body{margin:0}.aml106{max-width:1040px;margin:0 auto;padding:clamp(14px,3vw,30px)}.shell{background:#fff;border:1px solid #cbddeb;border-radius:22px;box-shadow:0 10px 36px rgba(13,58,96,.08);overflow:hidden}.top{background:#09294d;color:#fff;padding:24px clamp(18px,4vw,34px)}.kicker{font-size:.78rem;letter-spacing:.09em;color:#ffdb80;font-weight:800}.top h1{font-size:clamp(1.42rem,3.5vw,2.1rem);line-height:1.4;margin:.4rem 0}.top p{line-height:1.7;margin:.4rem 0;color:#e0ebf5}.content{padding:clamp(16px,3vw,30px)}.stages{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.stages button{border:1px solid #a9c5da;background:#f4f9fd;border-radius:100px;padding:10px 15px;color:#254c70;font-weight:750;cursor:pointer}.stages button[aria-current="step"]{background:#125a89;color:#fff;border-color:#125a89}.stages button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e6a52d;outline-offset:3px}.note{border-left:4px solid #eab44e;background:#fff8e8;padding:12px 16px;margin:16px 0;border-radius:0 10px 10px 0;line-height:1.7}.scenario{font-size:.94rem;color:#365268;margin:0 0 14px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.control{border:1px solid #d9e5ef;border-radius:14px;padding:16px;background:#fbfdff}.control label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:750;line-height:1.55}.value{font-variant-numeric:tabular-nums;color:#0e5f96;font-size:1.25rem;white-space:nowrap}input[type=range]{width:100%;accent-color:#126da1;margin:14px 0 8px;min-height:24px;cursor:pointer}.bounds{display:flex;justify-content:space-between;color:#64798b;font-size:.76rem}.help{color:#516779;font-size:.86rem;line-height:1.6;margin:6px 0 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.result{border:1px solid #d5e2ed;border-radius:14px;padding:14px;min-width:0}.result[hidden]{display:none}.result h2{font-size:.93rem;margin:0 0 6px;color:#38556d}.result .pair{display:flex;justify-content:space-between;font-size:1.17rem;font-weight:800;font-variant-numeric:tabular-nums}.bar{display:flex;height:16px;width:100%;border-radius:50px;overflow:hidden;background:#e0a458;margin:12px 0}.bar .a{background:#1678b2;height:100%;width:50%;transition:width .1s linear}.legend{display:flex;gap:18px;font-size:.81rem;color:#516779;flex-wrap:wrap}.swatch{width:11px;height:11px;display:inline-block;border-radius:2px;margin-right:5px}.insight{background:#eef7fd;border:1px solid #b9d8ec;border-radius:14px;padding:18px;margin:18px 0 0}.insight strong{display:block;font-size:1.1rem;margin-bottom:6px}.insight p{margin:.25rem 0;line-height:1.7}.challenge{margin-top:16px;padding:13px 16px;background:#fff8e5;border:1px solid #f1d692;border-radius:12px;line-height:1.7}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.nav button{background:#115b90;color:white;border:0;border-radius:10px;font-weight:750;padding:11px 18px;cursor:pointer}.nav button.secondary{color:#115b90;background:#e8f1f8}.nav button:disabled{opacity:.4;cursor:not-allowed}.foot{font-size:.79rem;color:#566e83;line-height:1.7;margin-top:18px;border-top:1px solid #dfe9f1;padding-top:14px}.small{font-size:.85rem;color:#536b80}.hidden{display:none!important}@media(max-width:720px){.columns,.cards{grid-template-columns:1fr}.result{padding:12px}.top{padding:20px}.stages button{font-size:.83rem;padding:9px 10px}.content{padding:16px}}@media(prefers-reduced-motion:reduce){.bar .a{transition:none}}
+</style>
+</head>
+<body>
+<main class="aml106">
+<section class="shell" aria-label="AML 第106篇統計學滑桿實驗室">
+<header class="top"><div class="kicker">ALLEN MIND LAB · 說故事學統計</div><h1>問了一千個人，卻沒問對人？</h1><p>三關互動遊戲：改變誰被問到、誰有投票權、誰真的去投票，觀察同一組群體支持率如何得到不同的整體結果。</p></header>
+<div class="content">
+<nav class="stages" aria-label="實驗關卡"><button type="button" data-stage="1" aria-current="step">第一關 · 樣本</button><button type="button" data-stage="2">第二關 · 母體</button><button type="button" data-stage="3">第三關 · 投票率</button></nav>
+<p class="scenario">虛構數學市：青年群體支持甲 65%、乙 35%；長者群體支持甲 35%、乙 65%。這些比例只是教學數字，與任何真實選情或年齡群體無關。</p>
+<div class="columns">
+<div class="control" id="control-sample"><label for="sample">民調樣本中的青年占比 <output class="value" id="sample-out" for="sample">65%</output></label><input id="sample" type="range" min="10" max="90" step="1" value="65" aria-describedby="sample-help"><div class="bounds"><span>10%</span><span>90%</span></div><p class="help" id="sample-help">你實際訪問的合格選舉人中，有多少比例是青年？其餘為長者。</p></div>
+<div class="control hidden" id="control-pop"><label for="pop">合格選舉人中的青年占比 <output class="value" id="pop-out" for="pop">40%</output></label><input id="pop" type="range" min="10" max="90" step="1" value="40" aria-describedby="pop-help"><div class="bounds"><span>10%</span><span>90%</span></div><p class="help" id="pop-help">目標母體的青年占比；其餘為長者。這不是民調樣本比例。</p></div>
+<div class="control hidden" id="control-young"><label for="young">青年投票率 <output class="value" id="young-out" for="young">50%</output></label><input id="young" type="range" min="0" max="100" step="1" value="50" aria-describedby="young-help"><div class="bounds"><span>0%</span><span>100%</span></div><p class="help" id="young-help">合格青年選舉人中，最後有多少人實際投票？</p></div>
+<div class="control hidden" id="control-old"><label for="old">長者投票率 <output class="value" id="old-out" for="old">50%</output></label><input id="old" type="range" min="0" max="100" step="1" value="50" aria-describedby="old-help"><div class="bounds"><span>0%</span><span>100%</span></div><p class="help" id="old-help">合格長者選舉人中，最後有多少人實際投票？</p></div>
+</div>
+<div class="challenge" id="challenge">挑戰一：調整樣本比例，找出未加權民調甲乙恰好打平的 50% 臨界點。</div>
+<div class="cards">
+<section class="result" id="card-sample"><h2>未加權民調</h2><div class="pair"><span id="sa">甲 54.5%</span><span id="sb">乙 45.5%</span></div><div class="bar" aria-hidden="true"><span class="a" id="bar-sample"></span></div><p class="small">依樣本群體比例計算</p></section>
+<section class="result" id="card-pop" hidden><h2>母體加權估計</h2><div class="pair"><span id="pa">甲 47.0%</span><span id="pb">乙 53.0%</span></div><div class="bar" aria-hidden="true"><span class="a" id="bar-pop"></span></div><p class="small">依合格選舉人比例計算</p></section>
+<section class="result" id="card-vote" hidden><h2>模擬實際投票</h2><div class="pair"><span id="va">甲 47.0%</span><span id="vb">乙 53.0%</span></div><div class="bar" aria-hidden="true"><span class="a" id="bar-vote"></span></div><p class="small">再納入兩群的投票率</p></section>
+</div>
+<div class="legend"><span><span class="swatch" style="background:#1678b2"></span>甲候選人</span><span><span class="swatch" style="background:#e0a458"></span>乙候選人</span></div>
+<section class="insight" aria-label="即時觀察"><strong id="insight-title">觀察樣本比例如何改變民調</strong><p id="insight-main">各群體支持率不變，整體平均卻可能翻轉。</p><p id="insight-extra" class="small"></p></section>
+<div class="nav"><button type="button" class="secondary" id="reset">↺ 重設本關</button><button type="button" id="next">揭曉第二關 →</button></div>
+<p class="foot">教學模型假設：僅兩個互斥群體、兩位候選人、無未表態及無效票；群體內投票者與未投票者的支持比例相同。模型不含隨機抽樣誤差，也不是選舉預測。滑桿支援鍵盤方向鍵、Home/End 與觸控操作。百分比採一位小數顯示。</p>
+</div></section>
+</main>
+<script>
+(()=>{'use strict';
+const ids=['sample','pop','young','old'];const $=id=>document.getElementById(id);let stage=1;
+const defaults={sample:65,pop:40,young:50,old:50};
+const pct=n=>`${n.toFixed(1)}%`;
+function calc(){const s=+$('sample').value/100,p=+$('pop').value/100,y=+$('young').value/100,o=+$('old').value/100;
+const survey=35+30*s, eligible=35+30*p,den=p*y+(1-p)*o;
+const vote=den>0?(65*p*y+35*(1-p)*o)/den:null;
+// Candidate A wins where p*y > (1-p)*o because age-group supports are symmetric around 50.
+const threshold=p>0?100*(1-p)*o/p:Infinity;
+return {s,p,y,o,survey,eligible,vote,den,threshold};}
+function setBar(which,a){$(which).style.width=`${Math.max(0,Math.min(100,a))}%`;}
+function render(){ids.forEach(id=>$(id+'-out').textContent=$(id).value+'%');const c=calc();
+$('sa').textContent='甲 '+pct(c.survey);$('sb').textContent='乙 '+pct(100-c.survey);setBar('bar-sample',c.survey);
+$('pa').textContent='甲 '+pct(c.eligible);$('pb').textContent='乙 '+pct(100-c.eligible);setBar('bar-pop',c.eligible);
+$('va').textContent=c.vote===null?'無投票':'甲 '+pct(c.vote);$('vb').textContent=c.vote===null?'—':'乙 '+pct(100-c.vote);setBar('bar-vote',c.vote===null?50:c.vote);
+if(stage===1){$('insight-title').textContent=Math.abs(c.survey-50)<.00001?'找到臨界點：甲乙各50%！':c.survey>50?'未加權民調：甲呈現領先':'未加權民調：乙呈現領先';$('insight-main').textContent=`樣本青年占比 ${Math.round(c.s*100)}%，甲 ${pct(c.survey)}、乙 ${pct(100-c.survey)}。這只是樣本的未加權平均。`;$('insight-extra').textContent='在本例中，樣本青年占比恰好50%時，甲乙打平。';}
+else if(stage===2){const d=c.survey-c.eligible;$('insight-title').textContent=(c.survey-50)*(c.eligible-50)<0?'出現翻轉：樣本與母體方向不同！':'看看樣本與母體估計的差距';$('insight-main').textContent=`甲的未加權民調為 ${pct(c.survey)}，依合格選舉人母體加權後為 ${pct(c.eligible)}。差距 ${Math.abs(d).toFixed(1)} 個百分點。`;$('insight-extra').textContent='只調整兩群的權重，並沒有改變任何群體內的支持率。';}
+else {let title='';if(c.vote===null){title='沒有投票者，無法計算得票率';}
+else if(Math.abs(c.vote-50)<1e-9){title='🎯 翻盤臨界點：甲乙恰好打平！';}
+else {title=c.vote>50?'甲在這組模擬中超過50%':'乙在這組模擬中超過50%';}
+$('insight-title').textContent=title;
+$('insight-main').textContent=c.vote===null?'兩個群體投票率皆為0%。請提高其中一個投票率。':`模擬得票：甲 ${pct(c.vote)}、乙 ${pct(100-c.vote)}；整體投票率 ${pct(c.den*100)}。`;
+$('insight-extra').textContent=c.threshold>100+1e-9?`若長者投票率固定 ${Math.round(c.o*100)}%，青年需達 ${pct(c.threshold)} 才能打平，超出可行的 100%。`:`若長者投票率固定 ${Math.round(c.o*100)}%，青年投票率達 ${pct(c.threshold)} 時恰好打平；超過此值甲才會領先。`;
+}
+}
+function go(n){stage=n;for(const b of document.querySelectorAll('[data-stage]')){if(+b.dataset.stage===n){b.setAttribute('aria-current','step')}else{b.removeAttribute('aria-current')}}
+$('control-sample').classList.toggle('hidden',n===3);
+$('control-pop').classList.toggle('hidden',n<2);
+$('control-young').classList.toggle('hidden',n<3);
+$('control-old').classList.toggle('hidden',n<3);
+$('card-pop').hidden=n<2;$('card-vote').hidden=n<3;
+$('challenge').textContent=n===1?'挑戰一：調整樣本比例，找出未加權民調甲乙恰好打平的 50% 臨界點。':n===2?'挑戰二：在樣本比例不變時，調整合格選舉人中的青年占比。能讓民調領先的一方在母體估計中落後嗎？':'挑戰三：將合格選舉人的青年占比設為40%、長者投票率設為50%，滑動青年投票率，先猜再找出 75% 的打平臨界點。接著把長者投票率改為80%，看看臨界點是否仍可到達。';
+$('next').textContent=n===1?'揭曉第二關 →':n===2?'挑戰第三關 →':'回到第一關 ↺';render();}
+ids.forEach(id=>$(id).addEventListener('input',render));document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.stage)));
+$('next').addEventListener('click',()=>go(stage===3?1:stage+1));$('reset').addEventListener('click',()=>{const keys=stage===1?['sample']:stage===2?['sample','pop']:ids;keys.forEach(k=>$(k).value=defaults[k]);render();});
+go(1);
+const reportHeight=()=>{try{window.parent.postMessage({type:'aml106-resize',height:Math.ceil(document.documentElement.scrollHeight)},window.location.origin)}catch(e){}};
+if('ResizeObserver' in window){new ResizeObserver(reportHeight).observe(document.documentElement)}
+window.addEventListener('load',reportHeight);reportHeight();
+})();
+</script>
+</body>
+</html>
