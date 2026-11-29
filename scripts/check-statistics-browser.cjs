@@ -49,7 +49,8 @@ const listen=()=>new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(se
    assert.equal(await root.count(),1,test.name+' root');
    const cards=root.locator('.aml-statistics-feature__card');
    assert.equal(await cards.count(),3,test.name+' cards');
-   assert.equal(await page.locator('.aml-domain-catalog__card').count(),26,test.name+' existing archive fallback');
+   const expectedEducationCards=test.offline ? manifest.articles.filter(a=>a.domains?.includes('education')).length : test.body.articles.filter(a=>a.domains?.includes('education')).length;
+   assert.equal(await page.locator('.aml-domain-catalog__card').count(),expectedEducationCards,test.name+' education catalog sync');
    if(test.offline){
     assert.match(await root.locator('[data-aml-stat-count]').innerText(),/目前收錄 9 篇/);
     assert.equal(await root.locator('[data-aml-stat-latest-title]').innerText(),'問了一千個人，卻沒問對人？');
