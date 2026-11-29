@@ -1,0 +1,37 @@
+name: AML statistics spotlight safety checks
+on:
+  pull_request:
+    paths:
+      - 'education.html'
+      - 'data/articles-manifest.json'
+      - 'scripts/check-statistics-spotlight.cjs'
+      - 'scripts/check-statistics-browser.cjs'
+      - '.github/workflows/aml-statistics-spotlight-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spotlight-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout candidate branch
+        uses: actions/checkout@v4
+      - name: Install Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: node --check scripts/check-statistics-spotlight.cjs
+      - name: Check article manifest and safe rendering logic
+        run: node scripts/check-statistics-spotlight.cjs
+      - name: Check browser test syntax
+        run: node --check scripts/check-statistics-browser.cjs
+      - name: Install browser test package
+        run: npm install --no-save --no-package-lock playwright@1.58.2
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Full education page responsive smoke tests
+        run: node scripts/check-statistics-browser.cjs
