@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>問了一千個人，卻沒問對人？｜AML 第106篇</title><meta name="description" content="九合一選舉後，兩位里長再度碰面！跟著 AML 說故事學統計，透過三關滑桿遊戲，理解抽樣母體、加權平均、投票率差異與預測臨界點。"><link rel="canonical" href="https://allenmindlab.com/articles/election-polling-population-slider.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Allen Mind Lab"><meta property="og:title" content="問了一千個人，卻沒問對人？"><meta property="og:description" content="九合一選舉後，兩位里長再度碰面！跟著 AML 說故事學統計，透過三關滑桿遊戲，理解抽樣母體、加權平均、投票率差異與預測臨界點。"><meta property="og:url" content="https://allenmindlab.com/articles/election-polling-population-slider.html"><meta property="og:image" content="https://allenmindlab.com/images/articles/AML_Article_106_Poster.png"><meta property="og:image:alt" content="AML第106篇統計學文章海報：均富里長與天龍里長使用滑桿探索樣本、母體及投票率"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="問了一千個人，卻沒問對人？"><meta name="twitter:description" content="九合一選舉後，兩位里長再度碰面！跟著 AML 說故事學統計，透過三關滑桿遊戲，理解抽樣母體、加權平均、投票率差異與預測臨界點。"><meta name="twitter:image" content="https://allenmindlab.com/images/articles/AML_Article_106_Poster.png"><link rel="stylesheet" href="/aml-site.css"><link rel="stylesheet" href="/aml-article-shared-v1.css"><meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"問了一千個人，卻沒問對人？","datePublished":"2026-11-30","inLanguage":"zh-Hant","author":{"@type":"Person","name":"陳威勝"},"publisher":{"@type":"Organization","name":"Allen Mind Lab"},"mainEntityOfPage":"https://allenmindlab.com/articles/election-polling-population-slider.html","image":"https://allenmindlab.com/images/articles/AML_Article_106_Poster.png"}</script><style>
+/* Scoped solely to the article, leaving AML global components unchanged. */
+.aml106-article{max-width:900px;margin:0 auto;padding:34px 24px 65px;color:#243447;line-height:1.95}
+.aml106-article .article-section{margin:0 0 2.8rem}.aml106-article h2{font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.5;color:#124969;margin:2.6rem 0 1rem}.aml106-article p{margin:.7rem 0 1.15rem;font-size:1.05rem}.aml106-article .intro-note{padding:1rem 1.15rem;background:#f2f8fe;border-left:4px solid #2d719e;border-radius:8px}.aml106-article a{color:#14638f;text-decoration:underline;text-underline-offset:3px}.aml106-article table{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0}.aml106-article th,.aml106-article td{border:1px solid #b8d0de;padding:.55rem .7rem;text-align:left}.aml106-article th{background:#eaf4fa}.aml106-facts{border:1px solid #d4e4ef;background:#f8fbfd;padding:16px;border-radius:12px;margin:20px 0}.aml106-embed{margin:2rem -1.5rem;border-radius:20px;border:1px solid #bdd4e8;background:#f0f7fd;overflow:hidden}.aml106-embed__lead{padding:20px 24px 4px}.aml106-embed__lead strong{font-size:1.3rem;color:#0b466a}.aml106-embed__lead p{font-size:.95rem}.aml106-embed iframe{display:block;width:100%;height:1180px;border:0;background:#f8fbff}.aml106-embed__fallback{padding:0 24px 18px;font-size:.86rem}.aml106-safety{background:#f7fafb;border-left:3px solid #a5bac9;padding:16px;margin:2rem 0}.aml106-share button{border:1px solid #12618a;border-radius:9px;padding:.65rem 1rem;color:#125478;background:#fff;cursor:pointer;font:inherit}.aml106-share button:focus-visible{outline:3px solid #d69f31}.aml106-share{border-top:1px solid #dce7ec;padding-top:1.4rem}.aml106-hero{max-width:1100px;margin:18px auto 0;padding:0 20px}.aml106-hero img{width:100%;height:auto;display:block;border-radius:16px}.aml106-heading{background:linear-gradient(125deg,#0b3159,#164d78);color:#fff;padding:55px 24px 42px;text-align:center}.aml106-heading .inside{max-width:1030px;margin:auto}.aml106-heading h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.35;margin:10px 0;color:#fff}.aml106-heading .subtitle{color:#e2edf5;font-size:clamp(1rem,2vw,1.3rem)}.aml106-heading .eyebrow{color:#efcc7a;font-weight:700}.aml106-heading .byline{color:#c4d7e8;font-size:.85rem}.aml106-article .toc{background:#eef5fa;padding:18px;border-radius:14px;margin:1.5rem 0}.aml106-article .toc a{display:inline-block;margin:.2rem .6rem .2rem 0}.aml106-article .key-points{padding-left:1.5rem}.aml106-article .references{padding-left:1.5rem;overflow-wrap:anywhere}.aml106-article .refs-section{border-top:1px solid #dae5ed;padding-top:1rem}.aml106-article .article-next{padding:18px;background:#f2f7fb;border-radius:12px;margin-top:32px}@media(max-width:700px){.aml106-article{padding:22px 16px 48px}.aml106-embed{margin:1.5rem -12px;border-radius:14px}.aml106-embed iframe{height:1600px}.aml106-article p{font-size:1rem}}
+</style></head>
+<body id="top"><nav class="aml-global-nav" aria-label="主要導覽"><a class="aml-brand" href="/index.html">ALLEN MIND LAB</a><div class="aml-desktop-links"><details class="aml-nav-group"><summary>關於 AML</summary><div class="aml-nav-panel"><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a></div></details><details class="aml-nav-group"><summary>主題館藏</summary><div class="aml-nav-panel"><a href="/articles.html">主題館藏總覽</a><a href="/education.html">教育與學習</a><a href="/pbs.html">PBS 正向行為支持</a><a href="/management.html">管理與領導</a><a href="/library.html">完整文章館藏</a></div></details><a class="aml-nav-direct" href="/reading-paths.html">閱讀路徑</a><a class="aml-nav-direct" href="/self-study.html">進階自學室</a><a class="aml-nav-direct" href="/tools.html">互動實驗室</a><a class="aml-nav-direct" href="/contact.html">聯繫 AML</a></div><button aria-controls="aml-mobile-menu" aria-expanded="false" aria-label="開啟網站選單" class="aml-menu-toggle" type="button">☰</button><div class="aml-mobile-menu" id="aml-mobile-menu"><a href="/about.html">認識 AML</a><a href="/articles.html">主題館藏總覽</a><a href="/education.html">教育與學習</a><a href="/library.html">完整文章館藏</a><a href="/reading-paths.html">閱讀路徑</a><a href="/self-study.html">進階自學室</a><a href="/tools.html">互動實驗室</a><a href="/contact.html">聯繫 AML</a></div></nav>
+<header class="aml106-heading"><div class="inside"><div class="eyebrow">AML 第106篇 · 說故事學統計</div><h1>問了一千個人，卻沒問對人？</h1><p class="subtitle">從九合一選舉走進統計母體、加權平均與預測陷阱</p><div class="byline">陳威勝 · Allen Mind Lab · 2026.11.30</div></div></header>
+<figure class="aml106-hero"><picture><source srcset="/images/articles/AML_Article_106_Poster.webp" type="image/webp"><img src="/images/articles/AML_Article_106_Poster.png" alt="第106篇文章海報：兩位里長運用互動滑桿，理解母體與樣本不同造成的估計差異" width="1672" height="941" decoding="async" fetchpriority="high"></picture></figure>
+<main class="aml106-article" id="main"><p class="intro-note"><strong>閱讀提示：</strong>本文的數學市、甲乙候選人、分組支持率及投票率均為虛構教學資料，並非對實際選情、任何候選人或年齡群體的描述。</p>
+<nav class="toc" aria-label="文章目錄"><strong>本文目錄</strong><div><a href="#section-1">1、消失許久的兩位里長，終於又碰面了！</a><a href="#section-2">2、住在臺北的人，都是臺北選民嗎？</a><a href="#section-3">3、第一關：支持率沒變，只改變群體比例，結果竟然翻盤？</a><a href="#section-4">4、第二關：民調問對了人，為什麼開票還是不一樣？</a><a href="#section-5">5、第三關：滑到哪裡，結果才會翻轉？</a><a href="#section-6">6、到底是抽樣誤差，還是抽樣偏差？</a><a href="#section-7">7、那些沒有出現在資料裡的人，去哪裡了？</a><a href="#section-8">8、選舉之後，為什麼大家都覺得自己早就知道？</a><a href="#section-9">9、如果把這場遊戲帶回機構管理呢？</a><a href="#section-10">10、AI 三秒鐘完成統計，還需要問這麼多問題嗎？</a><a href="#section-11">11、結語：你問的，究竟是誰？</a></div></nav>
+<section class="article-section" id="section-1" aria-labelledby="heading-1"><h2 id="heading-1">一、消失許久的兩位里長，終於又碰面了！</h2>
+<p>2026年11月28日，臺灣九合一地方選舉投票。說來奇怪，最近在 AML「說故事學統計」系列裡相當活躍的天龍里長與均富里長，竟然已經銷聲匿跡好一陣子。原來，兩位里長為了九合一選舉，各自忙得不可開交。至於究竟在忙什麼、忙出了什麼結果，就留給讀者自行想像了。畢竟，本篇是統計學專欄，不是政治評論節目。XD</p>
+<p>選後隔天，兩位里長終於又在熟悉的辦公室碰面。</p>
+<p>「均富！昨天開票看了嗎？有些結果跟選前大家想的差好多！」天龍里長一進門便迫不及待地問。</p>
+<p>均富里長慢慢泡了一壺茶：「妳說的『大家』，是哪些人？」</p>
+<p>「就是大家啊！新聞、網路、朋友……還有民調！」</p>
+<p>「所以，妳把新聞評論、網路討論、朋友意見和民意調查，都當成同一種統計資料？」</p>
+<p>「呃……不都是大家的意見嗎？」</p>
+<p>均富里長笑了：「假設我們自己跑去臺北街頭訪問一千個人，卻忘了確認他們是否具有臺北市長選舉的投票權，這份結果能直接拿來預測選舉嗎？」</p>
+<p>「當然不行！」</p>
+<p>「那如果訪問的每個人都有投票權，但有些人最後根本沒去投票呢？」</p>
+<p>天龍里長突然安靜了。「……等等。我怎麼覺得，今天又要被你騙去算數學了？」</p>
+<p>「不是騙。」均富里長打開筆電，螢幕上出現兩位虛構候選人的民調支持率：甲 54.5%，乙 45.5%。</p>
+<p>「來，妳先猜猜看，誰會贏？」</p>
+<p>「甲啊！領先九個百分點耶！」</p>
+<p>均富里長笑而不語，伸手移動了畫面上的一個滑桿。下一秒，數字變成了：甲 47%，乙 53%。</p>
+<p>「什麼？！你是不是偷偷改了候選人的支持率？」</p>
+<p>「沒有。我只改了一件事——這一千個人，究竟代表誰？」</p>
+<p>天龍里長盯著螢幕，沉默三秒。「……好，今天這堂統計學，我認真上！」</p>
+<p>這一次，我們不討論誰該贏、誰該輸，而是一起玩一場數學遊戲。你將發現，即使各群體的支持傾向不變，只要調整樣本組成、合格選舉人比例或實際投票率，整體統計結果也可能出現令人意外的變化。</p>
+</section>
+<section class="article-section" id="section-2" aria-labelledby="heading-2"><h2 id="heading-2">二、住在臺北的人，都是臺北選民嗎？</h2>
+<p>臺北是一座人口流動頻繁的都會城市。許多人從其他縣市通勤而來，也有年輕人離開家鄉，在臺北工作、求學或租屋。但是，生活在臺北，並不代表具有臺北市長選舉的投票資格。</p>
+<p>依《公職人員選舉罷免法》，地方公職人員選舉權原則上須年滿20歲，並符合在該選舉區繼續居住四個月以上等法定條件；居住期間以戶籍登記資料為認定依據。</p>
+<p>假設小明28歲，在臺北工作多年，戶籍一直留在臺中。另一位王伯伯72歲，長年設籍臺北，平日多在家中生活。兩人都可能關心臺北市政，但在符合其他法定資格的前提下，王伯伯具有臺北市長選舉權，小明則沒有。</p>
+<p>這裡出現了第一個重要觀念：目標母體（Target Population）。我們究竟想了解哪一群人？</p>
+<p>如果研究在臺北生活者的公共服務需求，小明的意見值得納入；如果調查臺北市長選舉的合格選舉人支持率，小明就不屬於目標母體；如果預測最後的得票比例，還要考慮哪些合格選舉人真的參與投票。</p>
+<p>因此，至少要區分生活在臺北的人、具有臺北市長選舉權的人，以及最後實際參與投票的人。三者可能部分重疊，卻不完全相同。</p>
+<p>專業選舉民調通常會設定受訪資格，並透過抽樣設計與加權調整人口結構。不能因為開票結果與民調不同，就直接認定調查機構問錯了人。真正值得追問的，是目標母體、抽樣方式、受訪者組成與想預測的人群，是否彼此一致。</p>
+</section>
+<section class="article-section" id="section-3" aria-labelledby="heading-3"><h2 id="heading-3">三、第一關：支持率沒變，只改變群體比例，結果竟然翻盤？</h2>
+<p>均富里長在筆電上建立了一座虛構城市，取名「數學市」。</p>
+<p>「我們假設數學市只有甲、乙兩位候選人。」</p>
+<p>「這次有政黨嗎？」</p>
+<p>「沒有。讓我們把注意力留給數字。」</p>
+<p>為了簡化遊戲，數學市的合格選舉人暫時只分成青年與長者兩個群體：青年支持甲65%、乙35%；長者支持甲35%、乙65%。這只是數學示範，並不代表任何真實年齡層的政治傾向。假設所有人都支持甲或乙，沒有未表態者。</p>
+<p>假設一份民調訪問1,000位符合選舉資格的受訪者，青年650人、長者350人。如果不加權，甲的支持率為（650 × 65% ＋ 350 × 35%）÷ 1,000 ＝ 54.5%，乙為45.5%。</p>
+<p>「甲領先九個百分點！」天龍里長再次確認。</p>
+<p>均富里長打開另一份人口資料：「可是數學市真正的合格選舉人，青年只占40%，長者占60%。」</p>
+<p>依目標母體重新加權，甲＝40% × 65% ＋ 60% × 35%＝47%；乙＝40% × 35% ＋ 60% × 65%＝53%。</p>
+<p>「等一下！同一份民調，甲怎麼從領先變成落後？」</p>
+<p>「妳剛才算的是原始樣本的平均，現在算的是依母體結構調整後的平均。每個群體內的支持率都沒變，改變的是群體在整體中的權重。」</p>
+<p>這就是加權平均（Weighted Mean）。當不同群體具有不同的數值時，各群體在整體所占的比例，就會影響最後的平均結果。</p>
+<p>需要注意：樣本組成與人口結構不同，不一定表示民調做錯。有些調查會刻意採取不等比例抽樣，再利用適當權重校正。這場遊戲要呈現的是，若直接使用未加權結果並忽略母體結構差異，可能發生什麼事。</p>
+<aside class="aml106-embed" aria-label="AML 統計滑桿互動遊戲"><div class="aml106-embed__lead"><strong>換你玩！三關統計實驗室</strong><p>先挑戰樣本組成，再探索母體加權與投票率。第三關的臨界點，請先滑出答案再往下讀。</p></div><iframe id="aml106-game" src="/tools/aml-106-slider.html" title="AML 第106篇三關統計滑桿遊戲" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="aml106-embed__fallback"><a href="/tools/aml-106-slider.html" target="_blank" rel="noopener noreferrer">無法操作嵌入遊戲？另開完整互動工具</a></p></aside>
+</section>
+<section class="article-section" id="section-4" aria-labelledby="heading-4"><h2 id="heading-4">四、第二關：民調問對了人，為什麼開票還是不一樣？</h2>
+<p>「好，我懂了！只要把樣本按照正確的選舉人口比例加權，不就能預測結果了嗎？」天龍里長問。</p>
+<p>均富里長笑著搖頭：「具有投票權，不代表一定會投票。」</p>
+<p>這次假設數學市共有10,000位合格選舉人：青年4,000人、長者6,000人。兩群支持傾向維持不變，但青年投票率50%、長者投票率80%。因此實際投票青年2,000人、長者4,800人，總計6,800人。</p>
+<p>為了簡化計算，假設各群體中投票者與未投票者的支持傾向相同，而且所有投票者都投出有效票。甲獲得青年1,300票（2,000 × 65%）及長者1,680票（4,800 × 35%），共2,980票；乙獲得700票及3,120票，共3,820票。</p>
+<p>模擬得票率：甲約43.8%，乙約56.2%。</p>
+<p>天龍里長看著三組數字：原始未加權民調甲54.5%；依母體加權甲47%；考慮投票率後甲43.8%。</p>
+<p>「太誇張了！同樣的支持傾向，竟然可以算出三種結果？」</p>
+<p>「因為它們計算的不是完全相同的人群。第一個反映樣本組成，第二個依合格選舉人結構加權，第三個進一步考慮誰真的參與投票。」</p>
+<p>這就是群體組成效果：各群體的支持傾向不同，而參與率也不同時，最後實際投票者的組成可能與全體合格選舉人不同。真實選舉還有未表態者、態度變化、無效票與群體內部差異，因此不能只靠兩個年齡群體就解釋一場真正的選舉。</p>
+<div class="aml106-facts"><strong>三種不同的整體結果</strong><table><thead><tr><th scope="col">計算方式</th><th scope="col">甲</th><th scope="col">乙</th></tr></thead><tbody><tr><td>原始未加權民調</td><td>54.5%</td><td>45.5%</td></tr><tr><td>母體加權</td><td>47.0%</td><td>53.0%</td></tr><tr><td>模擬投票率</td><td>43.8%</td><td>56.2%</td></tr></tbody></table></div>
+</section>
+<section class="article-section" id="section-5" aria-labelledby="heading-5"><h2 id="heading-5">五、第三關：滑到哪裡，結果才會翻轉？</h2>
+<p>均富里長看天龍里長似乎已經上癮，決定加碼。</p>
+<p>「這次來玩真正的翻盤挑戰。」</p>
+<p>「我還以為剛剛已經玩完了！」</p>
+<p>「前面只是暖身。」</p>
+<p>維持合格選舉人中青年40%、長者60%；青年支持甲65%、長者支持甲35%。先把長者投票率固定在50%，只改變青年投票率。</p>
+<p>請先猜：青年投票率需要多高，甲乙的模擬得票率才會恰好相同？50%、60%，還是80%？</p>
+<p>回到上面的統計實驗室，切換「第三關」，把合格選舉人青年占比設定為40%、長者投票率設定為50%，再慢慢移動青年投票率的滑桿。看看你能否自己找到甲乙打平的關鍵點。先玩，再繼續閱讀。</p>
+<p>答案是75%。當青年投票率達到75%，甲乙模擬得票率恰好各為50%；超過75%，甲才開始領先。青年投票率依序為50%、60%、70%、75%、80%時，甲的得票率約為47.0%、48.3%、49.5%、50.0%、50.5%。</p>
+<p>「所以75%就是關鍵點！」天龍里長興奮地喊。</p>
+<p>「對，但它只是這組假設計算出的臨界值，不是真實城市的神奇數字。」</p>
+<p>「那如果長者投票率改成80%呢？」</p>
+<p>「妳再滑一次。」</p>
+<p>這時候，即使青年投票率提高到100%，甲的模擬得票率仍不到50%。在這組設定下，青年投票率須達120%才能打平，超過現實可行範圍。</p>
+<p>這就是敏感度分析（Sensitivity Analysis）：改變模型假設，觀察結果如何變化。有些結果只要微小變動就會翻轉；有些即使把某個條件調到極限，也不會改變方向。統計學有時不只指出臨界點，還會告訴我們：臨界點根本不在可行範圍內。</p>
+<div class="aml106-facts"><strong>固定長者投票率50%時的敏感度分析</strong><table><thead><tr><th scope="col">青年投票率</th><th scope="col">甲得票率</th></tr></thead><tbody><tr><td>50%</td><td>47.0%</td></tr><tr><td>60%</td><td>48.3%</td></tr><tr><td>70%</td><td>49.5%</td></tr><tr><td>75%</td><td>50.0%</td></tr><tr><td>80%</td><td>50.5%</td></tr></tbody></table></div>
+</section>
+<section class="article-section" id="section-6" aria-labelledby="heading-6"><h2 id="heading-6">六、到底是抽樣誤差，還是抽樣偏差？</h2>
+<p>「我以前總覺得，民調不準就是樣本數不夠。」天龍里長整理筆記。</p>
+<p>「樣本數確實重要，但還有其他問題。」</p>
+<p>首先是抽樣誤差（Sampling Error）。即使採用合適的隨機抽樣方法，每次抽到的人也不會完全相同，樣本估計值自然會波動。例如在簡單隨機抽樣等理想條件下，若調查1,000人，估計比例接近50%，95%信賴區間的近似誤差範圍約為正負3.1個百分點。</p>
+<p>但這個數字不代表所有調查誤差都被涵蓋，也不能直接當作兩名候選人支持率差距的誤差範圍。</p>
+<p>另一種問題是抽樣偏差（Sampling Bias）：某種調查方式讓特定群體持續容易被接觸，其他群體較難納入。如果兩群看法不同，又沒有適當校正，結果可能產生系統性偏差。</p>
+<p>還有非回應偏差（Nonresponse Bias）。有些人願意接電話、填問卷；有些人拒絕或難以聯繫。如果回答與未回答的人在研究變項上有系統性差異，也可能影響估計。</p>
+<p>增加樣本數通常可降低符合條件的隨機抽樣不確定性，卻不保證消除系統性偏差。即使透過加權修正已知的人口比例，同一年齡群體裡願意接受訪問者與未受訪者仍可能不同。</p>
+<p>因此，一萬份有系統性偏差的問卷，不一定比一千份設計良好的調查更能代表目標母體。統計調查的品質，不只取決於問了多少人，更取決於問了哪些人，以及如何處理沒有被問到的人。</p>
+</section>
+<section class="article-section" id="section-7" aria-labelledby="heading-7"><h2 id="heading-7">七、那些沒有出現在資料裡的人，去哪裡了？</h2>
+<p>天龍里長忽然想起一個問題：「像臺北這種都會區，有很多年輕人來工作、租屋，戶籍卻不在臺北；也有長者長時間待在家裡。不同調查方式，是不是可能接觸到不同的人？」</p>
+<p>「這是一個值得研究的假說。」均富里長點頭。</p>
+<p>但不能先認定青年一定比較容易被訪問，或長者一定比較願意回答。市話、手機、網路及街頭訪問，各有涵蓋範圍、接觸條件與回應偏差。同樣不能只憑年齡，推論某群體支持誰，或一定比較積極投票。</p>
+<p>真正的研究需要檢查：受訪者是否具有該選區投票資格？不同年齡、戶籍及居住型態的人，是否具有不同受訪機率？資料是否經過適當加權？選前表達投票意願者，最後實際投票的比例又是多少？</p>
+<p>「所以我剛才想到的都會區人口問題，不能直接拿來解釋這次選舉？」</p>
+<p>「不能直接當作結論，但很適合成為研究問題。」</p>
+<p>直覺可以幫助我們提出假說，卻不能當作假說已經被證實的答案。</p>
+</section>
+<section class="article-section" id="section-8" aria-labelledby="heading-8"><h2 id="heading-8">八、選舉之後，為什麼大家都覺得自己早就知道？</h2>
+<p>結果揭曉前，大家對未來有不同猜測；結果揭曉後，有些人卻覺得：「我早就知道會這樣！」</p>
+<p>這是後見之明偏誤（Hindsight Bias）。當我們已經知道結果，往往容易高估自己事前預測的能力，也低估當時存在的不確定性。</p>
+<p>「天龍，妳現在回想昨天的選舉，是不是覺得某些結果其實早有跡象？」</p>
+<p>「對啊！」</p>
+<p>「如果結果剛好相反，妳會不會也找得到另一套解釋？」</p>
+<p>「……好像也可以。」</p>
+<p>結果發生後，我們容易從大量資訊中挑選符合結論的證據。因此，檢驗預測模型不能只看單一事件。即使模型估計某事件有70%機率發生，最後沒有發生，也不表示模型必然錯誤。評估機率預測是否可靠，需要多次可比較的預測，檢查其校準程度與整體表現。</p>
+<p>統計學不是讓人事後宣稱永遠正確的工具，而是協助我們理解當時有哪些可能性、自己掌握了多少資訊。</p>
+</section>
+<section class="article-section" id="section-9" aria-labelledby="heading-9"><h2 id="heading-9">九、如果把這場遊戲帶回機構管理呢？</h2>
+<p>「這些統計觀念，除了選舉還能用在哪裡？」天龍里長問。</p>
+<p>「幾乎所有需要資料分析與決策的地方。」</p>
+<p>一所大學想了解學生對課程的滿意度，卻只調查當天有出席的學生；經常缺課者可能就被忽略。即使完成數百份問卷，也不代表能反映全體修課學生的經驗。</p>
+<p>又如身心障礙住宿機構想調查服務對象生活滿意度，若只訪問能獨立閱讀、口語表達與填寫問卷的人，需要輔助溝通或支持性訪談的服務對象就可能沒有充分被納入。數據看起來漂亮，卻不一定完整呈現所有人的生活感受。</p>
+<p>在正向行為支持（PBS）中也一樣。一套情緒行為支持策略實施後，記錄到的行為事件減少，是否就代表介入一定有效？還要確認紀錄對象、觀察時段、生活情境、服務對象在場時間及資料蒐集方式是否一致。如果前後觀察條件不同，直接比較事件總數就可能得出不完整的結論。</p>
+<p>這些問題與選舉民調看似無關，統計核心卻相同：當我們宣稱某個數字代表整體，必須先知道這個整體究竟是誰。</p>
+</section>
+<section class="article-section" id="section-10" aria-labelledby="heading-10"><h2 id="heading-10">十、AI 三秒鐘完成統計，還需要問這麼多問題嗎？</h2>
+<p>天龍里長打開AI工具：「均富，我把數字輸入AI，它三秒鐘就幫我算完了！」</p>
+<p>「很好啊。」</p>
+<p>「那我們今天何必花這麼久？」</p>
+<p>「因為AI可以很快計算妳指定的數字，卻不保證妳一開始設定的母體就是正確的。」</p>
+<p>如果把一份存在代表性問題的資料交給AI，它仍可能產生精美圖表、漂亮模型與充滿說服力的解釋。但數學運算正確，不代表研究設計正確。</p>
+<p>因此，不妨多問AI：這份資料的目標母體是誰？誰可能沒被納入？加權依據哪些假設？如果改變群體比例或參與率，結果會差多少？可否找出讓結果改變方向的臨界點？</p>
+<p>這也是為什麼我們將文章做成滑桿遊戲。讀者不只看AI算出的答案，還能親手調整條件，理解每一個預測都建立在特定資料與假設之上。</p>
+</section>
+<section class="article-section" id="section-11" aria-labelledby="heading-11"><h2 id="heading-11">十一、結語：你問的，究竟是誰？</h2>
+<p>天龍里長終於闔上筆電。</p>
+<p>「所以，今天我們不是在研究誰會贏？」</p>
+<p>「不是。」</p>
+<p>「也不是在證明民調不可信？」</p>
+<p>「當然不是。」</p>
+<p>「那我們到底在研究什麼？」</p>
+<p>均富里長指著螢幕上最後一組數字：「我們在研究，當妳說『大多數人』的時候，究竟指的是哪些人。」</p>
+<p>天龍里長沉默了一會兒：「原來統計學不只是算數學，還要先弄清楚自己在算誰。」</p>
+<p>均富里長笑了：「恭喜妳，終於問對問題了。」</p>
+<p>選舉結果可能令人意外，卻提醒我們：每個百分比背後，都有特定的母體、樣本與假設。同樣的群體支持率，因人口組成與參與行為不同，可能產生不同的整體結果；即使估計方法正確，也不代表未來一定按照預測發生。</p>
+<p>統計學真正重要的，不只是如何計算答案，而是知道這個答案能代表什麼、不能代表什麼。</p>
+<p>下次看到一個漂亮的百分比，不妨多問一句：「等等，這個數字，到底代表誰？」</p>
+<p>或許，這比急著判斷誰輸誰贏，更值得我們思考。</p>
+</section>
+<section class="refs-section" aria-labelledby="keypoints"><h2 id="keypoints">本篇重點回顧</h2><ol class="key-points"><li>目標母體（Target Population）：研究真正想了解的人群</li><li>抽樣框（Sampling Frame）：抽樣程序實際能涵蓋的名單或範圍</li><li>加權平均（Weighted Mean）：依各群體權重計算整體估計</li><li>抽樣誤差（Sampling Error）與抽樣偏差（Sampling Bias）</li><li>非回應偏差（Nonresponse Bias）與投票率差異</li><li>敏感度分析（Sensitivity Analysis）與後見之明偏誤（Hindsight Bias）</li></ol>
+<h2>參考資料</h2><ol class="references"><li>中央選舉委員會（2026）。115年地方公職人員選舉相關資訊。<a href="https://www.cec.gov.tw/" rel="noopener noreferrer">中央選舉委員會</a></li><li>《公職人員選舉罷免法》，第14、15條等。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020010" rel="noopener noreferrer">全國法規資料庫</a></li><li>American Association for Public Opinion Research. <em>Best Practices for Survey Research</em>. <a href="https://aapor.org/standards-and-ethics/best-practices/" rel="noopener noreferrer">AAPOR</a></li><li>Lohr, S. L. (2022). <em>Sampling: Design and Analysis</em> (3rd ed.). Chapman and Hall/CRC.</li><li>Groves, R. M., et al. (2009). <em>Survey Methodology</em> (2nd ed.). Wiley.</li><li>Fischhoff, B. (1975). Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty. <em>Journal of Experimental Psychology: Human Perception and Performance, 1</em>(3), 288–299.</li></ol></section>
+<aside class="aml106-safety"><strong>編輯說明</strong><p>本篇以2026年臺灣地方選舉為統計教學背景。所有候選人、群體支持率、母體組成與投票率均為虛構。互動工具用於示範權重與參與率的數學效果，不是完整選舉預測模型，亦不能據此認定真實選舉偏離預測的原因。</p></aside>
+<section class="aml106-share" aria-label="分享文章"><h2>分享文章</h2><button type="button" id="aml106-share">分享文章 ↗</button> <button type="button" id="aml106-copy">複製連結</button><span id="aml106-share-status" role="status" aria-live="polite"></span></section>
+<div class="article-next"><strong>繼續閱讀</strong><p><a href="/education.html">回到 Education 教育與學習</a> · <a href="/articles.html">主題館藏</a> · <a href="/library.html">完整文章館藏</a></p></div></main><footer class="aml-global-footer"><div class="aml-footer-top"><div><div class="aml-footer-brand">Allen Mind Lab <span>AML</span></div><div class="aml-footer-tagline">Building A Meaningful Life.</div><div class="aml-footer-copy">從職能治療、PBS、管理、教育、AI 到身心修習，整合專業、實踐與反思。</div></div><div class="aml-footer-links"><div class="aml-footer-group"><h4>關於 AML</h4><a href="/about.html">認識 AML</a><a href="/publications.html">出版與成果</a></div><div class="aml-footer-group"><h4>主題館藏</h4><a href="/articles.html">主題館藏總覽</a><a href="/library.html">完整文章館藏</a><a href="/education.html">教育與學習</a></div><div class="aml-footer-group"><h4>學習資源</h4><a href="/reading-paths.html">閱讀路徑</a><a href="/self-study.html">進階自學室</a><a href="/tools.html">互動實驗室</a></div><div class="aml-footer-group"><h4>聯繫</h4><a href="/contact.html">聯繫 AML</a></div></div></div><div class="aml-footer-bottom"><div>© 2026 Allen Mind Lab · Allen Chen 陳威勝</div><div><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></div></footer>
+<script src="/aml-site.js" defer></script><script>
+window.addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==document.getElementById('aml106-game').contentWindow)return;var d=e.data;if(!d||d.type!=='aml106-resize')return;var h=Number(d.height);if(Number.isFinite(h)&&h>300&&h<5000)document.getElementById('aml106-game').style.height=(h+16)+'px';});
+(function(){const url=location.href;const status=document.getElementById('aml106-share-status');document.getElementById('aml106-share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:document.title,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);status.textContent='已複製連結';}catch(e){status.textContent='請從網址列複製連結';}}});document.getElementById('aml106-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);status.textContent='已複製連結';}catch(e){status.textContent='請從網址列複製連結';}});})();
+</script></body></html>
