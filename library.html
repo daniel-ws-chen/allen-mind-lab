@@ -488,11 +488,12 @@
 <h2 class="title">找一篇你現在真正需要的文章。</h2>
 <p class="lead">同一篇文章可能跨越多個領域。你可以用主題按鈕縮小範圍，也可以直接輸入關鍵字；學生與實務工作者都不必從第一篇一路往下找。</p>
 <div class="aml-article-search"><label for="aml-article-query">搜尋文章</label><div class="aml-article-search-row"><input aria-controls="aml-article-grid" autocomplete="off" id="aml-article-query" placeholder="搜尋標題、摘要或關鍵字…" type="search"/><button id="aml-article-submit" type="button">搜尋</button><button hidden="" id="aml-article-clear" type="button">清除</button></div></div><div class="aml-site-search-bridge"><span><strong>這裡搜尋的是文章館藏。</strong> 如果要找自學、互動工具、閱讀路徑或精選資源，可以改用全站搜尋。</span><a href="/search.html">🔎 搜尋整個 AML →</a></div><div class="filters">
-<button aria-pressed="true" class="filter-btn active" data-filter="all" type="button">全部 <span class="filter-count">(105)</span></button>
+<button aria-pressed="true" class="filter-btn active" data-filter="all" type="button">全部 <span class="filter-count">(106)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="ot" type="button">OT &amp; Human Occupation <span class="filter-count">(39)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="pbs" type="button">PBS <span class="filter-count">(26)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="management" type="button">Management <span class="filter-count">(46)</span></button>
-<button aria-pressed="false" class="filter-btn" data-filter="education" type="button">Education <span class="filter-count">(25)</span></button>
+<button aria-pressed="false" class="filter-btn" data-filter="education" type="button">Education <span class="filter-count">(26)</span></button>
+<button aria-pressed="false" class="filter-btn" data-filter="statistics" type="button">說故事學統計 <span class="filter-count">(9)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="ai" type="button">AI × Practice <span class="filter-count">(30)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="mind" type="button">Mind &amp; Well-being <span class="filter-count">(18)</span></button>
 <button aria-pressed="false" class="filter-btn" data-filter="notes" type="button">AML 小品集 <span class="filter-count">(17)</span></button>
@@ -579,6 +580,8 @@ try{
  const res=await fetch("/data/articles-manifest.json",{cache:"no-cache"}); if(!res.ok)throw 0;
  const manifest=await res.json(); const articles=[...(manifest.articles||[])];
  grid.innerHTML=articles.map((a,i)=>'<a class="article-card" data-category="'+esc((a.domains||[]).join(" "))+'" data-date="'+esc(a.date)+'" data-keywords="'+esc((a.keywords||[]).join(" "))+'" data-order="'+esc(a.order??i)+'" href="'+esc(a.articlePath||("/articles/"+a.slug+".html"))+'"><div class="meta">'+esc(a.date.replaceAll("-","."))+'</div><span class="tag">'+esc(a.tag||a.primaryDomain||"AML")+'</span><h2>'+esc(a.title)+'</h2><p>'+esc(a.summary||"")+'</p><div class="read">閱讀文章 →</div></a>').join("");
+ const statisticsSlugs=new Set(articles.filter(a=>(a.readingPaths||[]).includes("statistics-evidence")).map(a=>a.slug));
+ for(const article of articles){if(statisticsSlugs.has(article.slug)){const href=article.articlePath||("/articles/"+article.slug+".html");const card=Array.from(grid.querySelectorAll("a.article-card[href]")).find(c=>c.getAttribute("href")===href);if(card){card.dataset.category=((card.dataset.category||"")+" statistics").trim();}}}
  const cards=Array.from(grid.querySelectorAll("a.article-card[href]")),buttons=Array.from(document.querySelectorAll(".filter-btn[data-filter]")),search=document.getElementById("aml-article-query"),submit=document.getElementById("aml-article-submit"),clear=document.getElementById("aml-article-clear"),jump=document.getElementById("aml-search-jump"),feedback=document.getElementById("aml-search-feedback-text"),sort=document.getElementById("aml-article-sort"),status=document.getElementById("aml-article-result-count"),empty=document.getElementById("aml-article-empty"),reset=document.getElementById("aml-article-reset");
  let active="all",lastCount=cards.length; const normalize=v=>String(v||"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
  const records=cards.map((card,index)=>({card,index,categories:(card.dataset.category||"").split(/\s+/).filter(Boolean),date:card.dataset.date||"0000-00-00",order:Number(card.dataset.order||index),title:card.querySelector("h2")?.textContent.trim()||"",searchable:normalize([card.textContent,card.dataset.keywords,card.dataset.category].join(" "))}));
