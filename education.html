@@ -172,6 +172,24 @@ header.topic-hero h1,header.notes-hero h1{color:#f0d8a0;font-size:clamp(1.9rem,4
 .aml-hall-switch{background:#11292b;padding:12px 6vw 18px}.aml-hall-switch-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aml-hall-switch a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:#f0d8a0;border:1px solid #82968a;background:#193b39;padding:8px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem}.aml-hall-switch a:hover{text-decoration:underline}.aml-hall-switch a:focus-visible{outline:3px solid #f0d8a0;outline-offset:3px}
 .aml-domain-catalog__card,.aml-notes-catalog__card{border-top:3px solid var(--aml-hall-accent)}.aml-domain-catalog__meta,.aml-notes-catalog__meta,.aml-domain-catalog__read,.aml-notes-catalog__read{color:var(--aml-hall-accent)}.aml-domain-catalog__card:focus-visible,.aml-notes-catalog__card:focus-visible{outline:3px solid var(--aml-hall-accent);outline-offset:3px}.aml-collection-intro{background:var(--aml-hall-soft)}
 @media(max-width:760px){header.topic-hero,header.notes-hero{padding:88px 6vw 24px}.aml-hall-switch{padding:10px 4vw 14px}.aml-hall-switch a{font-size:.8rem;padding:7px 4px}}
+</style><style id="aml-statistics-special-collection">
+.aml-statistics-feature{padding-top:52px;padding-bottom:58px;scroll-margin-top:90px}
+.aml-statistics-feature__head{max-width:850px;margin-bottom:26px}
+.aml-statistics-feature__eyebrow{display:block;letter-spacing:.12em;font-weight:800;font-size:.78rem;color:#8a642b;margin-bottom:10px}
+.aml-statistics-feature h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.4;margin:0 0 13px;color:#153b51}
+.aml-statistics-feature__head p{line-height:1.85;color:#485765;max-width:780px}
+.aml-statistics-feature__count{display:inline-block;background:#f4efe3;border-radius:999px;padding:7px 13px;color:#5e4930;font-size:.88rem;font-weight:700}
+.aml-statistics-feature__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.aml-statistics-feature__card{display:flex;flex-direction:column;gap:11px;min-width:0;border:1px solid #d5e1e4;border-radius:20px;background:#fff;padding:23px;color:#23495c;text-decoration:none;transition:border-color .2s,transform .2s}
+.aml-statistics-feature__card--story{background:linear-gradient(155deg,#eaf5fa,#fffaf0);border-color:#b8d5df}
+.aml-statistics-feature__card>span{font-size:.73rem;font-weight:800;color:#876330;letter-spacing:.08em}
+.aml-statistics-feature__card h3{font-size:1.19rem;line-height:1.45;margin:0;color:#153b51}
+.aml-statistics-feature__card p{flex:1;font-size:.95rem;line-height:1.75;color:#526170;margin:0}
+.aml-statistics-feature__card b{color:#835c23;font-size:.9rem}
+.aml-statistics-feature__card:hover{transform:translateY(-3px);border-color:#a78a56}
+.aml-statistics-feature__card:focus-visible{outline:3px solid #a67826;outline-offset:3px}
+@media(max-width:900px){.aml-statistics-feature__cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.aml-statistics-feature__card{transition:none}.aml-statistics-feature__card:hover{transform:none}}
 </style></head>
 <body id="top">
 <a class="aml-skip-link" href="#aml-main">跳到主要內容</a>
@@ -201,7 +219,31 @@ header.topic-hero h1,header.notes-hero h1{color:#f0d8a0;font-size:clamp(1.9rem,4
 <div class="aml-curated-card__media"><img alt="" decoding="async" loading="lazy" src="/images/allen-banner.webp" width="2032" height="774"/></div>
 <div class="aml-curated-card__body"><span class="aml-curated-card__label">02 · COLLABORATION</span><h3>當組長不再一個人救火</h3><p>再看協作如何真正發生。介紹方案規劃與管理智能助理 2.0 如何協助小組組長彙整十章內容、統一格式、檢查跨章連貫性，並保留學生查證與管理判斷責任。</p><span class="aml-curated-card__go">閱讀文章 →</span></div>
 </a></div>
-</section><!-- AML_DOMAIN_CATALOG_START --><section aria-labelledby="domain-articles-title" class="wrap aml-domain-catalog" data-domain="education" id="domain-articles">
+</section>
+<!-- AML Statistics Special Collection · educational subcollection, not an eighth hall -->
+<section id="aml-statistics-feature" class="wrap aml-statistics-feature" aria-labelledby="aml-statistics-title">
+ <div class="aml-statistics-feature__head">
+  <span class="aml-statistics-feature__eyebrow">EDUCATION SPECIAL COLLECTION · 說故事學統計</span>
+  <h2 id="aml-statistics-title">讓兩位里長陪你，把統計學讀成故事。</h2>
+  <p>從平均數、抽樣、信賴區間到迴歸預測，還有最新的投票率滑桿挑戰。這是教育與學習館的統計專題入口，保留原有七大主題館架構。</p>
+  <span class="aml-statistics-feature__count">目前收錄 9 篇系列文章 · 一條八階段閱讀航線</span>
+ </div>
+ <div class="aml-statistics-feature__cards">
+  <a class="aml-statistics-feature__card aml-statistics-feature__card--story" href="/articles/election-polling-population-slider.html">
+   <span>NEW · 第 106 篇</span><h3>問了一千個人，卻沒問對人？</h3>
+   <p>選後重逢的兩位里長，把母體、加權與投票率變成三關互動滑桿。先猜，再動手找出翻轉點。</p><b>讀故事・玩滑桿 →</b>
+  </a>
+  <a class="aml-statistics-feature__card" href="/statistics-evidence-learning.html">
+   <span>GUIDED READING · 8 STAGES</span><h3>統計與證據思維</h3>
+   <p>從統計素養、資料分布、抽樣與估計，循序走向假設檢定、相關、因果思辨及預測。</p><b>進入閱讀航線 →</b>
+  </a>
+  <a class="aml-statistics-feature__card" href="/library.html?topic=statistics">
+   <span>ARTICLE COLLECTION · 9 ARTICLES</span><h3>說故事學統計｜全部文章</h3>
+   <p>想自由探索？直接查看9篇系列文章，可依日期排序、搜尋主題，從任何一篇開始。</p><b>瀏覽統計專題館藏 →</b>
+  </a>
+ </div>
+</section>
+<!-- AML_DOMAIN_CATALOG_START --><section aria-labelledby="domain-articles-title" class="wrap aml-domain-catalog" data-domain="education" id="domain-articles">
 <div class="aml-domain-catalog__head">
 <div>
 <div class="eyebrow">EXPLORE ARTICLES · Education</div>
