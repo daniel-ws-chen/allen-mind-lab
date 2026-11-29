@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-11-26T08:30:00.000Z",
+  "generatedAt": "2026-11-30T00:00:00.000+08:00",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 105,
+    "total": 106,
     "ot": 39,
     "mind": 18,
     "pbs": 26,
-    "education": 25,
+    "education": 26,
     "management": 46,
     "ai": 30,
     "notes": 17
@@ -94,6 +94,53 @@
     }
   },
   "articles": [
+    {
+      "slug": "election-polling-population-slider",
+      "title": "問了一千個人，卻沒問對人？",
+      "summary": "九合一選舉後，天龍里長與均富里長透過三關互動滑桿，探索統計母體、加權平均與投票率如何改變整體結果，並理解預測的不確定性。",
+      "date": "2026-11-30",
+      "domains": [
+        "education"
+      ],
+      "primaryDomain": "education",
+      "crossDomains": [],
+      "tag": "Education × Statistics",
+      "cardMeta": "2026.11.30 · Education × Statistics",
+      "keywords": [
+        "第106篇",
+        "統計學",
+        "說故事學統計",
+        "選舉民調",
+        "抽樣偏差",
+        "目標母體",
+        "加權平均",
+        "投票率",
+        "敏感度分析",
+        "互動滑桿",
+        "數學市",
+        "天龍里長",
+        "均富里長"
+      ],
+      "articlePath": "/articles/election-polling-population-slider.html",
+      "order": -106,
+      "canonical": "https://allenmindlab.com/articles/election-polling-population-slider",
+      "hero": "/images/articles/AML_Article_106_Poster.webp",
+      "ogImage": "/images/articles/AML_Article_106_Poster.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 明明有關係，為什麼還要畫一條線？",
+          "href": "/articles/linear-regression-prediction.html"
+        }
+      ],
+      "readingPaths": [
+        "statistics"
+      ],
+      "isNote": false
+    },
     {
       "slug": "pbs-capable-environments",
       "title": "PBS 不應只是一份計畫，而是生活情境的建構",
