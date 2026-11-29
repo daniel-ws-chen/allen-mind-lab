@@ -1,0 +1,28 @@
+name: AML statistics spotlight safety checks
+on:
+  pull_request:
+    paths:
+      - 'education.html'
+      - 'data/articles-manifest.json'
+      - 'scripts/check-statistics-spotlight.cjs'
+      - '.github/workflows/aml-statistics-spotlight-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spotlight-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate branch
+        uses: actions/checkout@v4
+      - name: Install Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: node --check scripts/check-statistics-spotlight.cjs
+      - name: Check article manifest and safe rendering logic
+        run: node scripts/check-statistics-spotlight.cjs
