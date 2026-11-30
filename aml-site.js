@@ -1577,3 +1577,36 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncPartnershipFooter,{once:true});else syncPartnershipFooter();
 })();
+
+/* AML 3.7 · public cooperation entries in desktop and mobile navigation. */
+(function(){
+  const items=[['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區']];
+  const key=p=>(p||'').replace(/\.html\/?$/,'').replace(/\/$/,'');
+  function sync(){
+    document.querySelectorAll('.aml-desktop-links .aml-nav-group').forEach(g=>{
+      const summary=g.querySelector('summary'),panel=g.querySelector('.aml-nav-panel');
+      if(!summary||!panel||summary.textContent.trim()!=='資源與聯繫')return;
+      const contact=Array.from(panel.querySelectorAll('a')).find(a=>key(a.getAttribute('href'))==='/contact');
+      items.forEach(([href,label])=>{
+        const matches=Array.from(panel.querySelectorAll('a')).filter(a=>key(a.getAttribute('href'))===key(href));
+        const a=matches.shift()||document.createElement('a');matches.forEach(x=>x.remove());a.href=href;a.textContent=label;
+        if(key(location.pathname)===key(href)){a.setAttribute('aria-current','page');summary.setAttribute('aria-current','page')}
+        if(contact)contact.before(a);else panel.append(a);
+      });
+    });
+    document.querySelectorAll('.aml-mobile-menu').forEach(menu=>{
+      const label=Array.from(menu.querySelectorAll('.aml-mobile-label')).find(x=>x.textContent.trim()==='資源與聯繫');if(!label)return;
+      const section=[];let end=label.nextElementSibling;
+      while(end&&!end.classList.contains('aml-mobile-label')){section.push(end);end=end.nextElementSibling}
+      const contact=section.find(a=>key(a.getAttribute('href'))==='/contact');
+      items.forEach(([href,name])=>{
+        const matches=section.filter(a=>key(a.getAttribute('href'))===key(href));
+        const a=matches.shift()||document.createElement('a');matches.forEach(x=>x.remove());a.href=href;a.textContent=name;
+        if(key(location.pathname)===key(href))a.setAttribute('aria-current','page');
+        menu.insertBefore(a,contact||end||null);
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
+  document.addEventListener('aml:nav-updated',sync);
+})();
