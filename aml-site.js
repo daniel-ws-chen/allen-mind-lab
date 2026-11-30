@@ -1530,7 +1530,7 @@
     ['知識館藏',[['/articles.html','主題館藏'],['/library.html','完整館藏'],['/reading-paths.html','閱讀路徑'],['/search.html','搜尋 AML']]],
     ['進階自學室',[['/self-study.html','進階自學室總覽'],['/management-self-study.html','管理學自學'],['/pbs-self-study.html','PBS 自學'],['/disability-self-study.html','認識身心障礙自學']]],
     ['互動實驗室',[['/tools.html','互動實驗室總覽'],['/tools.html#explore','互動探索艙'],['/tools.html#challenge','情境挑戰艙'],['/tools.html#support','智能支援艙'],['/tools.html#research','統計實驗艙']]],
-    ['資源與聯繫',[['/resources.html','精選資源'],['/wish.html','AML Wish'],['/contribute.html','投稿與協作'],['/contact.html','聯繫 AML']]],
+    ['資源與聯繫',[['/resources.html','精選資源'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/contact.html','聯繫 AML']]],
     ['個人學習',[['/my-aml.html','我的 AML']]]
   ];
   function normalize(){
@@ -1566,12 +1566,13 @@
       if(!group)return;
       const contact=group.querySelector('a[href="/contact.html"]');
       items.forEach(([href,label])=>{
-        const matches=Array.from(group.querySelectorAll('a[href]')).filter(a=>normalize(a.getAttribute('href'))===normalize(href));
+        const matches=Array.from(footer.querySelectorAll('.aml-footer-links a[href]')).filter(a=>normalize(a.getAttribute('href'))===normalize(href));
         const a=matches.shift()||document.createElement('a');
         matches.forEach(x=>x.remove());a.href=href;a.textContent=label;
         if(normalize(location.pathname)===normalize(href))a.setAttribute('aria-current','page');
         if(contact)contact.before(a);else group.append(a);
       });
+      footer.querySelectorAll('.aml-footer-group').forEach(g=>{if(g.querySelector('h3,h4')?.textContent.trim()==='其他資源'&&!g.querySelector('a[href]'))g.remove();});
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncPartnershipFooter,{once:true});else syncPartnershipFooter();
