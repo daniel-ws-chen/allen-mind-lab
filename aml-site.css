@@ -1905,3 +1905,27 @@ body .aml-curated-reading .aml-curated-card__go{
   outline: 3px solid #132c43;
   outline-offset: 3px;
 }
+
+/* AML 3.7 · Grow with AML, scoped partnership entrances */
+.aml-grow{box-sizing:border-box;max-width:1180px;margin:36px auto;padding:clamp(24px,4vw,48px);border:1px solid #bba471;border-radius:24px;background:#102940;color:#e5edf4;line-height:1.75}
+.aml-grow *{box-sizing:border-box}
+.aml-grow .aml-grow-kicker{color:#e4c78e;font-size:.78rem;font-weight:800;letter-spacing:.12em}
+.aml-grow h2{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.3;margin:8px 0 12px}
+.aml-grow p{color:#e5edf4;margin:0 0 18px}
+.aml-grow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.aml-grow a.aml-grow-card{display:flex;flex-direction:column;min-width:0;gap:8px;padding:22px;border:1px solid #c8d3db;border-radius:16px;color:#172f43;background:#f7f4eb;text-decoration:none;overflow-wrap:anywhere}
+.aml-grow a.aml-grow-card:nth-child(1){background:#edf2e9;border-color:#a5bd9e}
+.aml-grow a.aml-grow-card:nth-child(2){background:#e8f0f8;border-color:#a7bed7}
+.aml-grow a.aml-grow-card:nth-child(3){background:#f4eddf;border-color:#c6ab75}
+.aml-grow-card small{font-weight:800;font-size:.78rem;color:#42596b}
+.aml-grow-card strong{font-size:1.18rem;color:#142c40}
+.aml-grow-card span{color:#273e50;font-size:.95rem}
+.aml-grow-card b{margin-top:auto;padding-top:8px;color:#263f57;font-size:.9rem}
+.aml-grow a.aml-grow-card:hover,.aml-grow a.aml-grow-card:focus-visible{border-color:#7b602d;box-shadow:0 0 0 2px #d5ba81}
+.aml-grow a.aml-grow-card:hover b{text-decoration:underline}
+.aml-grow a.aml-grow-card:focus-visible{outline:3px solid #f2d18b;outline-offset:4px}
+.aml-publishing .aml-contribute-hero{background:#102940;color:#e5edf4}
+.aml-publishing .aml-contribute-hero h1{color:#f0d8a0}
+.aml-publishing .aml-contribute-inner>section{margin-bottom:36px}
+.aml-publishing .aml-contribute-inner a:not(.aml-contribute-btn){color:#214b70;text-decoration:underline}
+@media(max-width:760px){.aml-grow{margin:24px 14px;padding:22px}.aml-grow-grid{grid-template-columns:1fr}}
