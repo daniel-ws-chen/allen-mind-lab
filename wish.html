@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>AML Wish｜向 AML 許願｜Allen Mind Lab</title>
-<meta name="description" content="向 Allen Mind Lab 許願下一篇文章或下一個小工具。內容不會儲存在網站，送出時會開啟您的郵件程式，由您確認後寄給 AML。"/>
+<meta name="description" content="向 Allen Mind Lab 許願下一篇文章或下一個小工具。內容不會儲存在網站，可使用 Gmail、預設郵件程式或複製內容，由您確認後寄給 AML。"/>
 <link rel="canonical" href="https://allenmindlab.com/wish"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="/aml-site.css"/>
@@ -144,13 +144,13 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
     <div class="kicker">WHAT SHOULD AML BUILD NEXT?</div>
     <h2>你出題，AML 收到。</h2>
     <p>有些文章，從一個問題開始；有些工具，從一個不方便開始。如果你有一個「希望有人整理清楚」的主題，或一個「如果有這個工具就好了」的念頭，歡迎留下來。</p>
-    <p class="intro-note">送出時會開啟你自己的郵件程式，AML 網站不會儲存表單內容。</p>
+    <p class="intro-note">選擇 Gmail 或預設郵件程式，由你確認並寄出；也可複製內容。AML 網站不會儲存表單內容。</p>
   </div>
 
   <div class="wish-steps" aria-label="AML Wish 使用流程">
     <div class="wish-step"><span>01</span><strong>選一種願望</strong><small>文章或小工具，先告訴 AML 你想推動哪一件事。</small></div>
     <div class="wish-step"><span>02</span><strong>說清楚需要</strong><small>一句話就能開始；需要時再補充情境與期待。</small></div>
-    <div class="wish-step"><span>03</span><strong>由你確認寄出</strong><small>網站不儲存內容，最後仍由你的郵件程式確認。</small></div>
+    <div class="wish-step"><span>03</span><strong>由你確認寄出</strong><small>網站不儲存內容，最後仍由你在郵件服務中確認並寄出。</small></div>
   </div>
 
   <section class="wish-card" aria-labelledby="wish-form-title">
@@ -198,8 +198,8 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
       </div>
 
       <div class="actions">
-        <button class="btn primary" type="submit">✨ 寄出願望</button>
-        <button class="btn secondary" id="copy-wish" type="button">複製願望內容</button>
+        <button class="btn primary" type="submit">✨ 使用 Gmail 寄送願望</button>
+        <button class="btn secondary" id="copy-wish" type="button">複製願望內容</button><button class="btn secondary" id="mail-wish" type="button">開啟預設郵件程式</button>
       </div>
       <div class="status" id="wish-status" role="status" aria-live="polite"></div>
     </form>
@@ -208,7 +208,7 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
       <strong>隱私提醒</strong><br/>
       這個表單只在你的瀏覽器中整理文字，不會把內容儲存在 AML 網站。真正寄信前，你仍會在自己的郵件程式中看到並確認內容。請勿填入未經授權的個資、病歷、機構內部資料或其他敏感資訊。
     </div>
-    <p class="direct-mail">若郵件程式沒有正常開啟，也可以直接寄信至 <a href="mailto:daniel.ws.chen@gmail.com">daniel.ws.chen@gmail.com</a>，或先使用「複製願望內容」。</p>
+    <p class="direct-mail">收件信箱：<strong>daniel.ws.chen@gmail.com</strong>。若無法開啟 Gmail 或郵件程式，可複製願望內容，使用你習慣的郵件服務寄送。</p>
   </section>
 
   <p class="back"><a href="/tools.html">← 回到 AML Tools</a></p>
@@ -266,17 +266,24 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
     event.preventDefault();
     if (!valid()) return;
     const message = compose();
-    const mailto = 'mailto:' + recipient +
-      '?subject=' + encodeURIComponent(message.subject) +
-      '&body=' + encodeURIComponent(message.body);
-    status.textContent = '正在開啟你的郵件程式；請在寄出前再次確認內容。';
-    window.location.href = mailto;
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient) +
+      '&su=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
+    status.textContent = '已準備願望內容；請在 Gmail 登入、確認並按下寄出。AML 尚未收到郵件。若未開啟，請使用複製願望內容。';
+    const link = document.createElement('a');
+    link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    document.body.appendChild(link); link.click(); link.remove();
+  });
+  document.getElementById('mail-wish').addEventListener('click', function(){
+    if (!valid()) return;
+    const message = compose();
+    status.textContent = '已嘗試開啟預設郵件程式，尚未寄出。若無反應，請使用 Gmail 或複製內容。';
+    window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
   });
 
   copyBtn.addEventListener('click', async function(){
     if (!valid()) return;
     const message = compose();
-    const text = message.subject + '\n\n' + message.body;
+    const text = '收件人：' + recipient + '\n主旨：' + message.subject + '\n\n' + message.body;
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -294,7 +301,14 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
       }
       status.textContent = '願望內容已複製，可以貼到 Email 或其他訊息中。';
     } catch (error) {
-      status.textContent = '瀏覽器沒有允許自動複製；請直接使用「寄出願望」或手動複製欄位內容。';
+      let fallback = document.getElementById('wish-copy-fallback');
+      if (!fallback) {
+        fallback = document.createElement('textarea'); fallback.id = 'wish-copy-fallback';
+        fallback.readOnly = true; fallback.rows = 9; fallback.setAttribute('aria-label','可手動複製的願望內容');
+        status.after(fallback);
+      }
+      fallback.value = text; fallback.focus(); fallback.select();
+      status.textContent = '請按 Ctrl+C 或 Command+C 複製已選取的內容。';
     }
   });
 })();
