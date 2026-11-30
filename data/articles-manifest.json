@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-11-30T00:00:00.000+08:00",
+  "generatedAt": "2026-11-30",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 106,
+    "total": 107,
     "ot": 39,
     "mind": 18,
-    "pbs": 26,
-    "education": 26,
-    "management": 46,
+    "pbs": 27,
+    "education": 27,
+    "management": 47,
     "ai": 30,
     "notes": 17
   },
@@ -95,6 +95,52 @@
   },
   "articles": [
     {
+      "slug": "pbs-incident-organizational-support",
+      "title": "一次事件，不該抹煞長期的努力",
+      "summary": "從正向行為支持與組織管理出發，探討事前親師信任建構、事後風險承接、公正調查與三方權益保障，重新思考管理階層的支持責任。",
+      "date": "2026-11-30",
+      "domains": [
+        "management",
+        "pbs",
+        "education"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [
+        "pbs",
+        "education"
+      ],
+      "tag": "PBS × Management & Leadership",
+      "cardMeta": "2026.11.30 · PBS × Management & Leadership",
+      "keywords": [
+        "第107篇",
+        "正向行為支持",
+        "融合教育",
+        "親師溝通",
+        "組織支持",
+        "風險管理",
+        "公正文化",
+        "第一線工作者",
+        "心理安全感"
+      ],
+      "articlePath": "/articles/pbs-incident-organizational-support.html",
+      "order": -107,
+      "canonical": "https://allenmindlab.com/articles/pbs-incident-organizational-support",
+      "hero": "/images/articles/pbs-incident-organizational-support.webp",
+      "ogImage": "/images/articles/pbs-incident-organizational-support.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 問了一千個人，卻沒問對人？",
+          "href": "/articles/election-polling-population-slider.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "election-polling-population-slider",
       "title": "問了一千個人，卻沒問對人？",
       "summary": "九合一選舉後，天龍里長與均富里長透過三關互動滑桿，探索統計母體、加權平均與投票率如何改變整體結果，並理解預測的不確定性。",
@@ -134,6 +180,11 @@
           "kind": "previous",
           "label": "上一篇 ← 明明有關係，為什麼還要畫一條線？",
           "href": "/articles/linear-regression-prediction.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 一次事件，不該抹煞長期的努力 →",
+          "href": "/articles/pbs-incident-organizational-support.html"
         }
       ],
       "readingPaths": [
