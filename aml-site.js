@@ -1555,3 +1555,24 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalize,{once:true});else normalize();
 })();
+
+/* AML 3.7 · consistent public participation links in existing footers. */
+(function(){
+  function syncPartnershipFooter(){
+    const items=[['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區']];
+    const normalize=p=>p.replace(/\.html\/?$/,'').replace(/\/$/,'');
+    document.querySelectorAll('footer.aml-global-footer,footer.aml-garden-footer').forEach(footer=>{
+      const group=Array.from(footer.querySelectorAll('.aml-footer-group')).find(g=>g.querySelector('h3,h4')?.textContent.trim()==='資源與聯繫');
+      if(!group)return;
+      const contact=group.querySelector('a[href="/contact.html"]');
+      items.forEach(([href,label])=>{
+        const matches=Array.from(group.querySelectorAll('a[href]')).filter(a=>normalize(a.getAttribute('href'))===normalize(href));
+        const a=matches.shift()||document.createElement('a');
+        matches.forEach(x=>x.remove());a.href=href;a.textContent=label;
+        if(normalize(location.pathname)===normalize(href))a.setAttribute('aria-current','page');
+        if(contact)contact.before(a);else group.append(a);
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncPartnershipFooter,{once:true});else syncPartnershipFooter();
+})();
