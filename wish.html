@@ -121,7 +121,29 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
 @media(prefers-reduced-motion:reduce){.wish-hero .inner::after{animation:none}.choice,.btn{transition:none}}
 </style>
 
-</head>
+<style id="aml-wish-layout-37">
+/* AML 3.7: isolated hero and compact wish form. */
+header.wish-hero{display:block;min-height:0;height:auto;padding:clamp(42px,5vw,76px) 6vw;background:radial-gradient(ellipse at 78% 55%,#284764 0%,transparent 42%),linear-gradient(130deg,#071a33,#102e50);text-align:left}
+.wish-hero .aml-wish-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,240px);align-items:center;gap:clamp(20px,5vw,66px);max-width:1060px;margin:auto;position:relative}
+.wish-hero .aml-wish-hero-copy{min-width:0;display:block}
+.wish-hero .aml-wish-hero-copy .kicker{color:#e6c88c;margin-bottom:12px}
+.wish-hero .aml-wish-hero-copy h1{display:block;width:auto;max-width:none;margin:0 0 14px;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:clamp(2rem,4.1vw,3.5rem);line-height:1.25;color:#fff;overflow-wrap:normal;letter-spacing:0}
+.wish-hero .aml-wish-hero-copy p{display:block;margin:0 0 18px;max-width:640px;color:#e0eaf4;font-size:1rem;line-height:1.8}
+.wish-hero .aml-wish-hero-copy .aml-wish-tagline{color:#f0d8a0;font-size:clamp(1rem,2vw,1.2rem);font-weight:700;margin-bottom:10px}
+.wish-hero .aml-wish-start{display:inline-flex;min-height:48px;align-items:center;padding:10px 24px;border-radius:999px;background:#e1c38a;color:#102940;font-weight:800;text-decoration:none}
+.wish-hero .aml-wish-start:hover{background:#f1d9a8;text-decoration:underline}
+.wish-hero .aml-wish-start:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.aml-wish-orbit{position:relative;display:grid;place-items:center;justify-self:center;width:clamp(130px,15vw,210px);aspect-ratio:1;border-radius:50%;border:1px solid #7990a6;background:radial-gradient(circle,rgba(222,190,120,.19),rgba(255,255,255,.025) 65%);box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 36px rgba(255,255,255,.02)}
+.aml-wish-orbit span{color:#f0d8a0;font-size:clamp(3rem,6vw,5rem);line-height:1}
+.aml-wish-orbit i,.aml-wish-orbit b{position:absolute;color:#dce6ef;font-style:normal;font-size:1.5rem}
+.aml-wish-orbit i{top:13%;right:15%}.aml-wish-orbit b{bottom:14%;left:14%;font-size:1rem}
+main#aml-main.wrap{padding-top:clamp(30px,4vw,54px)}
+#wish-form-title{scroll-margin-top:120px}
+#aml-wish-form .status:empty{display:none}
+#aml-wish-form .choice:has(input:checked)::after{position:static;align-self:flex-start;white-space:nowrap;flex-shrink:0}
+#aml-wish-form .choice strong{padding-right:0}
+@media(max-width:760px){header.wish-hero{padding:38px 6vw 42px}.wish-hero .aml-wish-hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}.aml-wish-orbit{display:none}.wish-hero .aml-wish-hero-copy h1{font-size:clamp(1.85rem,7vw,2.6rem)}main#aml-main.wrap{padding-top:30px}#aml-wish-form .actions .btn{width:100%}}
+</style></head>
 <body>
 <a class="aml-skip-link" href="#aml-main">跳到主要內容</a>
 <nav aria-label="主要導覽" class="aml-global-nav"><a class="aml-brand" href="/index.html">ALLEN MIND LAB</a><div class="aml-desktop-links">
@@ -132,10 +154,15 @@ input[type="text"]:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(1
 <details class="aml-nav-group" name="aml-primary-nav"><summary>資源與聯繫</summary><div class="aml-nav-panel"><a href="/resources.html">精選資源</a><a href="/contact.html">聯繫 AML</a></div></details>
 </div><button aria-controls="aml-mobile-menu" aria-expanded="false" aria-label="開啟網站選單" class="aml-menu-toggle" type="button">☰</button><div class="aml-mobile-menu" id="aml-mobile-menu"><span class="aml-mobile-label">關於 AML</span><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a><a href="/recognition.html">專業肯定</a><span class="aml-mobile-label">主題館藏</span><a class="aml-collection-entry aml-collection-entry--overview" href="/articles.html">探索主題館藏</a><a class="aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start" href="/ot.html">職能治療與人類職能</a><a class="aml-collection-entry aml-collection-entry--core" href="/pbs.html">PBS 正向行為支持</a><a class="aml-collection-entry aml-collection-entry--core" href="/management.html">管理與領導</a><a class="aml-collection-entry aml-collection-entry--core" href="/education.html">教育與學習</a><a class="aml-collection-entry aml-collection-entry--core" href="/ai.html">AI × 實務</a><a class="aml-collection-entry aml-collection-entry--core" href="/mind.html">身心與福祉</a><a class="aml-collection-entry aml-collection-entry--notes" href="/notes.html">AML 小品集</a><a class="aml-collection-entry aml-collection-entry--library" href="/library.html">搜尋全部文章</a><span class="aml-mobile-label">閱讀路徑</span><a href="/reading-paths.html">閱讀路徑總覽</a><a href="/management-learning.html">管理實務學習</a><a href="/pbs-learning.html">PBS 實務學習</a><a href="/helper-learning.html">助人者永續實踐</a><span class="aml-mobile-label">進階自學室</span><a class="aml-study-subnav aml-study-subnav--home" href="/self-study.html">進階自學室總覽</a><a class="aml-study-subnav aml-study-subnav--management" href="/management-self-study.html">管理學自學</a><a class="aml-study-subnav aml-study-subnav--pbs" href="/pbs-self-study.html">PBS 自學</a><span class="aml-mobile-label">互動實驗室</span><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a><span class="aml-mobile-label">資源與聯繫</span><a href="/resources.html">精選資源</a><a href="/contact.html">聯繫 AML</a></div></nav>
 <header class="wish-hero">
-  <div class="inner">
-    <div class="kicker">ALLEN MIND LAB · WISH</div>
-    <h1>向 AML 許一個願 ✨</h1>
-    <p>下一篇文章，你想讀什麼？下一個 AML Tool，你希望它解決什麼問題？把需求告訴我，讓 AML 的下一步，也能從讀者真正需要的地方開始。</p>
+  <div class="aml-wish-hero-inner">
+    <div class="aml-wish-hero-copy">
+      <div class="kicker">ALLEN MIND LAB · WISH</div>
+      <h1>向 AML 許一個願</h1>
+      <p class="aml-wish-tagline">每一個願望，都可能是一顆尚未萌芽的種子。</p>
+      <p>下一篇文章，你想讀什麼？下一個工具，你希望它解決什麼問題？讓 AML 的下一步，從你真正需要的地方開始。</p>
+      <a class="aml-wish-start" href="#wish-form-title">開始許願 ↓</a>
+    </div>
+    <div class="aml-wish-orbit" aria-hidden="true"><span>✦</span><i>✧</i><b>✦</b></div>
   </div>
 </header>
 
