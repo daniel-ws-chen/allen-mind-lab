@@ -4,12 +4,12 @@
   "generatedAt": "2026-12-03",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 108,
+    "total": 109,
     "ot": 39,
     "mind": 18,
     "pbs": 28,
     "education": 27,
-    "management": 48,
+    "management": 49,
     "ai": 30,
     "notes": 17
   },
@@ -95,6 +95,47 @@
   },
   "articles": [
     {
+      "slug": "service-planning-less-is-more",
+      "title": "方案規劃的減法哲學：從包山包海到精準定位",
+      "summary": "從一場百人公民咖啡館出發，透過四個專業服務案例，探討如何聚焦服務對象、整合既有資源及從成果反推服務設計，讓有限的資源創造更具意義且可持續的服務價值。",
+      "date": "2026-12-03",
+      "domains": [
+        "management"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [],
+      "tag": "Management & Leadership",
+      "cardMeta": "2026.12.03 · Management & Leadership",
+      "keywords": [
+        "第109篇",
+        "方案規劃",
+        "經營管理",
+        "策略取捨",
+        "精準定位",
+        "差異化策略",
+        "資源整合",
+        "成果導向",
+        "職能治療管理學"
+      ],
+      "articlePath": "/articles/service-planning-less-is-more.html",
+      "order": -109,
+      "canonical": "https://allenmindlab.com/articles/service-planning-less-is-more",
+      "hero": "/images/articles/service-planning-less-is-more.webp",
+      "ogImage": "/images/articles/service-planning-less-is-more.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當照顧成為稀缺資源",
+          "href": "/articles/care-workforce-scarcity.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "care-workforce-scarcity",
       "title": "當照顧成為稀缺資源",
       "summary": "當身障家庭面臨雙重老化，照顧機構也因缺工而限制服務量能，高度需求者可能更加難以取得支持。本文從管理學觀點，探討照顧公平性、人力激勵與科技創新，思考如何建構永續的身心障礙照顧體系。",
@@ -133,6 +174,11 @@
           "kind": "previous",
           "label": "上一篇 ← 一次事件，不該抹煞長期的努力",
           "href": "/articles/pbs-incident-organizational-support.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 方案規劃的減法哲學：從包山包海到精準定位 →",
+          "href": "/articles/service-planning-less-is-more.html"
         }
       ],
       "readingPaths": [],
