@@ -1,0 +1,77 @@
+name: AML 3.7 SEO audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'data/articles-manifest.json'
+      - 'sitemap.xml'
+      - '.github/workflows/aml-seo-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only SEO audit
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, collections, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.head=True; self.in_title=False; self.title=''; self.meta=[]; self.canonical=[]; self.ld=[]; self.in_ld=False
+              def handle_starttag(self, tag, attrs):
+                  if not self.head: return
+                  a=dict(attrs)
+                  if tag=='title': self.in_title=True
+                  if tag=='meta': self.meta.append(a)
+                  if tag=='link' and 'canonical' in (a.get('rel') or '').lower().split(): self.canonical.append(a.get('href'))
+                  if tag=='script' and a.get('type')=='application/ld+json': self.ld.append(''); self.in_ld=True
+              def handle_startendtag(self,tag,attrs):
+                  self.handle_starttag(tag,attrs)
+              def handle_endtag(self,tag):
+                  if tag=='head': self.head=False
+                  if tag=='title': self.in_title=False
+                  if tag=='script': self.in_ld=False
+              def handle_data(self,data):
+                  if self.in_title: self.title+=data
+                  if self.in_ld: self.ld[-1]+=data
+          articles=json.loads(pathlib.Path('data/articles-manifest.json').read_text(encoding='utf-8'))['articles']
+          urls=[e.text for e in ET.parse('sitemap.xml').getroot().findall('.//{*}loc')]
+          titles=collections.defaultdict(list); descriptions=collections.defaultdict(list); issues=[]
+          for a in articles:
+              slug=a['slug']; path=pathlib.Path(a['articlePath'].lstrip('/')); canonical=a['canonical']
+              if urls.count(canonical)!=1: issues.append((slug,'sitemap occurrence count: '+str(urls.count(canonical))))
+              if not path.is_file(): issues.append((slug,'missing HTML')); continue
+              h=Head(); h.feed(path.read_text(encoding='utf-8'))
+              desc=[(x.get('content') or '').strip() for x in h.meta if (x.get('name') or '').lower()=='description']
+              if not h.title.strip(): issues.append((slug,'missing title'))
+              else: titles[' '.join(h.title.split()).casefold()].append(slug)
+              if len(desc)!=1 or not all(desc): issues.append((slug,'missing or repeated description'))
+              else: descriptions[' '.join(desc[0].split()).casefold()].append(slug)
+              if h.canonical!=[canonical]: issues.append((slug,'canonical mismatch'))
+              if any('noindex' in (x.get('content') or '').lower() for x in h.meta if (x.get('name') or '').lower() in ('robots','googlebot')): issues.append((slug,'noindex'))
+              if not h.ld: issues.append((slug,'missing JSON-LD'))
+              for raw in h.ld:
+                  try: json.loads(raw)
+                  except ValueError: issues.append((slug,'invalid JSON-LD'))
+              for field in ('hero','ogImage'):
+                  image=a.get(field)
+                  if image and image.startswith('/') and not image.startswith('//') and not pathlib.Path(image.lstrip('/')).is_file(): issues.append((slug,'missing '+field+': '+image))
+          for label, groups in [('title',titles),('description',descriptions)]:
+              for value, slugs in groups.items():
+                  if len(slugs)>1: issues.append((', '.join(slugs),'duplicate '+label))
+          for url,count in collections.Counter(urls).items():
+              if count>1: issues.append((url,'duplicate sitemap URL'))
+          lines=['## AML SEO audit',f'Articles scanned: {len(articles)}',f'Sitemap URLs: {len(urls)}',f'Findings: {len(issues)}','']
+          lines += [f'- {slug}: {issue}' for slug,issue in issues]
+          report='\n'.join(lines)
+          print(report)
+          import os
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f: f.write(report+'\n')
+          # Report-only rollout: no automatic edits or deployment blocking.
+          PY
