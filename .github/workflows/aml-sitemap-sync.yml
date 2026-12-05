@@ -1,0 +1,35 @@
+name: AML 3.7 Sitemap sync preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'data/articles-manifest.json'
+      - 'sitemap.xml'
+      - 'scripts/sync_article_sitemap.py'
+      - '.github/workflows/aml-sitemap-sync.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test append-only behavior
+        run: python3 scripts/sync_article_sitemap.py --self-test
+      - name: Generate sitemap preview
+        shell: bash
+        run: |
+          python3 scripts/sync_article_sitemap.py --preview "$RUNNER_TEMP/sitemap-proposed.xml" | tee "$RUNNER_TEMP/aml-sitemap-report.txt"
+          cat "$RUNNER_TEMP/aml-sitemap-report.txt" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml-sitemap-preview
+          path: |
+            ${{ runner.temp }}/sitemap-proposed.xml
+            ${{ runner.temp }}/aml-sitemap-report.txt
+          retention-days: 7
