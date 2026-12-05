@@ -132,8 +132,8 @@
       "navigation": [
         {
           "kind": "previous",
-          "label": "系列前一篇 ← 問了一千個人，卻沒問對人？",
-          "href": "/articles/election-polling-population-slider.html"
+          "label": "上一篇 ← 方案規劃的減法哲學",
+          "href": "/articles/service-planning-less-is-more.html"
         }
       ],
       "readingPaths": [
@@ -177,6 +177,11 @@
           "kind": "previous",
           "label": "上一篇 ← 當照顧成為稀缺資源",
           "href": "/articles/care-workforce-scarcity.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 驗出陽性，就一定有問題？ →",
+          "href": "/articles/screening-positive-predictive-value-bayes.html"
         }
       ],
       "readingPaths": [],
