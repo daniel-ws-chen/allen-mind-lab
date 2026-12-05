@@ -1,0 +1,32 @@
+name: AML 3.7 Site-wide link inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-site-links.py'
+      - '.github/workflows/aml-site-link-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory local links and reachability
+        env:
+          AML_AUDIT_OUTPUT: /tmp/aml-site-link-audit.json
+        run: |
+          set -euo pipefail
+          python3 scripts/audit-site-links.py | tee /tmp/aml-site-link-summary.txt
+          cat /tmp/aml-site-link-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml-site-link-inventory
+          path: |
+            /tmp/aml-site-link-audit.json
+            /tmp/aml-site-link-summary.txt
+          retention-days: 7
