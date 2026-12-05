@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -87,7 +87,7 @@ jobs:
             for(const path of routes){
               await go(path);
               await check('Desktop cooperation menu '+path,async()=>{
-                const group=page.locator('.aml-desktop-links .aml-nav-group').filter({has:page.locator('summary').getByText('資源與聯繫',{exact:true})});
+                const group=page.locator('.aml-desktop-links .aml-nav-group').filter({has:page.locator('summary').filter({hasText:/^資源與聯繫$/})});
                 assert.equal(await group.count(),1);
                 const summary=group.locator('summary');
                 if(!await group.evaluate(e=>e.open)) await summary.click();
