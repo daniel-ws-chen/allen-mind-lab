@@ -1524,6 +1524,32 @@
       });
       utility.append(routeGroup);
     }
+    // AML 3.7: explicitly curated article-to-tool links, not domain-wide recommendations.
+    const articleToolMap = {
+      'behavior-as-message-pbs': ['/tools/pbs/', 'PBS 行為理解館'],
+      'pbs-support-transition-real-life': ['/tools/pbs-transition-assessment.html', '跨系統轉銜規劃智能助理'],
+      'service-planning-less-is-more': ['/tools/management-coach/', '方案規劃與管理智能助理'],
+      'ot-management-world-cafe-ai-collaboration': ['/tools/management-coach/', '方案規劃與管理智能助理'],
+      'helper-self-awareness': ['/tools/self-awareness/', '自我覺察館']
+    };
+    if (Object.prototype.hasOwnProperty.call(articleToolMap, current.slug)) {
+      const [href, label] = articleToolMap[current.slug];
+      const normalizeToolPath = value => {
+        try {
+          const u = new URL(value, location.href);
+          return u.origin === location.origin ? u.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') : '';
+        } catch (_) { return ''; }
+      };
+      const alreadyLinked = Array.from(document.querySelectorAll('a[href]')).some(a =>
+        !a.closest('.aml-global-nav, .aml-global-footer, .aml-garden-footer, section.aml-article-footer-nav') &&
+        normalizeToolPath(a.getAttribute('href')) === normalizeToolPath(href)
+      );
+      if (!alreadyLinked) {
+        const practice = el('div', 'aml-article-footer-nav__course');
+        practice.append(el('span', '', '相關實作工具'), link(href, label + ' →'));
+        utility.append(practice);
+      }
+    }
     const routes = seriesLinks(current, articles, prev, next);
     if (routes.length) {
       const course = el('div', 'aml-article-footer-nav__course');
