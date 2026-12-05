@@ -1502,6 +1502,28 @@
     const utility = el('div', 'aml-article-footer-nav__utility');
     utility.append(link('/articles.html', 'Articles 總館'));
     utility.append(link('#top', '↑ 回到頁首'));
+    // AML 3.7: concise reading-route entry points from existing manifest tags.
+    const readingRouteMap = {
+      management: ['/management-learning.html', '管理實務學習'],
+      pbs: ['/pbs-learning.html', 'PBS 實務學習'],
+      helper: ['/helper-learning.html', '助人者永續實踐'],
+      adhd: ['/adhd-self-understanding-learning.html', 'ADHD × 自我理解'],
+      'ot-beyond-clinic': ['/ot-beyond-clinic-learning.html', '跨越治療室'],
+      'disability-support-knowledge-series': ['/disability-learning.html', '認識身心障礙'],
+      'ai-practice': ['/ai-practice-learning.html', 'AI × 專業實踐'],
+      'statistics-evidence': ['/statistics-evidence-learning.html', '統計與證據思維']
+    };
+    const readingRouteIds = Array.from(new Set(Array.isArray(current.readingPaths) ? current.readingPaths : []))
+      .filter(id => Object.prototype.hasOwnProperty.call(readingRouteMap, id));
+    if (readingRouteIds.length) {
+      const routeGroup = el('div', 'aml-article-footer-nav__course');
+      routeGroup.append(el('span', '', '閱讀航線'));
+      readingRouteIds.forEach(id => {
+        const [href, name] = readingRouteMap[id];
+        routeGroup.append(link(href, name + ' →'));
+      });
+      utility.append(routeGroup);
+    }
     const routes = seriesLinks(current, articles, prev, next);
     if (routes.length) {
       const course = el('div', 'aml-article-footer-nav__course');
