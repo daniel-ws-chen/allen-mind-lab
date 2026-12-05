@@ -1,0 +1,173 @@
+name: AML 3.7 Public contact browser QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'contact.html'
+      - 'contribute.html'
+      - 'wish.html'
+      - 'publishing-partnerships.html'
+      - 'aml-site.js'
+      - 'aml-site.css'
+      - '.github/workflows/aml-public-contact-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Serve local repository
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/aml-contact-http.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/contact.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Test public cooperation pages without sending mail
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS' | tee /tmp/aml-contact-report.txt
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const base = 'http://127.0.0.1:8765';
+          const recipient = 'daniel.ws.chen@gmail.com';
+          const routes = ['/contribute.html','/wish.html','/publishing-partnerships.html','/contact.html'];
+          const browser = await chromium.launch();
+          let passed=0;
+          const check = async (name,fn) => { await fn(); console.log('PASS: '+name); passed++; };
+          try {
+            const context = await browser.newContext({viewport:{width:1366,height:900}});
+            // All external requests are blocked, including Gmail. No outgoing email.
+            await context.route('**/*', route => new URL(route.request().url()).origin===base ? route.continue() : route.abort());
+            await context.addInitScript(() => {
+              window.__amlQA = { clicks:[], copied:[], failCopy:false };
+              const original = HTMLAnchorElement.prototype.click;
+              HTMLAnchorElement.prototype.click = function(){
+                if (/^(https:\/\/mail\.google\.com\/|mailto:)/.test(this.href)) {
+                  window.__amlQA.clicks.push(this.href); return;
+                }
+                return original.call(this);
+              };
+              Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+                writeText: async text => {
+                  if(window.__amlQA.failCopy) throw Error('simulated clipboard denial');
+                  window.__amlQA.copied.push(text);
+                }
+              }});
+            });
+            const page=await context.newPage();
+            async function go(path) {
+              const r=await page.goto(base+path,{waitUntil:'load'});
+              assert.equal(r.status(),200,path);
+            }
+            async function checkLinks(minimum) {
+              const links=await page.locator('a[href^="https://mail.google.com/mail/"], a[href^="mailto:"]').evaluateAll(xs=>xs.map(x=>x.href));
+              assert(links.length>=minimum, 'missing mail links');
+              for(const raw of links){
+                const u=new URL(raw);
+                if(u.protocol==='mailto:') assert.equal(decodeURIComponent(u.pathname),recipient);
+                else {assert.equal(u.searchParams.get('to'),recipient); assert.equal(u.searchParams.get('view'),'cm');}
+              }
+              return links;
+            }
+            for(const path of routes){
+              await go(path);
+              await check('Desktop cooperation menu '+path,async()=>{
+                const group=page.locator('.aml-desktop-links .aml-nav-group').filter({has:page.locator('summary').getByText('資源與聯繫',{exact:true})});
+                assert.equal(await group.count(),1);
+                const summary=group.locator('summary');
+                if(!await group.evaluate(e=>e.open)) await summary.click();
+                for(const href of routes){
+                  const link=group.locator('a[href="'+href+'"]');
+                  assert.equal(await link.count(),1,href);
+                  assert(await link.isVisible(),href);
+                }
+              });
+            }
+            await page.setViewportSize({width:390,height:844});
+            for(const path of routes){
+              await go(path);
+              await check('Mobile cooperation menu '+path,async()=>{
+                const toggle=page.locator('.aml-menu-toggle').first();
+                if(await toggle.getAttribute('aria-expanded')!=='true') await toggle.click();
+                const menu=page.locator('.aml-mobile-menu').first();
+                for(const href of routes){
+                  const link=menu.locator('a[href="'+href+'"]');
+                  assert.equal(await link.count(),1,href);
+                  assert(await link.isVisible(),href);
+                }
+              });
+            }
+            await page.setViewportSize({width:1366,height:900});
+            await go('/contact.html');
+            await check('Contact mail destinations',()=>checkLinks(2));
+            await check('Contact copy and denial fallback',async()=>{
+              await page.locator('#aml-contact-copy').click();
+              assert.equal(await page.evaluate(()=>window.__amlQA.copied.at(-1)),recipient);
+              await page.evaluate(()=>window.__amlQA.failCopy=true);
+              await page.locator('#aml-contact-copy').click();
+              await page.waitForFunction(()=>document.querySelector('#aml-contact-status').textContent.includes('Ctrl+C'));
+            });
+            await go('/contribute.html');
+            await check('Contribution and collaboration templates',async()=>{
+              const links=await checkLinks(4);
+              const gmail=links.map(x=>new URL(x)).filter(x=>x.protocol==='https:');
+              assert(gmail.some(x=>x.searchParams.get('su')?.includes('投稿')));
+              assert(gmail.some(x=>x.searchParams.get('su')?.includes('協作')));
+              assert(gmail.every(x=>x.searchParams.get('body')?.includes('聯絡方式')));
+            });
+            await go('/publishing-partnerships.html');
+            await check('Publisher inquiry template',async()=>{
+              const links=await checkLinks(2);
+              assert(links.map(x=>new URL(x)).some(x=>x.searchParams.get('su')?.includes('出版')&&x.searchParams.get('body')?.includes('合作方向')));
+            });
+            await go('/wish.html');
+            await check('Wish required field',async()=>{
+              await page.locator('#aml-wish-form button[type=submit]').click();
+              assert.equal(await page.locator('#wish-title').evaluate(e=>e.validity.valueMissing),true);
+              assert.equal(await page.evaluate(()=>window.__amlQA.clicks.length),0);
+            });
+            await page.locator('input[name=wishType][value=tool]').check();
+            await page.locator('#wish-title').fill('測試願望 A&B + # 中文');
+            await page.locator('#wish-detail').fill('虛構測試內容，不含個資');
+            await page.locator('#wish-role').selectOption({label:'一般讀者'});
+            await check('Wish Gmail compose intercepted',async()=>{
+              await page.locator('#aml-wish-form button[type=submit]').click();
+              const raw=await page.evaluate(()=>window.__amlQA.clicks.at(-1));
+              const u=new URL(raw);
+              assert.equal(u.searchParams.get('to'),recipient);
+              assert(u.searchParams.get('su').includes('測試願望 A&B + # 中文'));
+              assert(u.searchParams.get('body').includes('虛構測試內容，不含個資'));
+              assert(u.searchParams.get('body').includes('下一個小工具'));
+              assert((await page.locator('#wish-status').textContent()).includes('尚未收到郵件'));
+            });
+            await check('Wish clipboard and denial fallback',async()=>{
+              await page.locator('#copy-wish').click();
+              await page.waitForFunction(()=>window.__amlQA.copied.length>0);
+              assert((await page.evaluate(()=>window.__amlQA.copied.at(-1))).includes('測試願望 A&B + # 中文'));
+              await page.evaluate(()=>window.__amlQA.failCopy=true);
+              await page.locator('#copy-wish').click();
+              const fallback=page.locator('#wish-copy-fallback');
+              await fallback.waitFor({state:'visible'});
+              assert((await fallback.inputValue()).includes(recipient));
+            });
+            console.log('TOTAL PASSED: '+passed);
+            console.log('Local repository test only. External requests blocked; no email sent.');
+            await context.close();
+          } finally { await browser.close(); }
+          JS
+          cat /tmp/aml-contact-report.txt >> "$GITHUB_STEP_SUMMARY"
