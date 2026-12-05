@@ -1610,3 +1610,45 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
   document.addEventListener('aml:nav-updated',sync);
 })();
+
+
+/* AML 3.7 — expose all existing reading routes in desktop and mobile navigation.
+   Preserve existing links, labels, layout and article navigation. */
+(function(){
+  const items=[
+    ['/reading-paths.html','閱讀路徑總覽'],
+    ['/management-learning.html','管理實務學習'],
+    ['/pbs-learning.html','PBS 實務學習'],
+    ['/helper-learning.html','助人者永續實踐'],
+    ['/disability-learning.html','認識身心障礙'],
+    ['/ot-beyond-clinic-learning.html','跨越治療室'],
+    ['/ai-practice-learning.html','AI × 專業實踐'],
+    ['/statistics-evidence-learning.html','統計與證據思維'],
+    ['/adhd-self-understanding-learning.html','ADHD × 自我理解']
+  ];
+  const key=p=>(p||'').replace(/\.html\/?$/,'').replace(/\/$/,'');
+  function addMissing(root,existing,before){
+    const known=new Set(existing.map(a=>key(a.getAttribute('href'))));
+    items.forEach(([href,label])=>{
+      if(known.has(key(href)))return;
+      const a=document.createElement('a');a.href=href;a.textContent=label;
+      if(key(location.pathname)===key(href))a.setAttribute('aria-current','page');
+      root.insertBefore(a,before||null);known.add(key(href));
+    });
+  }
+  function sync(){
+    document.querySelectorAll('.aml-desktop-links .aml-nav-group').forEach(g=>{
+      const summary=g.querySelector('summary'),panel=g.querySelector('.aml-nav-panel');
+      if(summary&&panel&&summary.textContent.trim()==='閱讀路徑')addMissing(panel,Array.from(panel.querySelectorAll('a[href]')),null);
+    });
+    document.querySelectorAll('.aml-mobile-menu').forEach(menu=>{
+      const label=Array.from(menu.querySelectorAll('.aml-mobile-label')).find(x=>x.textContent.trim()==='閱讀路徑');
+      if(!label)return;
+      const links=[];let next=label.nextElementSibling;
+      while(next&&!next.classList.contains('aml-mobile-label')){if(next.matches('a[href]'))links.push(next);next=next.nextElementSibling}
+      addMissing(menu,links,next);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
+  document.addEventListener('aml:nav-updated',sync);
+})();
