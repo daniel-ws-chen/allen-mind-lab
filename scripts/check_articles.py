@@ -271,7 +271,13 @@ def main():
             err(f"MISSING ARTICLE FILE: {p}")
             continue
         html = file.read_text(encoding="utf-8")
-        required_markers = ("aml-global-nav", "aml-article-footer-nav", "aml-global-footer") if indexed[p].get("isNote") else REQUIRED
+        required_markers = (
+            ("aml-global-nav", "aml-article-footer-nav", "aml-global-footer")
+            if indexed[p].get("isNote")
+            else ("aml-global-nav", "aml106-heading", "aml106-hero", "aml106-share", "aml-article-footer-nav", "aml-global-footer")
+            if p == "articles/election-polling-population-slider.html"
+            else REQUIRED
+        )
         for marker in required_markers:
             if marker not in html: err(f"{p}: missing AML template component {marker}")
         if "<h1" not in html or "<main" not in html:
