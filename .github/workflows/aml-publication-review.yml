@@ -1,0 +1,76 @@
+name: AML 3.7 Publication review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'data/articles-manifest.json'
+      - 'sitemap.xml'
+      - 'images/**'
+      - 'scripts/review_publication_diff.py'
+      - '.github/workflows/aml-publication-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'data/articles-manifest.json'
+      - 'sitemap.xml'
+      - 'scripts/review_publication_diff.py'
+      - '.github/workflows/aml-publication-review.yml'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Base commit SHA (empty uses parent of selected commit)'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Self-test difference classifier
+        run: python3 scripts/review_publication_diff.py --self-test
+      - name: Generate publication review
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+          MANUAL_BASE: ${{ inputs.base }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) BASE=$(git merge-base "$PR_BASE" HEAD) ;;
+            push) BASE="$PUSH_BASE" ;;
+            *) BASE="${MANUAL_BASE:-$(git rev-parse HEAD^)}" ;;
+          esac
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$BASE^{commit}"; then
+            echo "Invalid or unavailable base commit; review cannot proceed." >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/aml-review"
+          python3 scripts/review_publication_diff.py --base "$BASE" | tee "$RUNNER_TEMP/aml-review/diff.txt"
+          {
+            echo '## AML publication review — read-only'
+            echo "Base: $BASE"
+            echo "Head: $(git rev-parse HEAD)"
+            echo
+            echo '### Difference classification'
+            cat "$RUNNER_TEMP/aml-review/diff.txt"
+            echo
+            echo '### Scope'
+            echo 'This report does not assert that the separate publishing, SEO, footer or browser workflows passed.'
+            echo 'CHECK and REVIEW require human inspection. Push runs are retrospective; PR runs are pre-merge.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aml-publication-review
+          path: ${{ runner.temp }}/aml-review/
+          retention-days: 7
