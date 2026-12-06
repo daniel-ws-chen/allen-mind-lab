@@ -4,12 +4,12 @@
   "generatedAt": "2026-12-06",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 111,
+    "total": 112,
     "ot": 39,
     "mind": 18,
-    "pbs": 28,
+    "pbs": 29,
     "education": 28,
-    "management": 50,
+    "management": 51,
     "ai": 30,
     "notes": 17
   },
@@ -95,6 +95,48 @@
   },
   "articles": [
     {
+      "slug": "pbs-medical-to-life-stability",
+      "title": "從醫療穩定到生活穩定：身心障礙者情緒行為支持的跨系統轉銜",
+      "summary": "醫療穩定不等於生活穩定。本文從正向行為支持與管理學觀點，探討反覆住院、照顧負荷及醫療社福轉銜困境，倡議透過共同支持策略、觀察紀錄及持續品質改善，讓每一次轉銜都能累積成果。",
+      "date": "2026-12-06",
+      "domains": [
+        "pbs",
+        "management"
+      ],
+      "primaryDomain": "pbs",
+      "crossDomains": [
+        "management"
+      ],
+      "tag": "PBS × Management & Leadership",
+      "cardMeta": "2026.12.06 · PBS × Management & Leadership",
+      "keywords": [
+        "第112篇",
+        "正向行為支持",
+        "情緒行為支持",
+        "精神醫療",
+        "跨系統轉銜",
+        "照顧協力",
+        "持續品質改善"
+      ],
+      "articlePath": "/articles/pbs-medical-to-life-stability.html",
+      "order": -112,
+      "canonical": "https://allenmindlab.com/articles/pbs-medical-to-life-stability",
+      "hero": "/images/articles/pbs-medical-to-life-stability.webp",
+      "ogImage": "/images/articles/pbs-medical-to-life-stability.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當需要照顧的人越來越多，能夠照顧的人卻越來越少",
+          "href": "/articles/care-workforce-supply-demand-gap.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "care-workforce-supply-demand-gap",
       "title": "當需要照顧的人越來越多，能夠照顧的人卻越來越少",
       "summary": "少子高齡化使照顧需求可能持續增加，人力供給卻日益緊縮。本文從管理學角度探討照顧供需剪刀差、人力排擠效應、地下照顧市場及監督制度，重新思考公共建設與照顧體系的永續發展。",
@@ -133,6 +175,11 @@
           "kind": "previous",
           "label": "上一篇 ← 驗出陽性，就一定有問題？",
           "href": "/articles/screening-positive-predictive-value-bayes.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 從醫療穩定到生活穩定：身心障礙者情緒行為支持的跨系統轉銜",
+          "href": "/articles/pbs-medical-to-life-stability.html"
         }
       ],
       "readingPaths": [],
