@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 113,
+    "total": 114,
     "ot": 39,
     "mind": 18,
-    "pbs": 29,
+    "pbs": 30,
     "education": 28,
     "management": 52,
     "ai": 30,
@@ -95,6 +95,46 @@
   },
   "articles": [
     {
+      "slug": "pbs-community-support-after-graduation",
+      "title": "畢業之後，如何繼續留在社區？",
+      "summary": "特殊教育學校畢業後，具有高度情緒行為支持需求的年輕人可能面臨照顧斷層。本文從情支中心的實務觀察出發，探討如何透過PBS強化社區支持量能，讓服務對象延續社區生活，也讓家庭照顧者保有自己的人生。",
+      "date": "2026-12-08",
+      "domains": [
+        "pbs"
+      ],
+      "primaryDomain": "pbs",
+      "crossDomains": [],
+      "tag": "PBS",
+      "cardMeta": "2026.12.08 · PBS",
+      "keywords": [
+        "第114篇",
+        "正向行為支持",
+        "特殊教育轉銜",
+        "去機構化",
+        "CRPD",
+        "社區支持",
+        "家庭照顧",
+        "社福缺工"
+      ],
+      "articlePath": "/articles/pbs-community-support-after-graduation.html",
+      "order": -114,
+      "canonical": "https://allenmindlab.com/articles/pbs-community-support-after-graduation",
+      "hero": "/images/articles/pbs-community-support-after-graduation.webp",
+      "ogImage": "/images/articles/pbs-community-support-after-graduation.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 錢花了，問題還在——從資訊系統優化談管理的盲點",
+          "href": "/articles/system-optimization-accountability.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "system-optimization-accountability",
       "title": "錢花了，問題還在——從資訊系統優化談管理的盲點",
       "summary": "資訊系統更新了，問題卻依然存在。本文從年度套印錯誤的實務案例出發，探討局部最佳化、全流程管理與當責文化，反思如何讓組織的專業分工真正轉化為整體改善成果。",
@@ -130,6 +170,11 @@
           "kind": "previous",
           "label": "上一篇 ← 從醫療穩定到生活穩定：身心障礙者情緒行為支持的跨系統轉銜",
           "href": "/articles/pbs-medical-to-life-stability.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 畢業之後，如何繼續留在社區？",
+          "href": "/articles/pbs-community-support-after-graduation.html"
         }
       ],
       "readingPaths": [],
