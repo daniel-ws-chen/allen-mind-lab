@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 115,
+    "total": 116,
     "ot": 39,
     "mind": 18,
     "pbs": 30,
     "education": 28,
     "management": 52,
     "ai": 30,
-    "notes": 18
+    "notes": 19
   },
   "featuredReading": [
     "pbs-capable-environments",
@@ -95,6 +95,44 @@
   },
   "articles": [
     {
+      "slug": "knowledge-garden-without-walls",
+      "title": "知識花園，沒有圍牆",
+      "summary": "一封意料之外的閱讀交流來信，促成 AML 交流互動館的誕生。從原創知識分享到跨站共讀與觀點交流，Allen Mind Lab 3.8 在真實需求與外部回饋中，逐漸長出新的發展方向。",
+      "date": "2026-12-09",
+      "domains": [
+        "notes"
+      ],
+      "primaryDomain": "notes",
+      "crossDomains": [],
+      "tag": "AML Notes",
+      "cardMeta": "2026.12.09 · AML Notes",
+      "keywords": [
+        "第116篇",
+        "AML 3.8",
+        "知識交流",
+        "跨領域學習",
+        "實踐淬煉學習",
+        "人間結構"
+      ],
+      "articlePath": "/articles/knowledge-garden-without-walls.html",
+      "order": -116,
+      "canonical": "https://allenmindlab.com/articles/knowledge-garden-without-walls",
+      "hero": "/images/aml-garden-library.webp",
+      "ogImage": "/images/aml-garden-library.webp",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 第四張椅子：一場跨越時空的生命對話",
+          "href": "/articles/the-fourth-chair.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": true
+    },
+    {
       "slug": "the-fourth-chair",
       "title": "第四張椅子：一場跨越時空的生命對話",
       "summary": "從朋友分享的 GPT 新玩法出發，與杜拉克、法蘭克及榮格展開一場想像中的跨時空對話，探索 AI 眼中的自己，並透過三道 GPT 指令，邀請讀者展開自己的生命探索。",
@@ -127,6 +165,11 @@
           "kind": "previous",
           "label": "上一篇 ← 畢業之後，如何繼續留在社區？",
           "href": "/articles/pbs-community-support-after-graduation.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 知識花園，沒有圍牆",
+          "href": "/articles/knowledge-garden-without-walls.html"
         }
       ],
       "readingPaths": [],

@@ -31,6 +31,8 @@ const STATIC_PAGES = [
   ['pbs-companion-web.html','工具','PBS 智能助理'],
   ['pbs-transition-assessment.html','工具','跨系統轉銜評估'],
   ['resources.html','資源','精選資源'],
+  ['exchange.html','資源','交流互動館'],
+  ['exchange-001.html','資源','交流紀錄 NO.001'],
   ['research.html','關於','研究'],
   ['publications.html','關於','出版與成果'],
   ['recognition.html','關於','專業肯定'],
