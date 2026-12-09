@@ -346,6 +346,16 @@ function transformCompactFooter(html, relativePath) {
   return html.replace(original,updated).replace(/<\/head>/i,compactFooterStyle+"</head>");
 }
 
+
+function addExchangeEntry(html) {
+  const entry='<a href="/exchange.html">交流互動館</a>';
+  const extend=block=>block.includes('href="/exchange.html"')?block:block.replace(/<a\b[^>]*href=["']\/resources\.html["'][^>]*>[\s\S]*?<\/a>/i,m=>m+entry);
+  return html.replace(/<nav\b[^>]*\bclass=["'][^"']*\baml-global-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/gi,block=>block
+    .replace(/<details\b[^>]*>\s*<summary>資源與聯繫<\/summary>[\s\S]*?<\/details>/gi,extend)
+    .replace(/<span\b[^>]*class=["'][^"']*\baml-mobile-label\b[^"']*["'][^>]*>資源與聯繫<\/span>[\s\S]*?(?=<span\b[^>]*class=["'][^"']*\baml-mobile-label\b|<\/div>\s*<\/nav>)/gi,extend))
+    .replace(/<footer\b[^>]*\bclass=["'][^"']*\baml-global-footer\b[^"']*["'][^>]*>[\s\S]*?<\/footer>/gi,block=>block.replace(/<div\b[^>]*class=["'][^"']*\baml-footer-group\b[^"']*["'][^>]*>\s*<h[34]>資源與聯繫<\/h[34]>[\s\S]*?<\/div>/gi,extend));
+}
+
 function patchHtmlFiles(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -356,7 +366,8 @@ function patchHtmlFiles(dir) {
     if (!/\.html?$/i.test(name)) continue;
     const before = readFileSync(p, "utf8");
     const after = transformCompactFooter(transform(normalizePublicNavigation(addReadingRouteEntries(addContributionEntry(ensureSkipLink(before)))), name, gardenFooterStyle), p.slice(dist.length+1).split('\\').join('/'));
-    if (after !== before) writeFileSync(p, after, "utf8");
+    const linked = addExchangeEntry(after);
+    if (linked !== before) writeFileSync(p, linked, "utf8");
   }
 }
 
