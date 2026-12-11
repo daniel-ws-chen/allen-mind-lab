@@ -1,16 +1,16 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-11",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 116,
-    "ot": 39,
+    "total": 117,
+    "ot": 40,
     "mind": 18,
     "pbs": 30,
     "education": 28,
     "management": 52,
-    "ai": 30,
+    "ai": 31,
     "notes": 19
   },
   "featuredReading": [
@@ -94,6 +94,47 @@
     }
   },
   "articles": [
+    {
+      "slug": "ai-social-outsourcing-moho",
+      "title": "當社交功能都外包給 AI，人類還剩下什麼？",
+      "summary": "從10億 Token 的行銷浪潮出發，透過消費心理學與人類職能模式（MOHO），反思 AI 時代的自主選擇、真實互動、實務經驗，以及人類有意義的職能參與。",
+      "date": "2026-12-11",
+      "domains": [
+        "ai",
+        "ot"
+      ],
+      "primaryDomain": "ai",
+      "crossDomains": [
+        "ot"
+      ],
+      "tag": "AI × Practice",
+      "cardMeta": "2026.12.11 · AI × Practice × OT & Human Occupation",
+      "keywords": [
+        "第117篇",
+        "MOHO",
+        "職能參與",
+        "AI Agent",
+        "從眾效應",
+        "自主選擇",
+        "人際互動"
+      ],
+      "articlePath": "/articles/ai-social-outsourcing-moho.html",
+      "order": -117,
+      "canonical": "https://allenmindlab.com/articles/ai-social-outsourcing-moho",
+      "hero": "/images/articles/ai-social-outsourcing-moho.webp",
+      "ogImage": "/images/articles/ai-social-outsourcing-moho.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 知識花園，沒有圍牆",
+          "href": "/articles/knowledge-garden-without-walls.html"
+        }
+      ],
+      "readingPaths": []
+    },
     {
       "slug": "knowledge-garden-without-walls",
       "title": "知識花園，沒有圍牆",
