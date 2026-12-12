@@ -578,22 +578,36 @@ const grid=document.getElementById("aml-article-grid"); if(!grid)return;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 try{
  const res=await fetch("/data/articles-manifest.json",{cache:"no-cache"}); if(!res.ok)throw 0;
- const manifest=await res.json(); const articles=[...(manifest.articles||[])];
+ const manifest=await res.json(); const articles=[...(manifest.articles||[])]; if(!articles.length || !articles.every(a=>a?.slug && a.title && a.date))throw new Error("Empty catalog");
  grid.innerHTML=articles.map((a,i)=>'<a class="article-card" data-category="'+esc((a.domains||[]).join(" "))+'" data-date="'+esc(a.date)+'" data-keywords="'+esc((a.keywords||[]).join(" "))+'" data-order="'+esc(a.order??i)+'" href="'+esc(a.articlePath||("/articles/"+a.slug+".html"))+'"><div class="meta">'+esc(a.date.replaceAll("-","."))+'</div><span class="tag">'+esc(a.tag||a.primaryDomain||"AML")+'</span><h2>'+esc(a.title)+'</h2><p>'+esc(a.summary||"")+'</p><div class="read">閱讀文章 →</div></a>').join("");
  const statisticsSlugs=new Set(articles.filter(a=>(a.readingPaths||[]).includes("statistics-evidence")).map(a=>a.slug));
  for(const article of articles){if(statisticsSlugs.has(article.slug)){const href=article.articlePath||("/articles/"+article.slug+".html");const card=Array.from(grid.querySelectorAll("a.article-card[href]")).find(c=>c.getAttribute("href")===href);if(card){card.dataset.category=((card.dataset.category||"")+" statistics").trim();}}}
  const cards=Array.from(grid.querySelectorAll("a.article-card[href]")),buttons=Array.from(document.querySelectorAll(".filter-btn[data-filter]")),search=document.getElementById("aml-article-query"),submit=document.getElementById("aml-article-submit"),clear=document.getElementById("aml-article-clear"),jump=document.getElementById("aml-search-jump"),feedback=document.getElementById("aml-search-feedback-text"),sort=document.getElementById("aml-article-sort"),status=document.getElementById("aml-article-result-count"),empty=document.getElementById("aml-article-empty"),reset=document.getElementById("aml-article-reset");
  let active="all",lastCount=cards.length; const normalize=v=>String(v||"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
- const records=cards.map((card,index)=>({card,index,categories:(card.dataset.category||"").split(/\s+/).filter(Boolean),date:card.dataset.date||"0000-00-00",order:Number(card.dataset.order||index),title:card.querySelector("h2")?.textContent.trim()||"",searchable:normalize([card.textContent,card.dataset.keywords,card.dataset.category].join(" "))}));
+ const records=cards.map((card,index)=>({card,index,href:card.getAttribute("href"),categories:(card.dataset.category||"").split(/\s+/).filter(Boolean),date:card.dataset.date||"0000-00-00",order:Number(card.dataset.order||index),title:card.querySelector("h2")?.textContent.trim()||"",searchable:normalize([card.textContent,card.dataset.keywords,card.dataset.category].join(" "))}));
  const collator=new Intl.Collator("zh-Hant",{numeric:true,sensitivity:"base"});
  const filterLabel=()=>{const b=buttons.find(x=>x.dataset.filter===active);if(!b||active==="all")return"";const c=b.cloneNode(true);c.querySelectorAll(".filter-count").forEach(x=>x.remove());return c.textContent.trim()};
- function render(){const query=search.value.trim(),terms=normalize(query).split(" ").filter(Boolean),matching=records.filter(r=>(active==="all"||r.categories.includes(active))&&terms.every(t=>r.searchable.includes(t))),mode=sort.value;matching.sort((a,b)=>mode==="title"?collator.compare(a.title,b.title)||a.order-b.order:(mode==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date))||a.order-b.order);const visible=new Set(matching);records.forEach(r=>r.card.hidden=!visible.has(r));matching.forEach(r=>grid.appendChild(r.card));lastCount=matching.length;const topic=filterLabel();feedback.innerHTML=query&&topic?'找到 <strong>'+matching.length+'</strong> 篇「'+esc(query)+'」相關文章 · '+esc(topic):query?'找到 <strong>'+matching.length+'</strong> 篇符合「'+esc(query)+'」的文章':topic?esc(topic)+' · 找到 <strong>'+matching.length+'</strong> 篇文章':'目前共有 <strong>'+matching.length+'</strong> 篇文章';status.textContent=(query||topic)?'搜尋結果 · '+matching.length+' 篇':'全部文章 · '+matching.length+' 篇';empty.hidden=matching.length!==0;clear.hidden=!search.value;jump.textContent=matching.length?"查看文章 ↓":"調整搜尋條件 ↑";}
+ const shortTerms={ot:/(?:^|[^a-z])ot(?![a-z])/,ai:/(?:^|[^a-z])ai(?![a-z])/};
+ const matches=(text,t)=>t==="ot"||t==="ai"?shortTerms[t].test(text):text.includes(t);
+ const halls=new Set(["ai","ot","management","education","mind","pbs","notes"]);
+ function render(){const query=search.value.trim(),terms=normalize(query).split(" ").filter(Boolean),matching=records.filter(r=>(active==="all"||r.categories.includes(active))&&terms.every(t=>matches(r.searchable,t))),mode=sort.value;matching.sort((a,b)=>mode==="title"?collator.compare(a.title,b.title)||a.order-b.order:(mode==="oldest"?a.date.localeCompare(b.date):b.date.localeCompare(a.date))||a.order-b.order);const visible=new Set(matching);records.forEach(r=>r.card.hidden=!visible.has(r));matching.forEach(r=>{
+   r.card.setAttribute("href",halls.has(active)?r.href+"?from="+active:r.href);
+   grid.appendChild(r.card);
+ });lastCount=matching.length;const topic=filterLabel();feedback.innerHTML=query&&topic?'找到 <strong>'+matching.length+'</strong> 篇「'+esc(query)+'」相關文章 · '+esc(topic):query?'找到 <strong>'+matching.length+'</strong> 篇符合「'+esc(query)+'」的文章':topic?esc(topic)+' · 找到 <strong>'+matching.length+'</strong> 篇文章':'目前共有 <strong>'+matching.length+'</strong> 篇文章';status.textContent=(query||topic)?'搜尋結果 · '+matching.length+' 篇':'全部文章 · '+matching.length+' 篇';empty.hidden=matching.length!==0;clear.hidden=!search.value;jump.textContent=matching.length?"查看文章 ↓":"調整搜尋條件 ↑";}
  function setFilter(v){active=v;buttons.forEach(b=>{const on=b.dataset.filter===v;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});render()}
  buttons.forEach(b=>{const n=records.filter(r=>b.dataset.filter==="all"||r.categories.includes(b.dataset.filter)).length;b.querySelector(".filter-count").textContent='('+n+')';b.addEventListener("click",()=>setFilter(b.dataset.filter))});
  const go=()=>{const target=document.getElementById(lastCount?"articles":"aml-search-feedback");if(!target)return;target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});};
- search.addEventListener("input",render);search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();render();go()}});submit.addEventListener("click",()=>{render();go()});jump.addEventListener("click",go);clear.addEventListener("click",()=>{search.value="";render();search.focus()});sort.addEventListener("change",render);reset.addEventListener("click",()=>{search.value="";sort.value="newest";setFilter("all");search.focus()});
+ search.addEventListener("input",render);search.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();render();go()}});submit.addEventListener("click",()=>{render();go()});jump.addEventListener("click",go);clear.addEventListener("click",()=>{search.value="";render();search.focus()});sort.addEventListener("change",render);reset.addEventListener("click",()=>{search.value="";sort.value="newest";setFilter("all");search.focus()});
  const requested=new URLSearchParams(location.search).get("topic"); if(requested&&buttons.some(b=>b.dataset.filter===requested))setFilter(requested);else render();
-}catch(e){grid.innerHTML='<p role="alert">文章館藏暫時無法載入。請稍後再試，或使用<a href="/search.html">全站搜尋</a>。</p>';}
+ }catch(e){
+   const notice=document.getElementById("aml-search-feedback-text");
+   notice.setAttribute("role","alert");
+   notice.innerHTML='完整清單暫時無法載入，以下保留部分文章。請使用<a href="/search.html">全站搜尋</a>查找其他內容。';
+
+   document.querySelectorAll(".filter-btn,#aml-article-query,#aml-article-sort,#aml-article-submit,#aml-search-jump").forEach(el=>el.disabled=true);
+   const count=document.getElementById("aml-article-result-count");
+   if(count)count.textContent="備援文章 · "+grid.querySelectorAll("a.article-card").length+" 篇";
+ }
 })();
 </script>
 <script defer="" src="/aml-site.js?v=20261126-lab2"></script>

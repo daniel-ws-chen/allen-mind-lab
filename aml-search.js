@@ -25,7 +25,7 @@
     '自學':['自主學習','完訓','學習路徑'],
     '自主學習':['自學','完訓','學習路徑']
   };
-  const variants=t=>[t,...(aliases[t]||[])].map(norm).filter(Boolean);
+  const variants=t=>[t,...(Object.hasOwn(aliases,t)?aliases[t]:[])].map(norm).filter(Boolean);
   const latin=s=>/^[a-z0-9-]+$/i.test(s);
   function editDistance(a,b){
     if(a===b)return 0; if(!a.length)return b.length; if(!b.length)return a.length;
@@ -47,15 +47,19 @@
     const words=hay.match(/[a-z0-9-]{3,}/g)||[];
     return words.some(w=>Math.abs(w.length-t.length)<=1 && editDistance(w,t)<=1);
   }
-  function fieldMatch(field,t){ return field.includes(t); }
+  // Chinese may directly surround OT and AI. Exclude Notes, SWOT and training.
+  const shortTerms={ot:/(?:^|[^a-z])ot(?![a-z])/,ai:/(?:^|[^a-z])ai(?![a-z])/};
+  function fieldMatch(field,t){
+    return t==='ot'||t==='ai' ? shortTerms[t].test(field) : field.includes(t);
+  }
   function score(item,ts,q){
     const title=norm(item.title), keys=norm(item.keywords), summary=norm(item.summary), cat=norm(item.category), type=norm(item.type);
     const all=[title,keys,summary,cat,type].join(' ');
     let n=0;
     const nq=norm(q);
     if(nq && title===nq)n+=180;
-    else if(nq && title.includes(nq))n+=90;
-    else if(nq && summary.includes(nq))n+=24;
+    else if(nq && fieldMatch(title,nq))n+=90;
+    else if(nq && fieldMatch(summary,nq))n+=24;
 
     for(const original of ts){
       const vs=variants(original);
@@ -77,19 +81,29 @@
     return n;
   }
   function highlight(text,ts){
-    let safe=esc(text||'');
-    const hs=[...new Set(ts.flatMap(variants))].sort((a,b)=>b.length-a.length);
-    for(const t0 of hs){
-      const t=esc(t0).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-      if(!t)continue;
-      try{safe=safe.replace(new RegExp('('+t+')','ig'),'<mark>$1</mark>')}catch(e){}
+    // Escape after resolving overlaps, so matches cannot alter markup or entities.
+    const ranges=[];
+    for(const word of new Set(ts.flatMap(variants))){
+      const re=new RegExp(word.replace(/[.*+?^$()|[\]\\]/g,'\\$&'),'giu');
+      for(const m of text.matchAll(re)){
+        const i=m.index,end=i+m[0].length;
+        if((word==='ot'||word==='ai') && /[a-z]/i.test((text[i-1]||'')+(text[end]||'')))continue;
+        ranges.push([i,end]);
+      }
     }
-    return safe;
+    ranges.sort((a,b)=>a[0]-b[0] || b[1]-a[1]);
+    let html='', start=0;
+    for(const [i,end] of ranges){
+      if(i<start)continue;
+      html+=esc(text.slice(start,i))+'<mark>'+esc(text.slice(i,end))+'</mark>';
+      start=end;
+    }
+    return html+esc(text.slice(start));
   }
   function suggestions(q){
     const nq=norm(q), picks=[];
     const pool=['PBS','ADHD','管理','AI','職能治療','情緒','感覺處理','自學'];
-    if(aliases[nq]) picks.push(...aliases[nq].slice(0,3));
+    if(Object.hasOwn(aliases,nq)) picks.push(...aliases[nq].slice(0,3));
     for(const p of pool){ if(norm(p)!==nq && !picks.includes(p)) picks.push(p); }
     return picks.slice(0,5);
   }
@@ -98,6 +112,12 @@
     if(push){const u=new URL(location.href); q?u.searchParams.set('q',q):u.searchParams.delete('q'); history.replaceState(null,'',u)}
     out.innerHTML=''; empty.hidden=true;
     if(!ts.length){count.textContent='輸入關鍵字開始搜尋。'; return;}
+    if(!data.length){
+      count.textContent='搜尋索引暫時無法載入。';
+      empty.hidden=false;
+      empty.innerHTML='<a href="/library.html">前往完整文章館藏搜尋 →</a>';
+      return;
+    }
     const found=data.map(x=>({x,s:score(x,ts,q)})).filter(r=>r.s>=0 && (activeType==='全部'||r.x.type===activeType)).sort((a,b)=>b.s-a.s || (b.x.date||'').localeCompare(a.x.date||''));
     count.textContent=`找到 ${found.length} 筆相關內容${activeType==='全部'?'':' · '+activeType}`;
     if(!found.length){
@@ -108,18 +128,28 @@
       return;
     }
     const frag=document.createDocumentFragment();
-    found.slice(0,60).forEach(({x})=>{
+    found.forEach(({x})=>{
       const a=document.createElement('a'); a.className='result'; a.href=x.url;
       a.innerHTML=`<div class="result-top"><span class="badge">${esc(x.category||x.type)}</span>${x.date?`<span class="result-date">${esc(x.date.replaceAll('-','.'))}</span>`:''}</div><h2>${highlight(x.title,ts)}</h2><p>${highlight(x.summary||'前往查看內容。',ts)}</p><span class="go">前往內容 →</span>`;
       frag.appendChild(a);
     }); out.appendChild(frag);
   }
   form.addEventListener('submit',e=>{e.preventDefault();render();});
-  let timer; input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>render(),140)});
+  let timer; input.addEventListener('input',e=>{clearTimeout(timer);if(e.isComposing)return;timer=setTimeout(()=>render(),140)});
   document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.q||'';input.focus();render()}));
-  document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeType=b.dataset.type||'全部';render(false)}));
+  const filters=document.querySelectorAll('.filter');
+  function setType(type){
+    activeType=type;
+    filters.forEach(b=>{
+      const on=b.dataset.type===type;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',String(on));
+    });
+  }
+  setType(activeType);
+  filters.forEach(b=>b.addEventListener('click',()=>{setType(b.dataset.type);render(false)}));
   document.addEventListener('keydown',e=>{
-    if(e.key==='/' && !/input|textarea|select/i.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus();}
+    if(e.key==='/' && !e.isComposing && !e.metaKey && !e.altKey && !e.ctrlKey && !/input|textarea|select/i.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus();}
   });
   const q=new URLSearchParams(location.search).get('q')||''; if(q){input.value=q;render(false);}
 })();
