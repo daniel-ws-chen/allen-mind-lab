@@ -1731,3 +1731,46 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
   document.addEventListener('aml:nav-updated',sync);
 })();
+
+/* Article chapter navigation: first release */
+;(()=>{
+  const path=location.pathname.replace(/\/$/,'').replace(/\.html$/,'');
+  if(!path.startsWith('/articles/'))return;
+  const enabled=[
+  "/articles/election-polling-population-slider",
+  "/articles/ai-era-workplace-skills-new-challenge",
+  "/articles/pbs-living-support-studio",
+  "/articles/pbs-capable-environments",
+  "/articles/linear-regression-prediction",
+  "/articles/hypothesis-testing-p-value",
+  "/articles/correlation-vs-causation",
+  "/articles/pbs-system-support-gap",
+  "/articles/icf-life-function",
+  "/articles/disability-profiles-service-focus",
+  "/articles/support-not-doing-for",
+  "/articles/disability-communication-skills",
+  "/articles/behavior-as-message-pbs",
+  "/articles/aac-more-than-speech",
+  "/articles/disability-service-field-judgment",
+  "/articles/disability-aging-care",
+  "/articles/ai-learning-accessibility-journey",
+  "/articles/ot-management-ai-collaborative-learning",
+  "/articles/from-serving-one-person-to-policy-development",
+  "/articles/next-generation-teacher-transformation-empowerment",
+  "/articles/ai-occupational-balance-new-equilibrium",
+  "/articles/adult-adhd-sensory-processing",
+  "/articles/ot-management-health-service-last-mile",
+  "/articles/ot-management-case-to-collective-action",
+  "/articles/ot-management-professional-advocacy-system-improvement",
+  "/articles/ot-management-needs-based-service-design",
+  "/articles/ot-management-public-policy-professional-practice",
+  "/articles/ot-management-cross-system-service-integration",
+  "/articles/ot-management-care-transition-continuity",
+  "/articles/pbs-emotional-cycle-intervention-timing",
+  "/articles/research-update-life-skills-bst-fire-safety"
+];
+  if(!enabled.includes(path))return;
+  const script=document.createElement('script');
+  script.src='/aml-chapters-v1.js';
+  document.head.append(script);
+})();
