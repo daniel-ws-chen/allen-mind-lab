@@ -1300,6 +1300,12 @@
 .aml-latest-card strong{display:block;margin:7px 0 8px;color:#17313a;font-size:1.06rem;line-height:1.5}
 .aml-latest-card span{color:#495f5c;font-size:.9rem;line-height:1.65}
 .aml-latest-card b{margin-top:auto;padding-top:14px;color:#78591f;font-size:.88rem}
+#featured-reading .home-reading__dots{gap:4px;flex-wrap:wrap}
+#featured-reading .home-reading__dot{display:grid;place-items:center;width:32px;height:36px;background:transparent;transition:none}
+#featured-reading .home-reading__dot::before{content:"";width:9px;height:9px;border-radius:9px;background:#776d5b}
+#featured-reading .home-reading__dot.is-active::before{width:24px;background:#866223}
+#featured-reading .home-reading__dot:focus-visible{outline:3px solid #00645d;outline-offset:-2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#featured-reading .home-reading__control:hover{transform:none}}
 .aml-latest-home__status{color:#405653}
 .aml-latest-home .eyebrow{color:#78591f}
 @media(min-width:821px){.aml-latest-card small{min-height:3em;line-height:1.5}}
@@ -1431,7 +1437,7 @@ const amlHomeManifest = (async () => {
   const prev = document.querySelector('[data-carousel-prev]');
   const next = document.querySelector('[data-carousel-next]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let timer = null;
+  let interacted = false;
 
   function normalizeText(value){
     return String(value || '').replace(/\s+/g, ' ').trim();
@@ -1509,16 +1515,6 @@ const amlHomeManifest = (async () => {
     return true;
   }
 
-  try {
-    const data = await amlHomeManifest;
-
-
-    renderFeaturedFromManifest(data);
-  } catch (error) {
-    // 靜態 HTML 是正式 fallback：manifest 載入失敗時，首頁仍可正常使用。
-    console.info('AML manifest fallback active.', error);
-  }
-
   const cards = () => Array.from(track.querySelectorAll('.home-reading__card'));
   let activeIndex = 0;
 
@@ -1531,7 +1527,7 @@ const amlHomeManifest = (async () => {
     let best = 0;
     let bestDistance = Infinity;
     list.forEach((card, i) => {
-      const distance = Math.abs(card.offsetLeft - track.scrollLeft);
+      const distance = Math.abs(card.offsetLeft - list[0].offsetLeft - track.scrollLeft);
       if (distance < bestDistance){
         bestDistance = distance;
         best = i;
@@ -1548,7 +1544,7 @@ const amlHomeManifest = (async () => {
       dot.type='button';
       dot.className='home-reading__dot';
       dot.setAttribute('aria-label',`前往第 ${i+1} 個精選位置`);
-      dot.addEventListener('click',()=>{ stop(); go(i); start(); });
+      dot.addEventListener('click',()=>{ go(i); });
       dotsWrap.appendChild(dot);
     }
     updateDots();
@@ -1561,43 +1557,42 @@ const amlHomeManifest = (async () => {
   }
 
   function go(index){
+    interacted = true;
     const list = cards();
     if (!list.length) return;
     const max = maxIndex();
     const target = index > max ? 0 : (index < 0 ? max : index);
     activeIndex = target;
     track.scrollTo({
-      left: list[target].offsetLeft,
+      left: list[target].offsetLeft - list[0].offsetLeft,
       behavior: reduceMotion ? 'auto' : 'smooth'
     });
     window.setTimeout(updateDots, reduceMotion ? 0 : 450);
   }
 
-  function advance(){ go(nearestIndex()+1); }
-  function start(){
-    // Manual carousel: do not auto-rotate reading content.
-    stop();
-  }
-  function stop(){ if(timer){window.clearInterval(timer);timer=null;} }
-
-  prev?.addEventListener('click',()=>{ stop(); go(nearestIndex()-1); start(); });
-  next?.addEventListener('click',()=>{ stop(); go(nearestIndex()+1); start(); });
-  track.addEventListener('scroll',()=>window.requestAnimationFrame(updateDots));
-  track.addEventListener('mouseenter',stop);
-  track.addEventListener('mouseleave',start);
-  track.addEventListener('focusin',stop);
-  track.addEventListener('focusout',start);
-  track.addEventListener('touchstart',stop,{passive:true});
-  track.addEventListener('touchend',start,{passive:true});
-  document.addEventListener('visibilitychange',()=>{ document.hidden ? stop() : start(); });
-  window.addEventListener('resize',()=>{
-    activeIndex=Math.min(nearestIndex(),maxIndex());
-    renderDots();
-    go(activeIndex);
+  prev?.addEventListener('click',()=>go(nearestIndex()-1));
+  next?.addEventListener('click',()=>go(nearestIndex()+1));
+  track.addEventListener('keydown', e => {
+    if (e.target !== track || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const targets = {ArrowLeft: nearestIndex()-1, ArrowRight: nearestIndex()+1, Home: 0, End: maxIndex()};
+    if (!Object.prototype.hasOwnProperty.call(targets, e.key)) return;
+    e.preventDefault();
+    go(targets[e.key]);
   });
-
+  track.addEventListener('scroll',()=>window.requestAnimationFrame(updateDots));
+  track.addEventListener('focusin',()=>{ interacted=true; });
+  track.addEventListener('pointerdown',()=>{ interacted=true; });
+  window.addEventListener('resize',()=>window.requestAnimationFrame(updateDots));
   renderDots();
-  start();
+
+  // Bind controls before loading the manifest. Preserve the user's place.
+  try {
+    const data = await amlHomeManifest;
+    if (!interacted && Math.abs(track.scrollLeft) < 5 && !dotsWrap?.contains(document.activeElement)
+        && !track.contains(document.activeElement) && renderFeaturedFromManifest(data)) renderDots();
+  } catch (error) {
+    console.info('AML manifest fallback active.', error);
+  }
 })();
 </script>
 
