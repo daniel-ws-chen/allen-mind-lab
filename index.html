@@ -1291,16 +1291,27 @@
 .aml-latest-home{max-width:1360px;margin:0 auto;padding:22px 6vw 64px;background:#f4f8f7}
 .aml-latest-home__head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
 .aml-latest-home__head h2{margin:0;color:#17313a;font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(1.45rem,2.4vw,2rem)}
-.aml-latest-home__head p{margin:5px 0 0;color:#687976}
-.aml-latest-home__all{font-weight:800;color:#8a6b35;white-space:nowrap}
+.aml-latest-home__head p{margin:5px 0 0;color:#495f5c}
+.aml-latest-home__all{font-weight:800;color:#78591f;white-space:nowrap}
 .aml-latest-home__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .aml-latest-card{display:flex;flex-direction:column;padding:20px;border:1px solid #dce5e2;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(20,54,58,.05);transition:.18s ease}
 .aml-latest-card:hover,.aml-latest-card:focus-visible{transform:translateY(-2px);border-color:#caa55a;box-shadow:0 12px 30px rgba(20,54,58,.09)}
-.aml-latest-card small{color:#9a762e;font-weight:800}
+.aml-latest-card small{color:#78591f;font-weight:800}
 .aml-latest-card strong{display:block;margin:7px 0 8px;color:#17313a;font-size:1.06rem;line-height:1.5}
-.aml-latest-card span{color:#687976;font-size:.9rem;line-height:1.65}
-.aml-latest-card b{margin-top:auto;padding-top:14px;color:#8a6b35;font-size:.88rem}
-.aml-latest-home__status{color:#687976}
+.aml-latest-card span{color:#495f5c;font-size:.9rem;line-height:1.65}
+.aml-latest-card b{margin-top:auto;padding-top:14px;color:#78591f;font-size:.88rem}
+#featured-reading .home-reading__dots{gap:4px;flex-wrap:wrap}
+#featured-reading .home-reading__dot{display:grid;place-items:center;width:32px;height:36px;background:transparent;transition:none}
+#featured-reading .home-reading__dot::before{content:"";width:9px;height:9px;border-radius:9px;background:#776d5b}
+#featured-reading .home-reading__dot.is-active::before{width:24px;background:#866223}
+#featured-reading .home-reading__dot:focus-visible{outline:3px solid #00645d;outline-offset:-2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#featured-reading .home-reading__control:hover{transform:none}}
+.aml-latest-home__status{color:#405653}
+.aml-latest-home .eyebrow{color:#78591f}
+@media(min-width:821px){.aml-latest-card small{min-height:3em;line-height:1.5}}
+.aml-latest-home a:focus-visible{outline:3px solid #00645d;outline-offset:4px}
+.aml-latest-card{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.aml-latest-card:hover,.aml-latest-card:focus-visible{transform:none;transition:none}}
 @media(max-width:820px){.aml-latest-home{padding:18px 4vw 48px}.aml-latest-home__head{align-items:start;flex-direction:column}.aml-latest-home__grid{grid-template-columns:1fr}}
 </style>
 <style id="aml-home-library-37">.aml-home-library-shortcut{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto 8px;padding:0 12px}.aml-home-library-shortcut a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #58716b;border-radius:12px;background:#11292b;color:#f0d8a0;text-decoration:none;font-weight:700;font-size:.88rem}.aml-home-library-shortcut a:hover{text-decoration:underline}.aml-home-library-shortcut a:focus-visible{outline:3px solid #8b6a29;outline-offset:3px}</style></head>
@@ -1312,8 +1323,8 @@
 <details class="aml-nav-group" name="aml-primary-nav" data-aml-collection-nav="true"><summary>主題館藏</summary><div class="aml-nav-panel aml-nav-panel--collection"><a class="aml-collection-entry aml-collection-entry--overview" href="/articles.html">探索主題館藏</a><a class="aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start" href="/ot.html">職能治療與人類職能</a><a class="aml-collection-entry aml-collection-entry--core" href="/pbs.html">PBS 正向行為支持</a><a class="aml-collection-entry aml-collection-entry--core" href="/management.html">管理與領導</a><a class="aml-collection-entry aml-collection-entry--core" href="/education.html">教育與學習</a><a class="aml-collection-entry aml-collection-entry--core" href="/ai.html">AI × 實務</a><a class="aml-collection-entry aml-collection-entry--core" href="/mind.html">身心與福祉</a><a class="aml-collection-entry aml-collection-entry--notes" href="/notes.html">AML 小品集</a><a class="aml-collection-entry aml-collection-entry--library" href="/library.html">搜尋全部文章</a></div></details>
 <details class="aml-nav-group" name="aml-primary-nav"><summary>閱讀路徑</summary><div class="aml-nav-panel aml-nav-panel--paths"><a href="/reading-paths.html">閱讀路徑總覽</a><a href="/management-learning.html">管理實務學習</a><a href="/pbs-learning.html">PBS 實務學習</a><a href="/helper-learning.html">助人者永續實踐</a></div></details>
 <details class="aml-nav-group" name="aml-primary-nav" data-aml-study-nav="true"><summary>進階自學室</summary><div class="aml-nav-panel"><a class="aml-study-subnav aml-study-subnav--home" href="/self-study.html">進階自學室總覽</a><a class="aml-study-subnav aml-study-subnav--management" href="/management-self-study.html">管理學自學</a><a class="aml-study-subnav aml-study-subnav--pbs" href="/pbs-self-study.html">PBS 自學</a></div></details><details class="aml-nav-group" name="aml-primary-nav" data-aml-lab-nav="true"><summary>互動實驗室</summary><div class="aml-nav-panel"><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a></div></details>
-<details class="aml-nav-group" name="aml-primary-nav"><summary>資源與聯繫</summary><div class="aml-nav-panel"><a href="/resources.html">精選資源</a><a href="/contact.html">聯繫 AML</a></div></details>
-</div><button aria-controls="aml-mobile-menu" aria-expanded="false" aria-label="開啟網站選單" class="aml-menu-toggle" type="button">☰</button><div class="aml-mobile-menu" id="aml-mobile-menu"><span class="aml-mobile-label">關於 AML</span><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a><a href="/recognition.html">專業肯定</a><span class="aml-mobile-label">主題館藏</span><a class="aml-collection-entry aml-collection-entry--overview" href="/articles.html">探索主題館藏</a><a class="aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start" href="/ot.html">職能治療與人類職能</a><a class="aml-collection-entry aml-collection-entry--core" href="/pbs.html">PBS 正向行為支持</a><a class="aml-collection-entry aml-collection-entry--core" href="/management.html">管理與領導</a><a class="aml-collection-entry aml-collection-entry--core" href="/education.html">教育與學習</a><a class="aml-collection-entry aml-collection-entry--core" href="/ai.html">AI × 實務</a><a class="aml-collection-entry aml-collection-entry--core" href="/mind.html">身心與福祉</a><a class="aml-collection-entry aml-collection-entry--notes" href="/notes.html">AML 小品集</a><a class="aml-collection-entry aml-collection-entry--library" href="/library.html">搜尋全部文章</a><span class="aml-mobile-label">閱讀路徑</span><a href="/reading-paths.html">閱讀路徑總覽</a><a href="/management-learning.html">管理實務學習</a><a href="/pbs-learning.html">PBS 實務學習</a><a href="/helper-learning.html">助人者永續實踐</a><span class="aml-mobile-label">進階自學室</span><a href="/self-study.html">進入進階自學室</a><span class="aml-mobile-label">互動實驗室</span><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a><span class="aml-mobile-label">資源與聯繫</span><a href="/resources.html">精選資源</a><a href="/contact.html">聯繫 AML</a></div></nav>
+<details class="aml-nav-group" name="aml-primary-nav"><summary>資源與聯繫</summary><div class="aml-nav-panel"><a href="/resources.html">精選資源</a><a href="/exchange.html">交流互動館</a><a href="/contact.html">聯繫 AML</a></div></details>
+</div><button aria-controls="aml-mobile-menu" aria-expanded="false" aria-label="開啟網站選單" class="aml-menu-toggle" type="button">☰</button><div class="aml-mobile-menu" id="aml-mobile-menu"><span class="aml-mobile-label">關於 AML</span><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a><a href="/recognition.html">專業肯定</a><span class="aml-mobile-label">主題館藏</span><a class="aml-collection-entry aml-collection-entry--overview" href="/articles.html">探索主題館藏</a><a class="aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start" href="/ot.html">職能治療與人類職能</a><a class="aml-collection-entry aml-collection-entry--core" href="/pbs.html">PBS 正向行為支持</a><a class="aml-collection-entry aml-collection-entry--core" href="/management.html">管理與領導</a><a class="aml-collection-entry aml-collection-entry--core" href="/education.html">教育與學習</a><a class="aml-collection-entry aml-collection-entry--core" href="/ai.html">AI × 實務</a><a class="aml-collection-entry aml-collection-entry--core" href="/mind.html">身心與福祉</a><a class="aml-collection-entry aml-collection-entry--notes" href="/notes.html">AML 小品集</a><a class="aml-collection-entry aml-collection-entry--library" href="/library.html">搜尋全部文章</a><span class="aml-mobile-label">閱讀路徑</span><a href="/reading-paths.html">閱讀路徑總覽</a><a href="/management-learning.html">管理實務學習</a><a href="/pbs-learning.html">PBS 實務學習</a><a href="/helper-learning.html">助人者永續實踐</a><span class="aml-mobile-label">進階自學室</span><a href="/self-study.html">進入進階自學室</a><span class="aml-mobile-label">互動實驗室</span><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a><span class="aml-mobile-label">資源與聯繫</span><a href="/resources.html">精選資源</a><a href="/exchange.html">交流互動館</a><a href="/contact.html">聯繫 AML</a></div></nav>
 <main class="aml-fleet-home" id="aml-main">
 <section class="aml-map-wrap" id="aml-map" aria-label="Allen Mind Lab 全館導覽地圖">
   <div class="aml-map-frame">
@@ -1329,7 +1340,7 @@
     <a href="/tools.html"><div><strong>🧪 我想進入互動實驗室</strong><span>探索體驗 × 智能支援</span></div><b>→</b></a>
     <a href="/about.html"><div><strong>🏢 我想進一步了解 AML</strong><span>前往 AML 辦公室</span></div><b>→</b></a>
   </div>
-  <div class="aml-home-library-shortcut" role="navigation" aria-label="知識館藏快速入口"><a href="/articles.html">主題館藏</a><a href="/library.html">完整館藏 · 搜尋文章</a><a href="/reading-paths.html">閱讀路徑</a></div><div class="aml-search-entry" aria-label="AML 站內搜尋"><a href="/search.html">🔎 搜尋 AML <small>文章・學習・工具・資源</small></a></div>
+  <div class="aml-home-library-shortcut" role="navigation" aria-label="知識館藏快速入口"><a href="/library.html">瀏覽完整文章館藏 →</a></div><div class="aml-search-entry" aria-label="AML 站內搜尋"><a href="/search.html">🔎 搜尋 AML <small>文章・學習・工具・資源</small></a></div>
   <p class="aml-fleet-note">Building A Meaningful Life.｜不同的起點，都可以從這裡出發。</p>
 </section>
 <div class="aml-xier-dialog" id="amlXierDialog" role="dialog" aria-modal="true" aria-labelledby="amlXierTitle" aria-describedby="amlXierIntro amlXierFoot" hidden>
@@ -1355,10 +1366,16 @@
 
 <section class="aml-latest-home" aria-labelledby="amlLatestTitle">
   <div class="aml-latest-home__head">
-    <div><div class="eyebrow">LATEST FROM AML</div><h2 id="amlLatestTitle">最新文章</h2><p>看看 AML 最近在想什麼。<span id="aml-home-article-count" style="display:inline-block;margin-left:.65em;color:#64748b">全站收錄 116 篇文章</span></p></div>
+    <div><div class="eyebrow">LATEST FROM AML</div><h2 id="amlLatestTitle">最新文章</h2><p>看看 AML 最近在想什麼。<span id="aml-home-article-count" style="display:inline-block;margin-left:.65em;color:#455e60">全站收錄 117 篇文章</span></p></div>
     <a class="aml-latest-home__all" href="/latest.html">查看所有最新文章 →</a>
   </div>
-  <div class="aml-latest-home__grid" id="amlLatestGrid"><p class="aml-latest-home__status">正在載入最新文章…</p></div>
+  <div class="aml-latest-home__grid" id="amlLatestGrid">
+    <a class="aml-latest-card" href="/articles/ai-social-outsourcing-moho.html"><small>2026.12.11 · AI × Practice × OT &amp; Human Occupation</small><strong>當社交功能都外包給 AI，人類還剩下什麼？</strong><span>從10億 Token 的行銷浪潮出發，透過消費心理學與人類職能模式（MOHO），反思 AI 時代的自主選擇、真實互動、實務經驗，以及人類有意義的職能參與。</span><b>閱讀文章 →</b></a>
+    <a class="aml-latest-card" href="/articles/knowledge-garden-without-walls.html"><small>2026.12.09 · AML Notes</small><strong>知識花園，沒有圍牆</strong><span>一封意料之外的閱讀交流來信，促成 AML 交流互動館的誕生。從原創知識分享到跨站共讀與觀點交流，Allen Mind Lab 3.8 在真實需求與外部回饋中，逐漸長出新的發展方向。</span><b>閱讀文章 →</b></a>
+    <a class="aml-latest-card" href="/articles/the-fourth-chair.html"><small>2026.12.08 · AML Notes</small><strong>第四張椅子：一場跨越時空的生命對話</strong><span>從朋友分享的 GPT 新玩法出發，與杜拉克、法蘭克及榮格展開一場想像中的跨時空對話，探索 AI 眼中的自己，並透過三道 GPT 指令，邀請讀者展開自己的生命探索。</span><b>閱讀文章 →</b></a>
+  </div>
+  <p id="amlLatestNotice" class="aml-latest-home__status" role="status" hidden>目前顯示上次更新的文章。<a href="/library.html">瀏覽完整館藏 →</a></p>
+  <noscript><a href="/library.html">瀏覽完整館藏 →</a></noscript>
 </section>
 <section class="home-reading" id="featured-reading" aria-labelledby="featured-reading-title"><div class="container"><div class="home-reading__head"><div><div class="eyebrow">FEATURED READING · AML</div><h2 id="featured-reading-title">精選閱讀</h2><p>從七大主題出發，認識 AML 的專業與生活觀點。</p></div><div class="home-reading__controls"><button type="button" class="home-reading__control" data-carousel-prev aria-label="上一篇精選">←</button><button type="button" class="home-reading__control" data-carousel-next aria-label="下一篇精選">→</button></div></div><div class="home-reading__viewport"><div class="home-reading__track" data-carousel-track tabindex="0" aria-label="七篇精選文章，可水平捲動"><article class="home-reading__card"><a class="home-reading__image" href="/articles/pbs-capable-environments.html" aria-label="閱讀：PBS 不應只是一份計畫，而是生活情境的建構"><img src="/images/articles/pbs-capable-environments-hero.webp" alt="PBS 不應只是一份計畫，而是生活情境的建構" loading="lazy"></a><div class="home-reading__body"><div class="home-reading__meta">2026.11.26 · PBS × Management &amp; Leadership</div><h3>PBS 不應只是一份計畫，而是生活情境的建構</h3><p>從身心障礙者照顧日常出發，逐步拆解生活事件，探討行為理解、正向增強、生活結構、溝通支持、作息轉銜、情緒支持及團隊管理，提出七項基礎工程與六步驟改善循環。</p><a class="home-reading__link" href="/articles/pbs-capable-environments.html">閱讀文章 →</a></div></article>
 <article class="home-reading__card"><a class="home-reading__image" href="/articles/icf-life-function.html" aria-label="閱讀：從障礙分類到生活功能：用 ICF 重新理解一個人"><img src="/images/articles/icf-life-function-hero.webp" alt="從障礙分類到生活功能：用 ICF 重新理解一個人" loading="lazy"></a><div class="home-reading__body"><div class="home-reading__meta">2026.10.31 · OT &amp; Human Occupation</div><h3>從障礙分類到生活功能：用 ICF 重新理解一個人</h3><p>用 ICF 從身體功能、活動、參與與環境重新理解身心障礙，從「他是哪一類」走向「怎麼讓他生活得更好」。</p><a class="home-reading__link" href="/articles/icf-life-function.html">閱讀文章 →</a></div></article>
@@ -1369,7 +1386,7 @@
 <article class="home-reading__card"><a class="home-reading__image" href="/articles/bearing-virtue-inclusive-inner-outer-harmony.html" aria-label="閱讀：厚德載物，邁向包容並蓄與內外齊一"><img src="/images/articles/aml_article_100_inner_outer_harmony_poster.webp" alt="厚德載物，邁向包容並蓄與內外齊一" loading="lazy"></a><div class="home-reading__body"><div class="home-reading__meta">2026.11.16 · AML Notes × Mind &amp; Well-being</div><h3>厚德載物，邁向包容並蓄與內外齊一</h3><p>從年輕時追求卓越，到在工作、教學、書寫與修習之間持續成長。AML 第100篇以「書、學、調、齊」體會包容並蓄與內外齊一。</p><a class="home-reading__link" href="/articles/bearing-virtue-inclusive-inner-outer-harmony.html">閱讀文章 →</a></div></article></div></div><div class="home-reading__foot"><div class="home-reading__dots" data-carousel-dots aria-label="精選文章位置"></div><a class="home-reading__all" href="/library.html" data-articles-all-link>Explore All Articles →</a></div></div></section>
 <section class="aml-grow" aria-labelledby="aml-grow-title"><div class="aml-grow-kicker">GROW WITH ALLEN MIND LAB</div><h2 id="aml-grow-title">與 AML 一起成長</h2><p>有人帶著種子而來，有人帶著願望而來，也有人能將知識帶向更遠的地方。</p><div class="aml-grow-grid"><a class="aml-grow-card" href="/contribute.html"><small>01 · CO-CREATION</small><strong>投稿與協作</strong><span>歡迎帶來實務經驗、專業觀察與值得共同發展的題材。</span><b>加入艦隊 →</b></a><a class="aml-grow-card" href="/wish.html"><small>02 · AML WISH</small><strong>AML 許願池</strong><span>想讀什麼文章？希望哪個工具解決問題？讓需求被看見。</span><b>許一個願 →</b></a><a class="aml-grow-card" href="/publishing-partnerships.html"><small>03 · PUBLISHING</small><strong>出版社專區</strong><span>歡迎出版社、編輯洽談文章授權、專書出版與教材合作。</span><b>探索出版合作 →</b></a></div></section>
 </main>
-<footer class="aml-global-footer"><div class="aml-footer-top"><div><div class="aml-footer-brand">Allen Mind Lab <span>AML</span></div><div class="aml-footer-tagline">Building A Meaningful Life.</div><div class="aml-footer-copy">從職能治療、PBS、管理、教育、AI 到身心修習，整合專業、實踐與反思，持續探索更有意義的生活。</div></div><div class="aml-footer-links"><div class="aml-footer-group"><h3>關於 AML</h3><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a></div><div class="aml-footer-group"><h3>探索內容</h3><a href="/articles.html">主題館藏</a><a href="/library.html">完整文章館藏</a><a href="/reading-paths.html">閱讀路徑</a><a href="/search.html">搜尋 AML</a></div><div class="aml-footer-group"><h3>學習與互動</h3><a href="/self-study.html">進階自學室</a><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a></div><div class="aml-footer-group"><h3>資源與聯繫</h3><a href="/resources.html">精選資源</a><a href="/contribute.html">投稿與協作</a><a href="/wish.html">AML 許願池</a><a href="/publishing-partnerships.html">出版社專區</a><a href="/contact.html">聯繫 AML</a></div></div></div><div class="aml-footer-bottom"><div>© 2026 Allen Mind Lab · Allen Chen 陳威勝</div><div class="aml-footer-mini-links"><a class="aml-accessibility-badge" href="https://accessibility.moda.gov.tw/Applications/Detail?category=20261005120827" title="無障礙網站"><img src="/images/badges/accessibility-a-20261005120827.png" alt="通過A無障礙網頁檢測" width="88" height="31" style="display:block;width:88px;height:31px;max-width:none;filter:none" /></a><a href="https://www.facebook.com/weishengdaniel.chen/" rel="noopener noreferrer" target="_blank" title="另開新視窗">Facebook</a><a href="https://buttondown.com/danielwschen" rel="noopener noreferrer" target="_blank" title="另開新視窗">Notes from the Lab</a><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/rss.xml">RSS</a> · <a href="/site-map.html">網站導覽（Sitemap）</a></span></div></div></footer>
+<footer class="aml-global-footer"><div class="aml-footer-top"><div><div class="aml-footer-brand">Allen Mind Lab <span>AML</span></div><div class="aml-footer-tagline">Building A Meaningful Life.</div><div class="aml-footer-copy">從職能治療、PBS、管理、教育、AI 到身心修習，整合專業、實踐與反思，持續探索更有意義的生活。</div></div><div class="aml-footer-links"><div class="aml-footer-group"><h3>關於 AML</h3><a href="/about.html">認識 AML</a><a href="/research.html">研究</a><a href="/publications.html">出版與成果</a></div><div class="aml-footer-group"><h3>探索內容</h3><a href="/articles.html">主題館藏</a><a href="/library.html">完整文章館藏</a><a href="/reading-paths.html">閱讀路徑</a><a href="/search.html">搜尋 AML</a></div><div class="aml-footer-group"><h3>學習與互動</h3><a href="/self-study.html">進階自學室</a><a class="aml-lab-subnav" href="/tools.html">互動實驗室總覽</a><a class="aml-lab-subnav aml-lab-subnav--explore" href="/tools.html#explore">互動探索艙</a><a class="aml-lab-subnav" href="/tools.html#challenge">情境挑戰艙</a><a class="aml-lab-subnav aml-lab-subnav--support" href="/tools.html#support">智能支援艙</a><a class="aml-lab-subnav" href="/tools.html#research">統計實驗艙</a></div><div class="aml-footer-group"><h3>資源與聯繫</h3><a href="/resources.html">精選資源</a><a href="/exchange.html">交流互動館</a><a href="/contribute.html">投稿與協作</a><a href="/wish.html">AML 許願池</a><a href="/publishing-partnerships.html">出版社專區</a><a href="/contact.html">聯繫 AML</a></div></div></div><div class="aml-footer-bottom"><div>© 2026 Allen Mind Lab · Allen Chen 陳威勝</div><div class="aml-footer-mini-links"><a class="aml-accessibility-badge" href="https://accessibility.moda.gov.tw/Applications/Detail?category=20261005120827" title="無障礙網站"><img src="/images/badges/accessibility-a-20261005120827.png" alt="通過A無障礙網頁檢測" width="88" height="31" style="display:block;width:88px;height:31px;max-width:none;filter:none" /></a><a href="https://www.facebook.com/weishengdaniel.chen/" rel="noopener noreferrer" target="_blank" title="另開新視窗">Facebook</a><a href="https://buttondown.com/danielwschen" rel="noopener noreferrer" target="_blank" title="另開新視窗">Notes from the Lab</a><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/rss.xml">RSS</a> · <a href="/site-map.html">網站導覽（Sitemap）</a></span></div></div></footer>
 <script>
   const reveals = document.querySelectorAll(".reveal");
 
@@ -1388,6 +1405,28 @@
   revealOnScroll();
 </script>
 <script>
+// Share one bounded request. Both sections retain usable HTML on failure.
+const amlHomeManifest = (async () => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('/data/articles-manifest.json', {
+      cache: 'no-cache', signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Manifest unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data?.articles) || !data.articles.length ||
+        !data.articles.every(a => a?.title && a.date && typeof a.slug === 'string' &&
+          /^[a-z0-9_-]+$/i.test(a.slug) &&
+          (!a.articlePath || a.articlePath === '/articles/' + a.slug + '.html'))) {
+      throw new Error('Invalid article list');
+    }
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
+})();
+
 (async () => {
   const track = document.querySelector('[data-carousel-track]');
   if (!track) return;
@@ -1398,7 +1437,7 @@
   const prev = document.querySelector('[data-carousel-prev]');
   const next = document.querySelector('[data-carousel-next]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let timer = null;
+  let interacted = false;
 
   function normalizeText(value){
     return String(value || '').replace(/\s+/g, ' ').trim();
@@ -1476,16 +1515,6 @@
     return true;
   }
 
-  try {
-    const response = await fetch('/data/articles-manifest.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
-    const data = await response.json();
-    renderFeaturedFromManifest(data);
-  } catch (error) {
-    // 靜態 HTML 是正式 fallback：manifest 載入失敗時，首頁仍可正常使用。
-    console.info('AML manifest fallback active.', error);
-  }
-
   const cards = () => Array.from(track.querySelectorAll('.home-reading__card'));
   let activeIndex = 0;
 
@@ -1498,7 +1527,7 @@
     let best = 0;
     let bestDistance = Infinity;
     list.forEach((card, i) => {
-      const distance = Math.abs(card.offsetLeft - track.scrollLeft);
+      const distance = Math.abs(card.offsetLeft - list[0].offsetLeft - track.scrollLeft);
       if (distance < bestDistance){
         bestDistance = distance;
         best = i;
@@ -1515,7 +1544,7 @@
       dot.type='button';
       dot.className='home-reading__dot';
       dot.setAttribute('aria-label',`前往第 ${i+1} 個精選位置`);
-      dot.addEventListener('click',()=>{ stop(); go(i); start(); });
+      dot.addEventListener('click',()=>{ go(i); });
       dotsWrap.appendChild(dot);
     }
     updateDots();
@@ -1528,43 +1557,42 @@
   }
 
   function go(index){
+    interacted = true;
     const list = cards();
     if (!list.length) return;
     const max = maxIndex();
     const target = index > max ? 0 : (index < 0 ? max : index);
     activeIndex = target;
     track.scrollTo({
-      left: list[target].offsetLeft,
+      left: list[target].offsetLeft - list[0].offsetLeft,
       behavior: reduceMotion ? 'auto' : 'smooth'
     });
     window.setTimeout(updateDots, reduceMotion ? 0 : 450);
   }
 
-  function advance(){ go(nearestIndex()+1); }
-  function start(){
-    // Manual carousel: do not auto-rotate reading content.
-    stop();
-  }
-  function stop(){ if(timer){window.clearInterval(timer);timer=null;} }
-
-  prev?.addEventListener('click',()=>{ stop(); go(nearestIndex()-1); start(); });
-  next?.addEventListener('click',()=>{ stop(); go(nearestIndex()+1); start(); });
-  track.addEventListener('scroll',()=>window.requestAnimationFrame(updateDots));
-  track.addEventListener('mouseenter',stop);
-  track.addEventListener('mouseleave',start);
-  track.addEventListener('focusin',stop);
-  track.addEventListener('focusout',start);
-  track.addEventListener('touchstart',stop,{passive:true});
-  track.addEventListener('touchend',start,{passive:true});
-  document.addEventListener('visibilitychange',()=>{ document.hidden ? stop() : start(); });
-  window.addEventListener('resize',()=>{
-    activeIndex=Math.min(nearestIndex(),maxIndex());
-    renderDots();
-    go(activeIndex);
+  prev?.addEventListener('click',()=>go(nearestIndex()-1));
+  next?.addEventListener('click',()=>go(nearestIndex()+1));
+  track.addEventListener('keydown', e => {
+    if (e.target !== track || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const targets = {ArrowLeft: nearestIndex()-1, ArrowRight: nearestIndex()+1, Home: 0, End: maxIndex()};
+    if (!Object.prototype.hasOwnProperty.call(targets, e.key)) return;
+    e.preventDefault();
+    go(targets[e.key]);
   });
-
+  track.addEventListener('scroll',()=>window.requestAnimationFrame(updateDots));
+  track.addEventListener('focusin',()=>{ interacted=true; });
+  track.addEventListener('pointerdown',()=>{ interacted=true; });
+  window.addEventListener('resize',()=>window.requestAnimationFrame(updateDots));
   renderDots();
-  start();
+
+  // Bind controls before loading the manifest. Preserve the user's place.
+  try {
+    const data = await amlHomeManifest;
+    if (!interacted && Math.abs(track.scrollLeft) < 5 && !dotsWrap?.contains(document.activeElement)
+        && !track.contains(document.activeElement) && renderFeaturedFromManifest(data)) renderDots();
+  } catch (error) {
+    console.info('AML manifest fallback active.', error);
+  }
 })();
 </script>
 
@@ -1572,12 +1600,13 @@
 (()=>{
  const grid=document.getElementById('amlLatestGrid'); if(!grid)return;
  const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- fetch('/data/articles-manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(m=>{
+ amlHomeManifest.then(m=>{
    const countEl=document.getElementById('aml-home-article-count');if(countEl && Array.isArray(m.articles))countEl.textContent='全站收錄 '+m.articles.length+' 篇文章';
    const items=[...(m.articles||[])].filter(a=>a.slug&&a.title&&a.date).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(Number(a.order)||0)-(Number(b.order)||0)).slice(0,3);
    if(!items.length)throw new Error();
+   if (grid.contains(document.activeElement)) return;
    grid.innerHTML=items.map(a=>'<a class="aml-latest-card" href="'+esc(a.articlePath||('/articles/'+a.slug+'.html'))+'"><small>'+esc(a.cardMeta||a.date)+'</small><strong>'+esc(a.title)+'</strong><span>'+esc(a.summary||'')+'</span><b>閱讀文章 →</b></a>').join('');
- }).catch(()=>{grid.innerHTML='<p class="aml-latest-home__status">最新文章暫時無法載入，可前往<a href="/library.html">完整文章館藏</a>瀏覽。</p>'});
+ }).catch(()=>{document.getElementById('amlLatestNotice').hidden=false;});
 })();
 </script>
 <script defer="" src="/aml-site.js?v=20261126-lab2"></script>

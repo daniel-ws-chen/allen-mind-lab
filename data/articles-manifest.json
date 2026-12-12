@@ -168,6 +168,11 @@
           "kind": "previous",
           "label": "上一篇 ← 第四張椅子：一場跨越時空的生命對話",
           "href": "/articles/the-fourth-chair.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 當社交功能都外包給 AI，人類還剩下什麼？",
+          "href": "/articles/ai-social-outsourcing-moho.html"
         }
       ],
       "readingPaths": [],
