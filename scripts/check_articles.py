@@ -166,22 +166,40 @@ def validate_latest_article_links(articles):
             if domain != newest.get("primaryDomain") and f'href="/{domain}.html"' not in footer:
                 err(f"{slug}: footer missing cross-domain hub /{domain}.html")
 
-    prev = next((n for n in newest.get("navigation", [])
-                 if n.get("kind") == "previous"), None)
-    if prev:
-        previous_path = prev.get("href", "")
-        if previous_path and previous_path not in html:
-            err(f"{slug}: previous navigation missing in HTML: {previous_path}")
-        prior = next((a for a in articles if a.get("articlePath") == previous_path), None)
-        if prior:
-            expected = newest.get("articlePath")
-            if not any(n.get("kind") == "next" and n.get("href") == expected
-                       for n in prior.get("navigation", [])):
-                err(f"{slug}: {prior['slug']} manifest next link must point back to newest article")
-            prior_file = ROOT / previous_path.lstrip("/")
-            if prior_file.is_file() and expected not in prior_file.read_text(encoding="utf-8"):
-                err(f"{slug}: previous article HTML lacks reciprocal next link")
 
+    # Keep global sequence metadata reciprocal even though the UI follows hall order.
+    prev = next((n for n in newest.get('navigation', []) if n.get('kind') == 'previous'), None)
+    if prev:
+        prior = next((a for a in articles if a['articlePath'] == prev.get('href')), None)
+        if not prior or not any(n.get('kind') == 'next' and n.get('href') == newest['articlePath']
+                                for n in prior.get('navigation', [])):
+            err(f"{slug}: missing reciprocal chronological manifest link")
+
+def validate_hall_navigation(articles):
+    """Static HTML defaults to the primary hall. Cross-hall reciprocity is checked in the browser."""
+    halls = {key for a in articles for key in a['domains']}
+    for hall in halls:
+        members = sorted((x for x in articles if hall in x['domains']),
+                         key=lambda x: (x['date'], -int(x.get('order') or 0)), reverse=True)
+        for i, article in enumerate(members):
+            if hall != article['primaryDomain']:
+                continue
+            path = ROOT / article['articlePath'].lstrip('/')
+            if not path.is_file():
+                err(f"Missing hall article: {path.name}")
+                continue
+            html = path.read_text(encoding="utf-8")
+            for direction, idx in [('prev', i+1), ('next', i-1)]:
+                tags = re.findall(r'<(?:a|div)\b[^>]*class="[^"]*aml-article-footer-nav__card--'+direction+r'"[^>]*>', html)
+                if len(tags) != 1:
+                    err(f"{path.name}: expected one {direction} card")
+                    continue
+                expected = [members[idx]['articlePath']+'?from='+hall] if 0 <= idx < len(members) else []
+                if ARTICLE_LINK.findall(tags[0]) != expected:
+                    err(f"{path.name}: wrong {hall} {direction}; run node scripts/sync-hall-navigation.cjs")
+    for article in articles:
+        if article.get('primaryDomain') not in article['domains']:
+            err(f"Invalid primary hall: {article['slug']}")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -251,6 +269,7 @@ def main():
     check_visible_article_counts(len(articles), expected_counts)
     validate_sequence_and_practice(articles)
     validate_latest_article_links(articles)
+    validate_hall_navigation(articles)
     validate_scripted_practice_bridges(articles)
     changed = {p.lstrip("./") for p in args.changed}
     if changed:
@@ -276,9 +295,15 @@ def main():
             if indexed[p].get("isNote")
             else ("aml-global-nav", "aml106-heading", "aml106-hero", "aml106-share", "aml-article-footer-nav", "aml-global-footer")
             if p == "articles/election-polling-population-slider.html"
+            else ("aml-global-nav", "aml-learn-hero", "aml-learn-article", "aml-article-footer-nav", "aml-global-footer", "aml-share")
+            if '<header class="aml-learn-hero">' in html
             else REQUIRED
         )
         for marker in required_markers:
+            if marker == 'hero-image' and '<div class="cover">' in html and p == 'articles/helper-support-system.html':
+                continue
+            if marker == 'aml-share' and 'class="aml-article-share"' in html:
+                continue
             if marker not in html: err(f"{p}: missing AML template component {marker}")
         if "<h1" not in html or "<main" not in html:
             err(f"{p}: missing h1 or main")

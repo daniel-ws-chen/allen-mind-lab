@@ -1391,8 +1391,8 @@
 
 
 /* ===== AML Unified Article Footer v1 · manifest-driven, progressive enhancement =====
-   All 102 published articles use the same visible 3-column footer:
-   chronological previous | primary domain hall | chronological next.
+   Hall navigation uses catalog order; global chronology remains in the manifest.
+   older in hall | active hall | newer in hall.
    Course-order navigation is independent, and shown separately when metadata
    contains ordered series stages. Never touch article body or share/copy controls.
    If the manifest cannot load, retain the original HTML without intervention.
@@ -1417,14 +1417,14 @@
     node.setAttribute('href', href);
     return node;
   };
-  const card = (article, label, direction) => {
+  const card = (article, label, direction, hall) => {
     const node = article
-      ? link(hrefFor(article), '', 'aml-article-footer-nav__card aml-article-footer-nav__card--' + direction)
+      ? link(hrefFor(article) + '?from=' + hall, '', 'aml-article-footer-nav__card aml-article-footer-nav__card--' + direction)
       : el('div', 'aml-article-footer-nav__card aml-article-footer-nav__card--' + direction);
     node.append(el('small', '', label));
     node.append(el('strong', '', article
       ? ((direction === 'prev' ? '← ' : '') + article.title + (direction === 'next' ? ' →' : ''))
-      : '目前沒有' + label));
+      : (direction === 'prev' ? '已是本館最早一篇' : '已是本館最新一篇')));
     return node;
   };
   const orderedStage = (series, id) => {
@@ -1475,30 +1475,23 @@
       String(hrefFor(article)).replace(/\.html$/, '') === path);
     if (!articles.length || Number(manifest?.counts?.total) !== articles.length || index < 0) return; // Safe fallback on incomplete data.
     const current = articles[index];
-    const prev = articles[index + 1] || null; // Manifest is newest first.
-    const next = articles[index - 1] || null;
-    if (!current.primaryDomain || !hallNames[current.primaryDomain]) return;
-
+    const validHall = key => Object.prototype.hasOwnProperty.call(hallNames, key);
+    if (!articles.every(a => a && /^[a-z0-9-]+$/.test(a.slug) &&
+        a.articlePath === '/articles/' + a.slug + '.html' && a.title && typeof a.date === 'string' &&
+        Array.isArray(a.domains) && a.domains.includes(a.primaryDomain) && a.domains.every(validHall)) ||
+        new Set(articles.map(a => a.slug)).size !== articles.length) return;
+    const halls = [...new Set([current.primaryDomain, ...current.domains])];
+    const requested = new URLSearchParams(location.search).get('from');
+    const initial = halls.includes(requested) ? requested : current.primaryDomain;
     const heading = el('div', 'aml-article-footer-nav__head');
     heading.append(el('div', 'aml-article-footer-nav__eyebrow', 'Continue Reading · AML'));
-    heading.append(el('div', 'aml-article-footer-nav__route', '全館文章閱讀導覽'));
+    const position = el('div', 'aml-article-footer-nav__route');
+    position.setAttribute('aria-live','polite');
+    heading.append(position);
     const grid = el('div', 'aml-article-footer-nav__grid');
-    grid.append(card(prev, '上一篇', 'prev'));
-
-    const hub = el('div', 'aml-article-footer-nav__hub');
-    hub.append(el('small', '', '回主題館'));
-    hub.append(el('strong', '', hallNames[current.primaryDomain]));
-    const hallLinks = el('div', 'aml-article-footer-nav__hub-links');
-    hallLinks.append(link('/' + current.primaryDomain + '.html', '進入主題館'));
-    for (const domain of (current.domains || [])) {
-      if (domain !== current.primaryDomain && hallNames[domain]) {
-        hallLinks.append(link('/' + domain + '.html', hallNames[domain]));
-      }
-    }
-    hallLinks.append(link('/library.html', '完整館藏'));
-    hub.append(hallLinks);
-    grid.append(hub, card(next, '下一篇', 'next'));
-
+    const switcher = el('div','aml-hall-switch');
+    switcher.setAttribute('role','group');
+    switcher.setAttribute('aria-label','切換閱讀館別');
     const utility = el('div', 'aml-article-footer-nav__utility');
     utility.append(link('/articles.html', 'Articles 總館'));
     utility.append(link('#top', '↑ 回到頁首'));
@@ -1550,7 +1543,7 @@
         utility.append(practice);
       }
     }
-    const routes = seriesLinks(current, articles, prev, next);
+    const routes = seriesLinks(current, articles, null, null);
     if (routes.length) {
       const course = el('div', 'aml-article-footer-nav__course');
       course.append(el('span', '', '系列閱讀'));
@@ -1560,7 +1553,45 @@
     document.body.id ||= 'top';
     // Change only the navigation section. Never touch the main article,
     // citations, course completion controls, share, copy, or global footer.
-    footer.replaceChildren(heading, grid, utility);
+    function display(hall) {
+      const list = articles.filter(a => a.domains.includes(hall))
+        .sort((a,b) => b.date.localeCompare(a.date) || (Number(a.order)||0)-(Number(b.order)||0));
+      const i = list.indexOf(current);
+      position.textContent = hallNames[hall] + ' · 第 ' + (list.length-i) + ' / ' + list.length + ' 篇';
+      const hub = el('div','aml-article-footer-nav__hub');
+      hub.append(el('small','','正在閱讀'),el('strong','',hallNames[hall]));
+      const links = el('div','aml-article-footer-nav__hub-links');
+      links.append(link('/'+hall+'.html','回本館'),link('/library.html','完整館藏'));
+      hub.append(links);
+      grid.replaceChildren(card(list[i+1],'本館上一篇','prev',hall),hub,card(list[i-1],'本館下一篇','next',hall));
+      for (const button of switcher.querySelectorAll('button'))
+        button.setAttribute('aria-pressed', String(button.value === hall));
+    }
+    if (halls.length > 1) {
+      switcher.append(el('span','','切換館別'));
+      for (const hall of halls) {
+        const button = el('button','',hallNames[hall]);
+        button.type = 'button';
+        button.value = hall;
+        button.addEventListener('click', () => {
+          display(hall);
+          const url = new URL(location.href);
+          url.searchParams.set('from', hall);
+          try { history.replaceState(history.state, '', url); } catch (_) { /* Links still work. */ }
+        });
+        switcher.append(button);
+      }
+    }
+    // Retain hand-picked lesson and practice links, distinct from the hall cards.
+    const extras = footer.querySelectorAll('.aml-article-footer-nav__utility a[href]');
+    for (const anchor of extras) {
+      const href = anchor.getAttribute('href');
+      if (!href.startsWith('/') || href.startsWith('//') || href.includes('?from=') ||
+          [...utility.querySelectorAll('a'), ...grid.querySelectorAll('a')].some(a=>a.getAttribute('href')===href)) continue;
+      utility.append(link(href,anchor.textContent.trim()));
+    }
+    display(initial);
+    footer.replaceChildren(heading, ...(halls.length > 1 ? [switcher] : []), grid, utility);
     footer.dataset.amlUnifiedFooter = 'yes';
     footer.setAttribute('aria-label', '文章閱讀導覽');
   }

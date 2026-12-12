@@ -33,7 +33,10 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
           assert.ok(await previous.getAttribute("class").then(x => x.includes("card--prev")));
           assert.ok(await center.getAttribute("class").then(x => x.includes("__hub")));
           assert.ok(await next.getAttribute("class").then(x => x.includes("card--next")));
-          const expectedPrevious = articles[i + 1], expectedNext = articles[i - 1];
+          const inHall = key => articles.filter(a => a.domains.includes(key))
+            .sort((a,b)=>b.date.localeCompare(a.date) || Number(a.order||0)-Number(b.order||0));
+          const group = inHall(article.primaryDomain), rank = group.indexOf(article);
+          const expectedPrevious = group[rank+1], expectedNext = group[rank-1];
           if (expectedPrevious) {
             assert.equal(noExt(await previous.getAttribute("href")), noExt(expectedPrevious.articlePath), "previous article");
             assert.equal((await previous.innerText()).includes(expectedPrevious.title), true);
@@ -63,12 +66,59 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
             assert.ok(geometry.left >= -1 && geometry.right <= geometry.viewport + 1,
               "footer within mobile viewport: " + JSON.stringify(geometry));
           }
+          for (const hall of article.domains) {
+            if (article.domains.length > 1) {
+              const toggle = footer.locator('.aml-hall-switch button[value="'+hall+'"]');
+              await toggle.click({timeout:3000});
+              assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+              assert.equal(new URL(page.url()).searchParams.get('from'), hall);
+            }
+            const members = inHall(hall), at = members.indexOf(article);
+            assert.ok(at>=0);
+            assert.ok((await footer.locator('.aml-article-footer-nav__route').innerText()).includes((members.length-at)+' / '+members.length));
+            for(const [node,target] of [[previous,members[at+1]],[next,members[at-1]]]){
+              assert.equal(await node.getAttribute('href'),target ? target.articlePath+'?from='+hall : null);
+            }
+          }
           passed++;
         } catch (error) {
           failures.push(article.slug + " / " + width + "px: " + error.message);
         } finally {await page.close();}
       }
       if ((i + 1) % 20 === 0) process.stdout.write("Checked " + (i + 1) + "/" + articles.length + " articles\n");
+    }
+    // Follow actual links from a secondary hall and exercise failure modes.
+    const sample = articles.find(a => a.domains.length>1);
+    if (sample) {
+      const key = sample.domains.find(k => k!==sample.primaryDomain);
+      const page = await browser.newPage({viewport:{width:375,height:820},reducedMotion:'reduce'});
+      page.setDefaultTimeout(6000);
+      await page.goto(base+'/'+key+'.html',{waitUntil:'domcontentloaded'});
+      const entry = page.locator('a[href="'+sample.articlePath+'?from='+key+'"]').first();
+      await entry.waitFor({state:'attached'});
+      await page.goto(new URL(await entry.getAttribute('href'),base).href);
+      const footer = page.locator('[data-aml-unified-footer="yes"]');
+      const active = footer.locator('.aml-hall-switch button[aria-pressed=true]');
+      await active.waitFor();
+      assert.equal(await active.getAttribute('value'),key);
+      const prev = footer.locator('a.aml-article-footer-nav__card--prev');
+      if (await prev.count()) {
+        await prev.click();
+        await footer.locator('a.aml-article-footer-nav__card--next').click();
+        await active.waitFor();
+        assert.equal(await active.getAttribute('value'),key);
+        assert.equal(noExt(page.url()),noExt(sample.articlePath));
+      }
+      await page.goto(base+sample.articlePath+'?from=invalid');
+      await active.waitFor();
+      assert.equal(await active.getAttribute('value'),sample.primaryDomain);
+      await page.route('**/data/articles-manifest.json',r=>r.abort());
+      await page.reload();
+      assert.equal(await footer.count(),0);
+      const fallback=page.locator('.aml-article-footer-nav__grid a.aml-article-footer-nav__card');
+      assert.ok(await fallback.count());
+      for(const a of await fallback.all()) assert.equal(new URL(await a.getAttribute('href'),base).searchParams.get('from'),sample.primaryDomain);
+      await page.close();
     }
     if (failures.length) throw Error(failures.slice(0, 25).join("\n") + "\nTOTAL FAILURES " + failures.length);
     process.stdout.write("PASS unified AML navigation: " + passed + " article/viewport combinations (" + articles.length + " articles)\n");

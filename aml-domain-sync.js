@@ -21,9 +21,9 @@
 
   const dateLabel = date => (date || "").replace(/-/g,".");
 
-  const renderCard = article => {
+  const renderCard = (article,domain) => {
     const a=make("a","aml-domain-catalog__card","");
-    a.href=article.articlePath || (`/articles/${article.slug}.html`);
+    a.href='/articles/'+article.slug+'.html?from='+domain;
     const meta = article.cardMeta || [dateLabel(article.date), article.tag].filter(Boolean).join(" · ");
     a.append(
       make("div","aml-domain-catalog__meta",meta),
@@ -77,7 +77,7 @@
         const countBox=section.querySelector(".aml-domain-catalog__count");
         if(grid){
           const fragment=document.createDocumentFragment();
-          matching.forEach(article => fragment.appendChild(renderCard(article)));
+          matching.forEach(article => fragment.appendChild(renderCard(article,domain)));
           grid.replaceChildren(fragment);
         }
         if(countBox){
