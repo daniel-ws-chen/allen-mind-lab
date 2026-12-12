@@ -14,3 +14,9 @@
 .aml-share-btn{border:1px solid #b28a4b;background:#061a36;color:#fff;border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit}
 .aml-share-btn.secondary{background:transparent;color:#061a36}
 .aml-share-status{min-height:1.4em;margin-top:10px;font-size:.88rem;color:#667085}
+
+/* Wrap long reference URLs, including unlinked DOIs. */
+main ol.aml-references li,
+main ol.aml-references li a {
+  overflow-wrap: anywhere;
+}

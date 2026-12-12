@@ -33,3 +33,10 @@
 .aml-source-notes{font-size:.9rem;color:#5b6472;background:#f7f2e8;border:1px solid #e8dfcf;border-radius:14px;padding:24px 26px;margin-top:46px}
 .aml-source-notes h2{font-size:1.25rem;margin:0 0 14px;color:#061a36}.aml-source-notes p:last-child{margin-bottom:0}
 .aml-ref{font-size:.82em;white-space:nowrap}
+
+/* Wrap long reference URLs, including unlinked DOIs. */
+main h2 + ol li,
+main h2 + ol li a,
+main p a[href^="https://"] {
+  overflow-wrap: anywhere;
+}
