@@ -263,6 +263,8 @@
         {href:'/disability-self-study.html', className:'aml-study-subnav aml-study-subnav--disability', label:'認識身心障礙自學'}
       ];
       if (existingStudyNav) {
+        // Remove only obsolete top-level study links; preserve dropdown and all other destinations.
+        Array.from(links.children).filter(a => a.matches('a[href]') && /^\/self-study(?:\.html)?\/?$/.test(a.getAttribute('href') || '')).forEach(a => a.remove());
         const panel = existingStudyNav.querySelector(':scope > .aml-nav-panel');
         if (panel) {
           panel.textContent = '';
@@ -275,7 +277,7 @@
       }
       if (!existingStudyNav) {
         const studyNav = makeDetails('進階自學室', 'amlStudyNav', studyItems);
-        const directStudy = Array.from(links.querySelectorAll('a[href="/self-study.html"], a.aml-nav-direct')).find((a) =>
+        const directStudy = Array.from(links.children).filter(a => a.matches('a')).find((a) =>
           a.getAttribute('href') === '/self-study.html' || a.textContent.trim() === '進階自學室'
         );
         if (directStudy) {
@@ -291,6 +293,10 @@
           else if (resourcesAnchor) links.insertBefore(studyNav, resourcesAnchor);
           else links.appendChild(studyNav);
         }
+      }
+      // Also handle multiple legacy links after a dropdown has been created.
+      if (links.querySelector('.aml-nav-group[data-aml-study-nav], .aml-nav-group[data-aml-selfstudy-nav]')) {
+        Array.from(links.children).filter(a => a.matches('a[href]') && /^\/self-study(?:\.html)?\/?$/.test(a.getAttribute('href') || '')).forEach(a => a.remove());
       }
     });
   }
