@@ -1582,6 +1582,14 @@
         switcher.append(button);
       }
     }
+    // Retain hand-picked lesson and practice links, distinct from the hall cards.
+    const extras = footer.querySelectorAll('.aml-article-footer-nav__utility a[href]');
+    for (const anchor of extras) {
+      const href = anchor.getAttribute('href');
+      if (!href.startsWith('/') || href.startsWith('//') || href.includes('?from=') ||
+          [...utility.querySelectorAll('a'), ...grid.querySelectorAll('a')].some(a=>a.getAttribute('href')===href)) continue;
+      utility.append(link(href,anchor.textContent.trim()));
+    }
     display(initial);
     footer.replaceChildren(heading, ...(halls.length > 1 ? [switcher] : []), grid, utility);
     footer.dataset.amlUnifiedFooter = 'yes';

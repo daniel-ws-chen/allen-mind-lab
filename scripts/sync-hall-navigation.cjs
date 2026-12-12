@@ -51,7 +51,7 @@ function render(manifest, read) {
           const href=m[1];
           if (!href.startsWith('/') || href.startsWith('//') || ['/library.html','/articles.html',...Object.keys(halls).map(k=>'/'+k+'.html')].includes(href)) continue;
           if (href.startsWith('/articles/') && /card--|上一篇|下一篇|本館上|本館下/.test(m[0])) continue;
-          extra.set(href,m[0]);
+          extra.set(href,m[0].includes('aml-article-footer-nav__card') ? '<a href="'+href+'">'+m[2].replace(/<[^>]+>/g,' ').trim()+'</a>' : m[0]);
         }
         return '<section class="'+f+'" aria-label="文章閱讀導覽"><div class="'+f+'__head"><div class="'+f+'__eyebrow">Continue Reading · AML</div><div class="'+f+'__route">'+title+' · 第 '+(n-i)+' / '+n+' 篇</div></div><div class="'+f+'__grid">'+card(list[i+1],true)+'<div class="'+f+'__hub"><strong>'+title+'</strong><div class="'+f+'__hub-links">'+[key,...x.domains.filter(k=>k!==key)].map(k=>'<a href="/'+k+'.html">'+(k===key?'回本館':halls[k])+'</a>').join('')+'<a href="/library.html">完整館藏</a></div></div>'+card(list[i-1],false)+'</div><div class="'+f+'__utility">'+[...extra.values()].join('')+'<a href="/articles.html">主題館藏</a><a href="#top">回到頁首 ↑</a></div></section>';
       });
