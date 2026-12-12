@@ -167,6 +167,14 @@ def validate_latest_article_links(articles):
                 err(f"{slug}: footer missing cross-domain hub /{domain}.html")
 
 
+    # Keep global sequence metadata reciprocal even though the UI follows hall order.
+    prev = next((n for n in newest.get('navigation', []) if n.get('kind') == 'previous'), None)
+    if prev:
+        prior = next((a for a in articles if a['articlePath'] == prev.get('href')), None)
+        if not prior or not any(n.get('kind') == 'next' and n.get('href') == newest['articlePath']
+                                for n in prior.get('navigation', [])):
+            err(f"{slug}: missing reciprocal chronological manifest link")
+
 def validate_hall_navigation(articles):
     """Static HTML defaults to the primary hall. Cross-hall reciprocity is checked in the browser."""
     halls = {key for a in articles for key in a['domains']}

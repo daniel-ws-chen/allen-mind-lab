@@ -1939,3 +1939,5 @@ body .aml-curated-reading .aml-curated-card__go{
 .aml-article-footer-nav .aml-article-footer-nav__route{color:#34534f}
 .aml-article-footer-nav .aml-article-footer-nav__eyebrow{color:#78591f}
 @media(max-width:600px){.aml-hall-switch span{flex-basis:100%}.aml-hall-switch button{font-size:.88rem;padding:8px 12px}}
+.aml-article-footer-nav .aml-article-footer-nav__card small,
+.aml-article-footer-nav .aml-article-footer-nav__hub small{color:#775619}
