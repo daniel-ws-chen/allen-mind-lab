@@ -79,6 +79,12 @@
           const fragment=document.createDocumentFragment();
           matching.forEach(article => fragment.appendChild(renderCard(article,domain)));
           grid.replaceChildren(fragment);
+if(document.querySelector('#mg-find')&&matching.length){
+let data=Object.fromEntries(matching.map(x=>['/articles/'+x.slug+'.html',[x.domains,x.keywords,x.date]])),f=document.querySelector('#mg-find'),g=document.querySelector('.aml-domain-catalog__grid'),q=f.querySelector('input'),c=f.querySelector('#cross'),sort=f.querySelector('#sort'),cards=[...g.querySelectorAll('a')].map(el=>{let [d,k,date]=data[new URL(el.href).pathname];return {el,d,date,s:[el.querySelector('h3').textContent,el.querySelector('p').textContent,k].join(' ').toLowerCase()}})
+for(let [v,t] of Object.entries({management:'管理',ot:'職能治療',pbs:'PBS',education:'教育',ai:'AI',mind:'身心修習',notes:'小品集'})){if(v===domain)continue;let n=cards.filter(x=>x.d.includes(v)).length;if(n)c.add(new Option(t+' ('+n+')',v))}
+function run(){let n=0;for(let x of [...cards].sort((x,y)=>(sort.selectedIndex?1:-1)*x.date.localeCompare(y.date))){x.el.hidden=!!(c.value&&!x.d.includes(c.value))||!q.value.toLowerCase().trim().split(/\s+/).every(t=>x.s.includes(t));if(!x.el.hidden)n++;g.append(x.el)}f.querySelector('output').textContent=n?'顯示 '+n+' / '+cards.length+' 篇':'查無文章，請換個關鍵字或清除條件。'}
+f.oninput=run;f.onreset=()=>setTimeout(run,0);f.onsubmit=e=>{e.preventDefault();run()};f.hidden=false;section.querySelector(".search-hint").hidden=false;let jump=document.querySelector(".aml-hall-switch a[href*=library]");if(jump){jump.href="#mg-find";jump.onclick=()=>setTimeout(()=>q.focus({preventScroll:true}),80)}run();
+}
         }
         if(countBox){
           const strong=countBox.querySelector("strong");
