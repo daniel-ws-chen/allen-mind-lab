@@ -1929,3 +1929,13 @@ body .aml-curated-reading .aml-curated-card__go{
 .aml-publishing .aml-contribute-inner>section{margin-bottom:36px}
 .aml-publishing .aml-contribute-inner a:not(.aml-contribute-btn){color:#214b70;text-decoration:underline}
 @media(max-width:760px){.aml-grow{margin:24px 14px;padding:22px}.aml-grow-grid{grid-template-columns:1fr}}
+
+/* AML 3.8.2 — reading hall controls */
+.aml-hall-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;color:#385653;font-size:.92rem}
+.aml-hall-switch button{min-height:44px;max-width:100%;padding:8px 15px;background:#fff;color:#174943;border:1px solid #72918b;border-radius:24px;font:inherit;cursor:pointer}
+.aml-hall-switch button[aria-pressed=true]{background:#10443e;border-color:#10443e;color:white;font-weight:700}
+.aml-hall-switch button[aria-pressed=true]::before{content:'✓ ';color:#f7d585}
+.aml-hall-switch button:focus-visible{outline:3px solid #946a20;outline-offset:3px}
+.aml-article-footer-nav .aml-article-footer-nav__route{color:#34534f}
+.aml-article-footer-nav .aml-article-footer-nav__eyebrow{color:#78591f}
+@media(max-width:600px){.aml-hall-switch span{flex-basis:100%}.aml-hall-switch button{font-size:.88rem;padding:8px 12px}}

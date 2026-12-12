@@ -33,7 +33,10 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
           assert.ok(await previous.getAttribute("class").then(x => x.includes("card--prev")));
           assert.ok(await center.getAttribute("class").then(x => x.includes("__hub")));
           assert.ok(await next.getAttribute("class").then(x => x.includes("card--next")));
-          const expectedPrevious = articles[i + 1], expectedNext = articles[i - 1];
+          const inHall = key => articles.filter(a => a.domains.includes(key))
+            .sort((a,b)=>b.date.localeCompare(a.date) || Number(a.order||0)-Number(b.order||0));
+          const group = inHall(article.primaryDomain), rank = group.indexOf(article);
+          const expectedPrevious = group[rank+1], expectedNext = group[rank-1];
           if (expectedPrevious) {
             assert.equal(noExt(await previous.getAttribute("href")), noExt(expectedPrevious.articlePath), "previous article");
             assert.equal((await previous.innerText()).includes(expectedPrevious.title), true);
@@ -62,6 +65,20 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
             });
             assert.ok(geometry.left >= -1 && geometry.right <= geometry.viewport + 1,
               "footer within mobile viewport: " + JSON.stringify(geometry));
+          }
+          for (const hall of article.domains) {
+            if (article.domains.length > 1) {
+              const toggle = footer.locator('.aml-hall-switch button[value="'+hall+'"]');
+              await toggle.click({timeout:3000});
+              assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+              assert.equal(new URL(page.url()).searchParams.get('from'), hall);
+            }
+            const members = inHall(hall), at = members.indexOf(article);
+            assert.ok(at>=0);
+            assert.ok((await footer.locator('.aml-article-footer-nav__route').innerText()).includes((members.length-at)+' / '+members.length));
+            for(const [node,target] of [[previous,members[at+1]],[next,members[at-1]]]){
+              assert.equal(await node.getAttribute('href'),target ? target.articlePath+'?from='+hall : null);
+            }
           }
           passed++;
         } catch (error) {
