@@ -901,7 +901,7 @@
 .aml-footer-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 34px}
 .aml-route-map{background:#f7f3eb;border-top:1px solid #e6dfd2;padding:52px 7vw 58px;color:#17212b}
 .aml-route-map__inner{max-width:1120px;margin:0 auto}
-.aml-route-map__kicker{font-size:.74rem;letter-spacing:.16em;font-weight:800;color:#92703c;margin-bottom:8px}
+.aml-route-map__kicker{font-size:.74rem;letter-spacing:.16em;font-weight:800;color:#765523;margin-bottom:8px}
 .aml-route-map h2{font-family:Georgia,'Noto Serif TC',serif;font-size:clamp(1.55rem,2.3vw,2.15rem);margin:0 0 8px;color:#17212b}
 .aml-route-map p{margin:0 0 24px;color:#667078;line-height:1.8;font-size:.98rem}
 .aml-route-map__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1112,7 +1112,7 @@ body .aml-domain-catalog__read{display:none}
 /* ===== AML Reading Paths — question-first entry 2026-09-22 ===== */
 .aml-paths-home--guided{padding-top:54px}
 .aml-paths-question{max-width:760px;margin:0 auto 30px;text-align:center}
-.aml-paths-question>span{display:block;color:#92703c;font-size:.74rem;font-weight:800;letter-spacing:.14em}
+.aml-paths-question>span{display:block;color:#74511e;font-size:.74rem;font-weight:800;letter-spacing:.14em}
 .aml-paths-question h2{margin:10px 0 10px;color:#17212b;font-family:Georgia,'Noto Serif TC',serif;font-size:clamp(1.85rem,3.2vw,2.7rem);line-height:1.35}
 .aml-paths-question p{margin:0;color:#667078;line-height:1.85}
 .aml-paths-home__grid--situations{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -248,11 +248,11 @@
 .aml-curated__list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .aml-curated__card{display:flex;flex-direction:column;padding:20px;border-radius:20px;background:white;border:1px solid var(--line);transition:.22s ease;min-height:210px}
 .aml-curated__card:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(15,23,42,.07);border-color:#d9c89f}
-.aml-curated__card .aml-curated__kicker{font-size:.73rem;font-weight:800;letter-spacing:.08em;color:#9a7a3d;margin-bottom:8px}
+.aml-curated__card .aml-curated__kicker{font-size:.73rem;font-weight:800;letter-spacing:.08em;color:#765523;margin-bottom:8px}
 .aml-curated__card h3{font-size:1.06rem;line-height:1.48;color:var(--navy);margin:0 0 8px}
 .aml-curated__card p{font-size:.9rem;line-height:1.65;color:var(--muted);margin:0}
 .aml-curated__card .aml-curated__go{margin-top:auto;padding-top:14px;color:#8c6f38;font-size:.88rem}
-.aml-curated__note{margin-top:18px;color:#82745b;font-size:.88rem}
+.aml-curated__note{margin-top:18px;color:#655538;font-size:.88rem}
 @media(min-width:981px){
   .aml-curated{padding:52px 8vw 50px}
   .aml-curated__wrap{max-width:1120px}
@@ -319,7 +319,7 @@
 
 /* ===== Filter counts ===== */
 .filter-count{
-  opacity:.66;
+  opacity:1;
   font-weight:600;
   margin-left:4px;
   font-size:.86em;
@@ -464,7 +464,11 @@
 #browse-articles{padding:32px 7vw 12px;background:#f8f5ed}#browse-articles .title{font-size:clamp(1.4rem,3vw,2rem);margin:6px 0}#browse-articles .lead{margin:8px 0;font-size:.95rem}#browse-articles .aml-article-search{margin-top:18px}#browse-articles .aml-article-search-row{border-color:#9aada1}#browse-articles .aml-article-search-row:focus-within{border-color:#214c3e;box-shadow:0 0 0 3px rgba(33,76,62,.18)}#aml-article-submit{background:#11292b;color:#f0d8a0;border-color:#11292b;min-height:44px}#browse-articles .filters{margin-top:16px;gap:8px}#browse-articles .filter-btn{min-height:44px;border-color:#b6c2b7;color:#214c3e}#browse-articles .filter-btn.active{background:#11292b;color:#f0d8a0;border-color:#11292b}#browse-articles .filter-btn.active .filter-count{color:inherit}#browse-articles button:focus-visible,#articles a:focus-visible,#articles select:focus-visible,.aml-library-picks-link:focus-visible{outline:3px solid #8b6a29;outline-offset:3px}
 #articles{scroll-margin-top:90px}.aml-curated{background:#f8f5ed}#aml-curated-title{scroll-margin-top:100px}.aml-curated__hero-body{background:linear-gradient(180deg,#214c3e,#11292b)}
 @media(max-width:760px){.hero.aml-library-search-hero{padding:90px 6vw 22px}#browse-articles{padding:24px 6vw 12px}#browse-articles .filters{display:flex;flex-wrap:wrap;gap:6px}#browse-articles .filter-btn{font-size:.8rem;padding:8px 10px}.aml-library-picks-link{margin-left:0;display:block;margin-top:8px}}
-</style></head>
+</style><style>
+#browse-articles > .eyebrow, #articles > .eyebrow, .aml-curated__head .eyebrow{color:#765523}
+#browse-articles > .lead, .aml-curated__head > p{color:#505e66}
+</style>
+</head>
 <body>
 <a class="aml-skip-link" href="#aml-main">跳到主要內容</a>
 <nav aria-label="主要導覽" class="aml-global-nav"><a class="aml-brand" href="/index.html">ALLEN MIND LAB</a><div class="aml-desktop-links">
