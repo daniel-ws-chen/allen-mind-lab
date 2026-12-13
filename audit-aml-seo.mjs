@@ -4,6 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const site = "https://allenmindlab.com";
 const walk = (dir) => fs.readdirSync(dir, {withFileTypes:true}).flatMap((e) => {
+  if (e.isDirectory() && [".git", "node_modules", "dist"].includes(e.name)) return [];
   const p = path.join(dir, e.name);
   return e.isDirectory() ? walk(p) : [p];
 });
@@ -11,6 +12,13 @@ const htmlFiles = walk(root).filter((p) => p.endsWith(".html"));
 const sitemapPath = path.join(root, "sitemap.xml");
 const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, "utf8") : "";
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim()));
+const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+for (const [, value] of robots.matchAll(/^Sitemap:\s*(\S+)/gim)) {
+  const url = new URL(value);
+  if (url.origin !== site || url.pathname === "/sitemap.xml") continue;
+  const xml = fs.readFileSync(path.join(root, url.pathname), "utf8");
+  for (const [, loc] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) sitemapUrls.add(loc.trim());
+}
 const issues = [];
 let articleCount = 0;
 for (const file of htmlFiles) {
@@ -29,6 +37,9 @@ for (const file of htmlFiles) {
     if (!sitemapUrls.has(canonical)) issues.push(`${rel}: canonical missing from sitemap -> ${canonical}`);
   }
   if (rel.startsWith("articles/")) {
+    // A legacy redirect is not a second article. Verify its destination before skipping dates.
+    const redirect = html.match(/<meta[^>]+http-equiv="refresh"[^>]+content="0;url=(\/articles\/[a-z0-9-]+)\.html"/i);
+    if (redirect && canonical === site + redirect[1] && fs.existsSync(path.join(root, redirect[1] + ".html"))) continue;
     articleCount++;
     if (!/property=["']article:published_time["']/i.test(html)) issues.push(`${rel}: missing article:published_time`);
     if (!/property=["']article:modified_time["']/i.test(html)) issues.push(`${rel}: missing article:modified_time`);

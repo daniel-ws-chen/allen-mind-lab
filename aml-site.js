@@ -1,3 +1,22 @@
+// Share the article list across reading controls for this page only.
+const loadAmlArticleManifest = (() => {
+  let pending;
+  return () => {
+    if (!pending) {
+      pending = fetch('/data/articles-manifest.json', { cache: 'no-cache' })
+        .then(response => {
+          if (!response.ok) throw new Error('Article manifest unavailable');
+          return response.json();
+        })
+        .catch(error => {
+          pending = undefined;
+          throw error;
+        });
+    }
+    return pending;
+  };
+})();
+
 /* AML Article Share resilient delegation — global, accessible, progressive enhancement. */
 (function () {
   'use strict';
@@ -826,8 +845,7 @@
     renderPracticeBridge(toolBridge);
   } else if (currentPath.startsWith("/articles/")) {
     /* 第 50 篇之後：若上稿流程在 manifest 寫入 practiceBridge，前端可自動接上。 */
-    fetch("/data/articles-manifest.json", { cache: "no-cache" })
-      .then(response => response.ok ? response.json() : null)
+    loadAmlArticleManifest()
       .then(manifest => {
         const slug = currentPath.split("/").filter(Boolean).pop();
         const article = manifest?.articles?.find(item => item.slug === slug);
@@ -962,9 +980,7 @@
 
       let manifest;
       try {
-        const res = await fetch("/data/articles-manifest.json", { cache: "no-cache" });
-        if (!res.ok) return;
-        manifest = await res.json();
+        manifest = await loadAmlArticleManifest();
       } catch (_) {
         return;
       }
@@ -1372,9 +1388,7 @@
     if (!main || hasExistingRelated(main)) return;
     const slug = pathMatch[1];
     try {
-      const res = await fetch('/data/articles-manifest.json', { cache: 'no-cache' });
-      if (!res.ok) return;
-      const manifest = await res.json();
+      const manifest = await loadAmlArticleManifest();
       const articles = Array.isArray(manifest.articles) ? manifest.articles : [];
       const source = articles.find((a) => a.slug === slug);
       if (!source) return;
@@ -1477,9 +1491,7 @@
     if (!footer || footer.dataset.amlUnifiedFooter === 'yes') return;
     let manifest;
     try {
-      const response = await fetch('/data/articles-manifest.json', {cache: 'no-cache'});
-      if (!response.ok) return;
-      manifest = await response.json();
+      manifest = await loadAmlArticleManifest();
     } catch (_) { return; }
     const articles = Array.isArray(manifest?.articles) ? manifest.articles : [];
     const index = articles.findIndex(article =>
