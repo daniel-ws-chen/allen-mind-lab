@@ -109,7 +109,15 @@
   }
   function render(push=true){
     const q=input.value.trim(), ts=tokens(q);
-    if(push){const u=new URL(location.href); q?u.searchParams.set('q',q):u.searchParams.delete('q'); history.replaceState(null,'',u)}
+    if(push){
+      const u=new URL(location.href);
+      if(q) u.searchParams.set('q',q);
+      else u.searchParams.delete('q');
+      if(activeType==='全部') u.searchParams.delete('type');
+      else u.searchParams.set('type',activeType);
+      history.replaceState(history.state,'',u);
+    }
+    if(!ts.length || !data.length) filters.forEach(b=>b.textContent=b.dataset.type);
     out.innerHTML=''; empty.hidden=true;
     if(!ts.length){count.textContent='輸入關鍵字開始搜尋。'; return;}
     if(!data.length){
@@ -118,10 +126,33 @@
       empty.innerHTML='<a href="/library.html">前往完整文章館藏搜尋 →</a>';
       return;
     }
-    const found=data.map(x=>({x,s:score(x,ts,q)})).filter(r=>r.s>=0 && (activeType==='全部'||r.x.type===activeType)).sort((a,b)=>b.s-a.s || (b.x.date||'').localeCompare(a.x.date||''));
+    const matches=data.map(x=>({x,s:score(x,ts,q)})).filter(r=>r.s>=0);
+    const totals=new Map();
+    for(const {x} of matches) totals.set(x.type,(totals.get(x.type)||0)+1);
+    filters.forEach(b=>{
+      const type=b.dataset.type;
+      const total=type==='全部'?matches.length:(totals.get(type)||0);
+      b.textContent=type+' '+total;
+    });
+    const found=matches.filter(r=>activeType==='全部'||r.x.type===activeType).sort((a,b)=>b.s-a.s || (b.x.date||'').localeCompare(a.x.date||''));
     count.textContent=`找到 ${found.length} 筆相關內容${activeType==='全部'?'':' · '+activeType}`;
     if(!found.length){
       empty.hidden=false;
+      if(matches.length){
+        const reset=document.createElement('button');
+        reset.type='button';
+        reset.textContent='查看全部 '+matches.length+' 筆結果';
+        reset.addEventListener('click',()=>{
+          setType('全部');
+          render();
+          document.querySelector('.filter.active').focus();
+        });
+        const actions=document.createElement('div');
+        actions.className='empty-suggestions';
+        actions.append(reset);
+        empty.replaceChildren('「'+activeType+'」沒有符合的內容，其他類型有相關結果。',actions);
+        return;
+      }
       const qs=suggestions(q);
       empty.innerHTML=`<strong>目前沒有找到相符內容。</strong><span>可以縮短關鍵字，或試試：</span><div class="empty-suggestions">${qs.map(x=>`<button type="button" data-suggest="${esc(x)}">${esc(x)}</button>`).join('')}</div><a class="empty-path" href="/reading-paths.html">不知道怎麼搜？從閱讀路徑開始 →</a>`;
       empty.querySelectorAll('[data-suggest]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.suggest||'';input.focus();render();}));
@@ -146,10 +177,12 @@
       b.setAttribute('aria-pressed',String(on));
     });
   }
-  setType(activeType);
-  filters.forEach(b=>b.addEventListener('click',()=>{setType(b.dataset.type);render(false)}));
+  const params=new URLSearchParams(location.search);
+  const requested=params.get('type');
+  setType([...filters].some(b=>b.dataset.type===requested)?requested:'全部');
+  filters.forEach(b=>b.addEventListener('click',()=>{setType(b.dataset.type);render()}));
   document.addEventListener('keydown',e=>{
     if(e.key==='/' && !e.isComposing && !e.metaKey && !e.altKey && !e.ctrlKey && !/input|textarea|select/i.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus();}
   });
-  const q=new URLSearchParams(location.search).get('q')||''; if(q){input.value=q;render(false);}
+  const q=params.get('q')||''; if(q){input.value=q;render(false);}
 })();
