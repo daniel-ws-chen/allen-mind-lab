@@ -1321,7 +1321,18 @@
       "series": [],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← PBS 推動多年，真正缺少的是什麼？",
+          "href": "/articles/pbs-system-support-gap.html?from=education"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 住在天龍國，人人都是有錢人？ →",
+          "href": "/articles/dragon-city-income-statistics.html?from=education"
+        }
+      ],
       "readingPaths": [
         "statistics-evidence"
       ],
@@ -1362,7 +1373,18 @@
       "series": [],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 好的服務不是幫他做完：從照顧走向支持",
+          "href": "/articles/support-not-doing-for.html?from=pbs"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 讓生活有預期，讓努力被看見 →",
+          "href": "/articles/pbs-living-support-studio.html?from=pbs"
+        }
+      ],
       "readingPaths": [],
       "isNote": false
     },
@@ -1398,7 +1420,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 從障礙分類到生活功能：用 ICF 重新理解一個人",
+          "href": "/articles/icf-life-function.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 讓生活有預期，讓努力被看見 →",
+          "href": "/articles/pbs-living-support-studio.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1436,7 +1469,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 看懂常見障礙特質：從診斷輪廓到服務重點",
+          "href": "/articles/disability-profiles-service-focus.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 認識身心障礙的制度地圖：從定義、八大類別到鑑定制度 →",
+          "href": "/articles/disability-system-map.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1475,7 +1519,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 好的服務不是幫他做完：從照顧走向支持",
+          "href": "/articles/support-not-doing-for.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 從障礙分類到生活功能：用 ICF 重新理解一個人 →",
+          "href": "/articles/icf-life-function.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1516,7 +1571,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 當行為成為訊息：從功能分析到正向行為支持",
+          "href": "/articles/behavior-as-message-pbs.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 看懂常見障礙特質：從診斷輪廓到服務重點 →",
+          "href": "/articles/disability-profiles-service-focus.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1558,7 +1624,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 當溝通方式不同：身心障礙者的互動與溝通技巧",
+          "href": "/articles/disability-communication-skills.html?from=pbs"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 好的服務不是幫他做完：從照顧走向支持 →",
+          "href": "/articles/support-not-doing-for.html?from=pbs"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1599,7 +1676,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 說不出口，不代表沒有話要說：認識輔助與替代溝通 AAC",
+          "href": "/articles/aac-more-than-speech.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 當行為成為訊息：從功能分析到正向行為支持 →",
+          "href": "/articles/behavior-as-message-pbs.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1637,7 +1725,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 當障礙遇上老化：身心障礙者的功能退化與照顧重點",
+          "href": "/articles/disability-aging-care.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 當溝通方式不同：身心障礙者的互動與溝通技巧 →",
+          "href": "/articles/disability-communication-skills.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1678,7 +1777,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 從看見需求到做出支持：身心障礙服務的現場判斷",
+          "href": "/articles/disability-service-field-judgment.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 說不出口，不代表沒有話要說：認識輔助與替代溝通 AAC →",
+          "href": "/articles/aac-more-than-speech.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -1721,7 +1831,18 @@
       ],
       "featured": false,
       "featuredRank": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← AI 越來越多，我們真的需要那麼多 AI 嗎？",
+          "href": "/articles/ai-tools-deep-collaboration.html?from=ot"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 當障礙遇上老化：身心障礙者的功能退化與照顧重點 →",
+          "href": "/articles/disability-aging-care.html?from=ot"
+        }
+      ],
       "readingPaths": [
         "disability-support-knowledge-series"
       ],
@@ -2046,7 +2167,18 @@
       "featured": false,
       "featuredRank": null,
       "featuredMeta": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 當資訊成為服務入口：從美國 2026 身障政策年報，看無障礙與易讀資訊平權",
+          "href": "/articles/digital-accessibility-easy-read-information-equity.html?from=ai"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 AI 越來越多，我們真的需要那麼多 AI 嗎？ →",
+          "href": "/articles/ai-tools-deep-collaboration.html?from=ai"
+        }
+      ],
       "readingPaths": [
         "ai-practice"
       ],
@@ -2084,7 +2216,18 @@
       "featured": false,
       "featuredRank": null,
       "featuredMeta": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "本館上一篇 ← 當危機處理成為管理的日常：我們是否把系統的無力，歸咎於服務對象？",
+          "href": "/articles/crisis-management-support-system.html?from=management"
+        },
+        {
+          "kind": "next",
+          "label": "本館下一篇 AI 力，多少才夠？ →",
+          "href": "/articles/ai-literacy-how-much-is-enough.html?from=management"
+        }
+      ],
       "readingPaths": [],
       "isNote": false
     },
