@@ -18,8 +18,21 @@
   };
   const readJSON = key => { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch(e){ return null; } };
   const has = key => { try { return localStorage.getItem(key) !== null; } catch(e){ return false; } };
-  function readPersonal(){ const s=readJSON(personalKey)||{}; return {saved:Array.isArray(s.saved)?s.saved.filter(id=>routes[id]):[],recent:Array.isArray(s.recent)?s.recent.filter(id=>routes[id]):[]}; }
-  function writePersonal(s){ try { localStorage.setItem(personalKey,JSON.stringify({saved:s.saved.slice(0,12),recent:s.recent.slice(0,5)})); } catch(e){} }
+  function readPersonal(){
+    const state = readJSON(personalKey) || {};
+    const valid = ids => Array.isArray(ids)
+      ? [...new Set(ids.filter(id => typeof id === 'string' && Object.hasOwn(routes, id)))]
+      : [];
+    return {saved: valid(state.saved), recent: valid(state.recent).slice(0,5)};
+  }
+  function writePersonal(state){
+    try {
+      localStorage.setItem(personalKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
   function coreCount(t,s){ let n=0; const a=(s&&s.articles)||{},g=(s&&s.games)||{}; t.ids.forEach(id=>{if(a[id])n++;if(g[id])n++;}); return n; }
   function renderUnits(name, progress) {
     const details = document.querySelector(`[data-track-card="${name}"] .myaml-units`);
@@ -98,25 +111,157 @@
   }
   function itemMarkup(id,kind){
     const r=routes[id]; if(!r) return '';
-    const action=kind==='saved'?`<button type="button" data-remove-saved="${id}">移除</button>`:'';
+    const action=kind==='saved'?`<button type="button" data-remove-saved="${id}" aria-label="移除「${r.title}」">移除</button>`:'';
     return `<div class="myaml-personal__item"><a href="${r.href}" data-recent-route="${id}">${r.title}<small>${r.meta}</small></a>${action}</div>`;
   }
   function renderPersonal(){
-    const s=readPersonal();
-    document.querySelectorAll('[data-save-route]').forEach(btn=>{ const id=btn.dataset.saveRoute, saved=s.saved.includes(id); btn.setAttribute('aria-pressed',saved?'true':'false'); btn.textContent=saved?'★ 已加入稍後學習':'☆ 稍後學習'; });
-    const recent=document.querySelector('[data-recent-list]'), saved=document.querySelector('[data-saved-list]');
-    if(recent) recent.innerHTML=s.recent.length?s.recent.slice(0,3).map(id=>itemMarkup(id,'recent')).join(''):'<p class="myaml-personal__empty">從上方開啟學習路徑後，最近使用的入口會顯示在這裡。</p>';
-    if(saved) saved.innerHTML=s.saved.length?s.saved.map(id=>itemMarkup(id,'saved')).join(''):'<p class="myaml-personal__empty">按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。</p>';
+    const state = readPersonal();
+    const shortcut = document.querySelector('[data-return-route]');
+    if (shortcut) {
+      const recent = state.recent[0];
+      const route = routes[recent || state.saved[0]];
+      shortcut.hidden = !route;
+      if (route) {
+        shortcut.href = route.href;
+        shortcut.textContent = (recent ? '回到上次開啟的路徑' : '開啟最近收藏的路徑') + ' · ' + route.title + ' →';
+      } else {
+        shortcut.removeAttribute('href');
+        shortcut.textContent = '';
+      }
+    }
+    document.querySelectorAll('[data-save-route]').forEach(btn => {
+      const id = btn.dataset.saveRoute;
+      const saved = state.saved.includes(id);
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.setAttribute('aria-label', '稍後學習「' + routes[id].title + '」');
+      btn.textContent = saved ? '★ 已加入稍後學習' : '☆ 稍後學習';
+    });
+    for (const kind of ['recent','saved']) {
+      const list = document.querySelector(`[data-${kind}-list]`);
+      if (!list) continue;
+      const ids = state[kind];
+      const signature = JSON.stringify(ids);
+      if (list.dataset.items === signature) continue;
+      const active = document.activeElement;
+      const items = [...list.querySelectorAll('.myaml-personal__item')];
+      const index = items.findIndex(item => item.contains(active));
+      list.dataset.items = signature;
+      list.innerHTML = ids.length
+        ? ids.map(id => itemMarkup(id,kind)).join('')
+        : '<p class="myaml-personal__empty">' + (kind === 'recent'
+          ? '開啟上方的學習路徑後，這裡會保留最近 5 條。'
+          : '按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。') + '</p>';
+      if (index >= 0) {
+        const id = active.dataset.removeSaved || active.dataset.recentRoute;
+        const target = ids.includes(id) ? ids.indexOf(id) : Math.min(index, ids.length - 1);
+        const row = list.children[target];
+        const next = row?.querySelector(active.matches('button') ? 'button' : 'a');
+        (next || list.closest(".myaml-personal__box").querySelector("h3")).focus();
+      }
+    }
   }
-  function markRecent(id){ if(!routes[id]) return; const s=readPersonal(); s.recent=[id,...s.recent.filter(x=>x!==id)].slice(0,5); writePersonal(s); }
-  function toggleSaved(id){ if(!routes[id]) return; const s=readPersonal(); s.saved=s.saved.includes(id)?s.saved.filter(x=>x!==id):[id,...s.saved]; writePersonal(s); renderPersonal(); }
-  document.addEventListener('click',e=>{
-    const save=e.target.closest('[data-save-route]'); if(save){ e.preventDefault(); toggleSaved(save.dataset.saveRoute); return; }
-    const remove=e.target.closest('[data-remove-saved]'); if(remove){ e.preventDefault(); const s=readPersonal(); s.saved=s.saved.filter(x=>x!==remove.dataset.removeSaved); writePersonal(s); renderPersonal(); return; }
-    const recent=e.target.closest('[data-recent-route]'); if(recent) markRecent(recent.dataset.recentRoute);
+  function markRecent(id){
+    if (!Object.hasOwn(routes,id)) return;
+    const state = readPersonal();
+    state.recent = [id,...state.recent.filter(x => x !== id)].slice(0,5);
+    if (writePersonal(state)) renderPersonal();
+  }
+  document.addEventListener('click', e => {
+    const button = e.target.closest('[data-save-route],[data-remove-saved]');
+    if (button) {
+      e.preventDefault();
+      const id = button.dataset.saveRoute || button.dataset.removeSaved;
+      if (!Object.hasOwn(routes,id)) return;
+      const state = readPersonal();
+      const remove = button.hasAttribute('data-remove-saved') || state.saved.includes(id);
+      state.saved = remove ? state.saved.filter(x => x !== id) : [id,...state.saved];
+      const status = document.querySelector('[data-personal-status]');
+      const listStatus = document.querySelector('[data-saved-list]');
+      if (!writePersonal(state)) {
+        status.textContent = '無法儲存變更。請確認瀏覽器允許此網站儲存資料。';
+        if (button.hasAttribute('data-save-route')) button.after(status);
+        else listStatus.before(status);
+        return;
+      }
+      if (status.nextElementSibling !== listStatus) listStatus.before(status);
+      status.textContent = '已' + (remove ? '移除' : '加入') + '「' + routes[id].title + '」';
+      renderPersonal();
+      return;
+    }
+    const link = e.target.closest('[data-recent-route]');
+    if (link) markRecent(link.dataset.recentRoute);
   });
+  const historyKey = 'amlRecentArticlesV1';
+  const panel = document.querySelector('[data-article-history]');
+  function articles() {
+    const rows = readJSON(historyKey);
+    if (!Array.isArray(rows)) return [];
+    const seen = new Set();
+    return rows.filter(row => {
+      if (typeof row?.path !== 'string' || !/^\/articles\/[\w-]+$/.test(row.path) ||
+          typeof row.title !== 'string' || !row.title.trim() || seen.has(row.path)) return false;
+      seen.add(row.path);
+      return true;
+    }).slice(0,5);
+  }
+  function renderArticles() {
+    if (!panel) return;
+    const rows = articles();
+    const list = panel.querySelector('[data-article-list]');
+    const focused = list.contains(document.activeElement) ? document.activeElement : null;
+    const index = focused ? [...list.children].indexOf(focused.parentElement) : -1;
+    panel.querySelector('[data-article-status]').textContent = '';
+    panel.hidden = !rows.length && !focused;
+    list.replaceChildren();
+    for (const {path,title} of rows) {
+      const row = document.createElement('div');
+      row.className = 'myaml-personal__item';
+      row.dataset.path = path;
+      const link = document.createElement('a');
+      link.href = path + '.html';
+      link.textContent = title;
+      if (readJSON('amlReadingV1:' + path)?.index > 0) {
+        const note = document.createElement('small');
+        note.textContent = '已記錄位置，可在文章內接續閱讀';
+        link.append(note);
+      }
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '移除';
+      remove.setAttribute('aria-label', '移除「' + title + '」');
+      remove.onclick = () => {
+        const status = panel.querySelector('[data-article-status]');
+        try {
+          localStorage.setItem(historyKey, JSON.stringify(articles().filter(item => item.path !== path)));
+        } catch {
+          status.textContent = '無法移除，請檢查瀏覽器的儲存設定。';
+          return;
+        }
+        renderArticles();
+        status.textContent = list.children.length ? '已移除「' + title + '」' : '已清空最近閱讀的文章。';
+      };
+      row.append(link,remove);
+      list.append(row);
+    }
+    if (focused) {
+      const row = [...list.children].find(el => el.dataset.path === focused.parentElement.dataset.path)
+        || list.children[Math.min(index,rows.length-1)];
+      (row?.querySelector(focused.tagName) || panel.querySelector('h3')).focus();
+    }
+  }
+  window.addEventListener('pageshow', renderArticles);
+  window.addEventListener('storage', ({key}) => {
+    if (!key || key === historyKey || key.startsWith('amlReadingV1:')) renderArticles();
+  });
+  renderArticles();
   function render(){const mgmt=renderTrack('management');const pbs=renderTrack('pbs');const disability=renderTrack('disability');const lab=renderLab();renderContinue(mgmt,pbs,disability,lab);renderPersonal();}
   window.addEventListener('pageshow',render);
-  window.addEventListener('storage',render);
+  window.addEventListener('storage', event => {
+    if (event.key === personalKey || event.key === null) {
+      document.querySelector('[data-personal-status]').textContent = '';
+      if (event.key === personalKey) return renderPersonal();
+    }
+    render();
+  });
   render();
 })();

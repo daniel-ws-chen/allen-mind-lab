@@ -1797,3 +1797,77 @@ const loadAmlArticleManifest = (() => {
   script.src='/aml-chapters-v1.js';
   document.head.append(script);
 })();
+
+/* Remember a paragraph on this browser without overriding fragment navigation. */
+(() => {
+  'use strict';
+  function initReadingPosition() {
+    const path = location.pathname.replace(/\.html$/, '');
+    if (!/^\/articles\/[\w-]+$/.test(path) || document.querySelector('meta[name="robots"][content*="noindex"]')) return;
+    const main = document.querySelector('main');
+    if (!main) return;
+    const end = main.querySelector('.aml-article-share,.aml-share,.aml-article-footer-nav,.aml-references');
+    const blocks = [...main.querySelectorAll('p,h2,h3')].filter(el =>
+      !el.closest('nav,aside,footer,details') && el.textContent.trim() &&
+      (!end || (el.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    if (blocks.length < 3) return;
+
+    const historyKey = 'amlRecentArticlesV1';
+    const title = document.querySelector('h1')?.textContent.trim();
+    if (title) {
+      try {
+        let history;
+        try { history = JSON.parse(localStorage.getItem(historyKey)); } catch { history = []; }
+        const older = Array.isArray(history) ? history.filter(item => item?.path !== path) : [];
+        localStorage.setItem(historyKey, JSON.stringify([{path,title}, ...older.slice(0,4)]));
+      } catch { /* History is optional on devices with restricted storage. */ }
+    }
+
+    const key = 'amlReadingV1:' + path;
+    function fingerprint(el) {
+      let hash = 0;
+      for (const ch of el.textContent.trim()) hash = (Math.imul(hash,31) + ch.codePointAt(0)) | 0;
+      return hash;
+    }
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { return; }
+    const target = blocks[saved?.index];
+    if (!location.hash && target && fingerprint(target) === saved.hash) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'aml-resume-reading';
+      button.textContent = '接續上次閱讀 →';
+      button.addEventListener('click', () => {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        window.scrollBy({top:target.getBoundingClientRect().top - 120, behavior:'instant'});
+      });
+      main.prepend(button);
+    }
+
+    let timer;
+    function savePosition() {
+      clearTimeout(timer);
+      timer = null;
+      const last = blocks.at(-1);
+      if (blocks[0].getBoundingClientRect().top > 120) return;
+      try {
+        if (last.getBoundingClientRect().bottom <= innerHeight) {
+          localStorage.removeItem(key);
+          return;
+        }
+        const index = blocks.findIndex(el => el.getBoundingClientRect().bottom > 120);
+        if (index > 0) localStorage.setItem(key, JSON.stringify({index, hash:fingerprint(blocks[index])}));
+      } catch { /* Reading remains available when storage is disabled. */ }
+    }
+    window.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(savePosition, 350);
+    }, {passive:true});
+    function flush() { if (timer) savePosition(); }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initReadingPosition);
+  else initReadingPosition();
+})();
