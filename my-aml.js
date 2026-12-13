@@ -21,17 +21,43 @@
   function readPersonal(){ const s=readJSON(personalKey)||{}; return {saved:Array.isArray(s.saved)?s.saved.filter(id=>routes[id]):[],recent:Array.isArray(s.recent)?s.recent.filter(id=>routes[id]):[]}; }
   function writePersonal(s){ try { localStorage.setItem(personalKey,JSON.stringify({saved:s.saved.slice(0,12),recent:s.recent.slice(0,5)})); } catch(e){} }
   function coreCount(t,s){ let n=0; const a=(s&&s.articles)||{},g=(s&&s.games)||{}; t.ids.forEach(id=>{if(a[id])n++;if(g[id])n++;}); return n; }
+  function renderUnits(name, progress) {
+    const details = document.querySelector(`[data-track-card="${name}"] .myaml-units`);
+    if (!details) return;
+    const units = details.querySelectorAll('[data-unit]');
+    let completed = 0;
+    for (const link of units) {
+      const id = link.dataset.unit;
+      const read = !!progress.articles?.[id];
+      const practiced = !!progress.games?.[id];
+      if (read && practiced) completed++;
+      link.classList.toggle('complete', read && practiced);
+      link.querySelector('small').textContent = read
+        ? (practiced ? '已完成' : '待練習')
+        : (practiced ? '待閱讀' : '待閱讀與練習');
+    }
+    details.querySelector('summary').textContent = `單元進度 · 已完成 ${completed} / ${units.length}`;
+    details.hidden = false;
+  }
   function renderTrack(name){
     const t=tracks[name], s=readJSON(t.key)||{}, n=coreCount(t,s), passed=!!(s.quiz&&s.quiz.passed), pct=Math.round(n/(t.max||12)*100);
     const count=document.querySelector(`[data-track-count="${name}"]`), bar=document.querySelector(`[data-track-bar="${name}"]`), chip=document.querySelector(`[data-track-chip="${name}"]`), main=document.querySelector(`[data-track-main="${name}"]`), text=document.querySelector(`[data-track-text="${name}"]`);
     if(count) count.textContent=`${n} / ${t.max||12}`; if(bar) bar.style.width=`${pct}%`;
+    renderUnits(name, s);
     if(!chip||!main||!text) return;
+    const next = t.ids.findIndex(id => !s.articles?.[id] || !s.games?.[id]);
+    const resume = next < 0 ? t.home : t.home + '#lesson-' + t.ids[next];
     chip.classList.toggle('done',passed);
     if(passed){ chip.textContent='已完訓'; main.href=t.quiz; main.textContent='查看總測驗／完訓證明 →'; text.textContent=`核心進度 ${n} / ${t.max||12}；總測驗已通過。完訓資格由原自學系統判定，本頁只顯示結果。`; }
     else if(n===(t.max||12)){ chip.textContent='核心完成'; main.href=t.quiz; main.textContent='前往總測驗 →'; text.textContent='核心任務已完成，可依原自學流程進入總測驗。'; }
-    else if(n>0){ chip.textContent='進行中'; main.href=t.home; main.textContent='繼續自學 →'; text.textContent=`目前完成 ${n} / ${t.max||12} 個核心節點；既有解鎖與完訓規則維持不變。`; }
+    else if(n>0){
+      chip.textContent='進行中';
+      main.href=resume;
+      main.textContent=`繼續第 ${next+1} 單元 →`;
+      text.textContent=`已完成 ${n} / ${t.max} 項核心任務。第 ${next+1} 單元還有${s.articles?.[t.ids[next]]?'練習':'閱讀'}待完成。`;
+    }
     else { chip.textContent='尚未開始'; main.href=t.home; main.textContent=name==='management'?'開始管理學自學 →':name==='pbs'?'開始 PBS 自學 →':'開始認識身心障礙自學 →'; }
-    return {name,n,passed,home:t.home,quiz:t.quiz};
+    return {name,n,passed,home:t.home,quiz:t.quiz,resume,next};
   }
   function renderLab(){
     const flags={
@@ -53,7 +79,7 @@
     if(candidates.length){
       const x=candidates[0], label=x.name==='management'?'管理學':x.name==='pbs'?'PBS':'認識身心障礙';
       if(x.n===(tracks[x.name].max||12)){target={title:`${label}核心任務已完成`,text:'下一步可依原本自學流程進入總測驗；完訓條件與證明機制完全不變。',href:x.quiz,label:'前往總測驗 →'};}
-      else{target={title:`繼續${label}自學`,text:`目前已完成 ${x.n} / ${tracks[x.name].max||12} 個核心節點，可從原自學頁接著進行。`,href:x.home,label:`繼續${label} →`};}
+      else{target={title:`繼續${label}自學`,text:`目前已完成 ${x.n} / ${tracks[x.name].max||12} 項核心任務。`,href:x.resume,label:`繼續第 ${x.next+1} 單元 →`};}
     } else {
       const all=[mgmt,pbs,disability].filter(Boolean);
       const unfinished=all.filter(x=>!x.passed);

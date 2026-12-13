@@ -2025,3 +2025,12 @@ body:has(.aml-article-footer-nav) main p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Leave the resumed unit visible below the sticky site navigation. */
+.lesson-card[data-lesson][id^="lesson-"] {
+  scroll-margin-top: 6rem;
+}
+.lesson-card[data-lesson]:target {
+  outline: 3px solid #27675e;
+  outline-offset: 3px;
+}
