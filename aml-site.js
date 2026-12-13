@@ -1431,6 +1431,11 @@
     node.append(el('strong', '', article
       ? ((direction === 'prev' ? '← ' : '') + article.title + (direction === 'next' ? ' →' : ''))
       : (direction === 'prev' ? '已是本館最早一篇' : '已是本館最新一篇')));
+    if (article && /^\d{4}-\d{2}-\d{2}$/.test(article.date)) {
+      const published = el('time', '', article.date.replaceAll('-', '.'));
+      published.dateTime = article.date;
+      node.append(published);
+    }
     return node;
   };
   const orderedStage = (series, id) => {

@@ -52,6 +52,9 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
           assert.equal(await center.locator('a[href="/' + article.primaryDomain + '.html"]').count(), 1);
           assert.equal(await center.locator('a[href="/library.html"]').count(), 1);
           assert.equal(await footer.locator('a[href="#top"]').count(), 1);
+          const smallLinks = await footer.locator('.aml-article-footer-nav__hub-links a, .aml-article-footer-nav__utility a')
+            .evaluateAll(links => links.filter(a => a.getBoundingClientRect().height < 44).map(a => a.textContent));
+          assert.deepEqual(smallLinks, [], "reading links have a 44px touch target");
           const body = await page.locator("body");
           assert.equal(await body.getAttribute("id"), "top");
           const buttons = await page.locator("button").allTextContents();
@@ -77,6 +80,8 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
             assert.ok(at>=0);
             assert.ok((await footer.locator('.aml-article-footer-nav__route').innerText()).includes((members.length-at)+' / '+members.length));
             for(const [node,target] of [[previous,members[at+1]],[next,members[at-1]]]){
+              assert.deepEqual(await node.locator("time").evaluateAll(times => times.map(t => t.dateTime)),
+                target ? [target.date] : [], "publication date follows the selected hall");
               assert.equal(await node.getAttribute('href'),target ? target.articlePath+'?from='+hall : null);
             }
           }

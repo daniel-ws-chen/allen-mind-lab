@@ -27,7 +27,17 @@ document.addEventListener('focusin',e=>{if(!d.open&&main.contains(e.target)&&!ba
 const open=bar.firstChild,txt=open.lastChild,box=d.lastChild
 let current=-2
 for(const r of rows){const a=document.createElement('a');a.href='#'+r.h.id;a.textContent=r.label;if(r.sub)a.className='sub';r.a=a;box.append(a)
-a.onclick=e=>{e.preventDefault();d.close();r.h.tabIndex=-1;r.h.focus({preventScroll:true});window.scrollTo({top:scrollY+r.h.getBoundingClientRect().top-108,behavior:'instant'});update()}}
+a.onclick=e=>{
+  if(e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return
+  e.preventDefault()
+  d.close()
+  // Record the destination before scrolling so Back restores the prior reading position.
+  if(location.hash!==a.hash)location.hash=a.hash
+  r.h.tabIndex=-1
+  r.h.focus({preventScroll:true})
+  window.scrollTo({top:scrollY+r.h.getBoundingClientRect().top-108,behavior:'instant'})
+  update()
+}}
 function update(){if(d.open)return;dock();let i=rows.findLastIndex(r=>r.h.getBoundingClientRect().top<=135);if(i===current)return;current=i;txt.textContent=i<0?'選擇章節':rows[i].label;for(let r of rows)r.a.removeAttribute('aria-current');if(i>=0)rows[i].a.setAttribute('aria-current','location')}
 open.onclick=()=>{update();d.showModal();if(current>=0)rows[current].a.scrollIntoView({block:'center',behavior:'instant'});else box.scrollTop=0}
 closeBtn.onclick=()=>d.close()

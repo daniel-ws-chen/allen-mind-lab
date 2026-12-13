@@ -712,7 +712,7 @@
   box-shadow:0 14px 32px rgba(9,24,45,.075);
 }
 .aml-article-footer-nav__card:focus-visible,
-.aml-article-footer-nav__hub:focus-visible,
+.aml-article-footer-nav__hub-links a:focus-visible,
 .aml-article-footer-nav__utility a:focus-visible{
   outline:3px solid #315d8b;
   outline-offset:3px;
@@ -1942,3 +1942,86 @@ body .aml-curated-reading .aml-curated-card__go{
 @media(max-width:600px){.aml-hall-switch span{flex-basis:100%}.aml-hall-switch button{font-size:.88rem;padding:8px 12px}}
 .aml-article-footer-nav .aml-article-footer-nav__card small,
 .aml-article-footer-nav .aml-article-footer-nav__hub small{color:#775619}
+
+/* Keep the reading controls usable on narrow screens and at larger text sizes. */
+.aml-article-footer-nav__card time {
+  display: block;
+  margin-top: 8px;
+  color: #50635e;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.aml-article-footer-nav__hub-links a,
+.aml-article-footer-nav__utility a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.aml-article-footer-nav__hub-links a,
+.aml-article-footer-nav__course {
+  font-size: .875rem;
+}
+.aml-article-footer-nav__utility a {
+  color: #34534f;
+}
+@media (max-width: 760px) {
+  .aml-article-footer-nav__card strong {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .aml-article-footer-nav__card small,
+  .aml-article-footer-nav__hub small {
+    font-size: .875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aml-article-footer-nav__card,
+  .aml-article-footer-nav__hub {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Keep inline chapter links easy to tap without changing the desktop columns. */
+main .aml-article-toc a[href^="#"]:focus-visible {
+  outline: 3px solid #315d8b;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  main .aml-article-toc a[href^="#"] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Increase prose size on wide screens without resizing captions, quizzes or navigation. */
+@media (min-width: 900px) {
+  body:has(.aml-article-footer-nav) :is(
+    main,
+    main > article,
+    main > section[aria-labelledby^="section-"],
+    main > article > section[aria-labelledby^="section-"]
+  ) > p:not([class], [style]) {
+    font-size: max(1em, 1.125rem);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+}
+
+/* Reserve full punctuation spacing so closing quotes wrap inside the paragraph. */
+body:has(.aml-article-footer-nav) main p {
+  text-spacing-trim: space-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#chapter-bar) {
+    scroll-behavior: auto !important;
+  }
+}
