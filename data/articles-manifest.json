@@ -1,17 +1,18 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-13",
   "sourceOfTruth": "/data/articles-manifest.json",
   "counts": {
-    "total": 117,
+    "total": 118,
     "ot": 40,
     "mind": 18,
     "pbs": 30,
     "education": 28,
     "management": 52,
     "ai": 31,
-    "notes": 19
+    "notes": 19,
+    "captains-log": 1
   },
   "featuredReading": [
     "pbs-capable-environments",
@@ -91,9 +92,57 @@
         "disability-aging-care",
         "disability-service-field-judgment"
       ]
+    },
+    "captains-log": {
+      "title": "AML 航行日誌（Captain's Log）",
+      "description": "記錄花園航艦的成長軌跡、重要發現、知識交流與航行里程碑。",
+      "items": [
+        "captains-log-001"
+      ]
     }
   },
   "articles": [
+    {
+      "slug": "captains-log-001",
+      "title": "當知識花園開始被世界看見",
+      "summary": "近萬次搜尋曝光、120個國家及地區的搜尋紀錄，以及一場不容易被看見的網站深層優化工程。AML 首篇航行日誌，記錄花園航艦向外探索、向內深耕的歷程。",
+      "date": "2026-12-13",
+      "domains": [
+        "captains-log"
+      ],
+      "primaryDomain": "captains-log",
+      "crossDomains": [],
+      "tag": "AML 航行日誌",
+      "cardMeta": "2026.12.13 · AML 航行日誌 001",
+      "keywords": [
+        "第118篇",
+        "航行日誌",
+        "Captain's Log",
+        "AML 3.9",
+        "知識花園",
+        "Codex",
+        "AI 協作",
+        "網站經營"
+      ],
+      "articlePath": "/articles/captains-log-001.html",
+      "order": -118,
+      "canonical": "https://allenmindlab.com/articles/captains-log-001",
+      "hero": "/images/articles/captains-log-001.webp",
+      "ogImage": "/images/articles/captains-log-001.jpg",
+      "series": [
+        "captains-log"
+      ],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當社交功能都外包給 AI，人類還剩下什麼？",
+          "href": "/articles/ai-social-outsourcing-moho.html"
+        }
+      ],
+      "readingPaths": []
+    },
     {
       "slug": "ai-social-outsourcing-moho",
       "title": "當社交功能都外包給 AI，人類還剩下什麼？",
