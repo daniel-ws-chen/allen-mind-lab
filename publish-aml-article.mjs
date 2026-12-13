@@ -3,10 +3,13 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, cpSync, rea
 import { join, dirname, resolve, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+import hallSync from './scripts/sync-hall-navigation.cjs';
+
 const root = process.cwd();
-const DOMAIN_PAGES = { ot:'ot.html', mind:'mind.html', pbs:'pbs.html', education:'education.html', management:'management.html', ai:'ai.html', notes:'notes.html' };
-const DOMAIN_LABELS = { ot:'OT & Human Occupation', mind:'Mind & Well-being', pbs:'PBS', education:'Education', management:'Management & Leadership', ai:'AI × Practice', notes:'AML Notes' };
-const DOMAIN_HUB_LABELS = { ot:'OT 特色館', mind:'Mind 特色館', pbs:'PBS 特色館', education:'Education 特色館', management:'Management 特色館', ai:'AI 特色館', notes:'AML 小品集' };
+const halls = manifest().halls;
+const DOMAIN_PAGES = Object.fromEntries(Object.keys(halls).map(key=>[key,key+'.html']));
+const DOMAIN_LABELS = { ...halls, 'captains-log':"Captain's Log", ot:'OT & Human Occupation', mind:'Mind & Well-being', pbs:'PBS', education:'Education', management:'Management & Leadership', ai:'AI × Practice', notes:'AML Notes' };
+const DOMAIN_HUB_LABELS = { ...halls, ot:'OT 特色館', mind:'Mind 特色館', pbs:'PBS 特色館', education:'Education 特色館', management:'Management 特色館', ai:'AI 特色館', notes:'AML 小品集' };
 const READING_PATHS = {
   management:{page:'management-learning.html',label:'管理實務學習'},
   pbs:{page:'pbs-learning.html',label:'PBS 實務學習'},
@@ -41,9 +44,9 @@ function validateConfig(c){
   const miss=req.filter(k=>!c[k]); if(miss.length) die(`Missing config field(s): ${miss.join(', ')}`);
   if(!slugOk(c.slug)) die(`Invalid slug '${c.slug}'. Use lowercase kebab-case.`);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(c.date)) die(`date must be YYYY-MM-DD.`);
-  if(!DOMAIN_PAGES[c.primaryDomain]) die(`primaryDomain must be one of: ${Object.keys(DOMAIN_PAGES).join(', ')}`);
-  c.crossDomains ??=[]; c.domains=[c.primaryDomain,...c.crossDomains.filter(x=>x!==c.primaryDomain)];
-  for(const d of c.domains) if(!DOMAIN_PAGES[d]) die(`Unknown domain '${d}'.`);
+  if(!Object.hasOwn(DOMAIN_PAGES,c.primaryDomain)) die(`primaryDomain must be one of: ${Object.keys(DOMAIN_PAGES).join(', ')}`);
+  c.crossDomains ??=[]; c.domains=[c.primaryDomain,...new Set(c.crossDomains.filter(x=>x!==c.primaryDomain))];
+  for(const d of c.domains) if(!Object.hasOwn(DOMAIN_PAGES,d)) die(`Unknown domain '${d}'.`);
   c.keywords ??=[]; c.relatedReading ??=[]; c.autoRelatedReading ??=true; c.series ??=[]; c.navigation ??={};
   c.tag ??= c.domains.map(d=>DOMAIN_LABELS[d]).join(' × ');
   // Topic-hall cards use one stable public convention: date + domain taxonomy only.
@@ -99,6 +102,7 @@ function buildHead(refHead,c){
   h=replaceOrInsertMeta(h,'name','description',c.seoDescription);
   h=replaceCanonical(h,`https://allenmindlab.com/articles/${c.slug}`);
   for(const [k,v] of Object.entries({
+    'article:published_time':c.date,'article:modified_time':c.date,
     'og:type':'article','og:site_name':'Allen Mind Lab','og:title':c.title,'og:description':c.subtitle,
     'og:url':`https://allenmindlab.com/articles/${c.slug}`,
     'og:image':`https://allenmindlab.com/images/articles/${c.slug}-hero.png`,
@@ -178,7 +182,7 @@ function relatedHtml(c,m){
   }).join('');
   return `<section class="aml-related-reading" aria-labelledby="section-related"><div class="aml-related-reading__head"><h2 id="section-related">延伸閱讀</h2><p>依文章主題、系列與關鍵字推薦</p></div><div class="aml-related-reading__grid">${cards}</div></section>`;
 }
-function shareHtml(){ return `<section aria-label="分享文章" class="aml-share"><div class="aml-share-copy"><strong>分享這篇文章</strong><p>把這篇 AML 文章分享給可能也會需要的人。</p></div><div class="aml-share-actions"><button class="aml-share-btn" data-aml-share type="button">分享文章 ↗</button><button class="aml-share-btn secondary" data-aml-copy-link type="button">複製連結</button></div><div aria-live="polite" class="aml-share-status" data-aml-share-status></div></section>`; }
+function shareHtml(){ return `<section aria-label="分享文章" class="aml-article-share aml-share"><div class="aml-share-copy"><strong>分享這篇文章</strong><p>把這篇 AML 文章分享給可能也會需要的人。</p></div><div class="aml-share-actions"><button class="aml-share-btn" data-aml-share type="button">分享文章 ↗</button><button class="aml-share-btn secondary" data-aml-copy-link type="button">複製連結</button></div><div aria-live="polite" class="aml-share-status" data-aml-share-status></div></section>`; }
 function navTarget(o,m){
   if(!o) return null; const a=m.articles.find(x=>x.slug===o.slug); if(!a) die(`navigation references unknown slug: ${o.slug}`);
   return {slug:a.slug,title:a.title,kind:o.kind||'',label:o.label||a.title};
@@ -199,7 +203,7 @@ function generateArticle(c,m){
   const footerIdx=html.indexOf('<footer class="aml-global-footer">'); if(footerIdx<0) die('Reference article global footer not found.');
   const tail=html.slice(footerIdx).replace(/<section aria-label="文章閱讀導覽"[\s\S]*?(?=<footer class="aml-global-footer">)/i,'');
   let body=read(resolveInput(c,'bodyFile')).trim(); body=addIdsAndToc(body);
-  const main=`<main>${body}${relatedHtml(c,m)}${shareHtml()}</main>`;
+  const main=`<main id="aml-main">${body}${relatedHtml(c,m)}${shareHtml()}</main>`;
   const hero=`<section class="hero"><div class="hero-inner"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${esc(c.title)}</h1><p class="subtitle">${esc(c.subtitle)}</p><div class="meta">陳威勝 · Allen Mind Lab · ${fmtDateDot(c.date)}</div><a class="series-link" href="/${DOMAIN_PAGES[c.primaryDomain]}">${esc(c.navigation.seriesLinkLabel||`進入 ${DOMAIN_HUB_LABELS[c.primaryDomain]}`)}</a></div></section>`;
   const img=`<div class="hero-image"><picture><source srcset="/images/articles/${c.slug}-hero.webp" type="image/webp"/><img alt="${escAttr(c.heroAlt)}" src="/images/articles/${c.slug}-hero.webp"/></picture></div>`;
   return `<!doctype html>\n<html lang="zh-Hant">\n${buildHead(headMatch[0],c)}\n<body>${navMatch[1]}\n${hero}\n${img}\n${main}\n${footerNav(c,m)}\n${tail}`;
@@ -208,7 +212,7 @@ function generateArticle(c,m){
 function articleCard(c){
   return `<a class="article-card${c.featured?' latest-feature':''}" data-category="${escAttr(c.domains.join(' '))}" data-date="${c.date}" data-keywords="${escAttr(c.keywords.join(' '))}" data-order="${c.order ?? -4}" href="articles/${c.slug}.html"><div class="meta">${fmtDateDot(c.date)}</div><span class="tag">${esc(c.tag)}</span><h2>${esc(c.title)}</h2><p>${esc(c.summary)}</p><div class="read">Read Article →</div></a>`;
 }
-function domainCard(c){ return `<a class="aml-domain-catalog__card" href="articles/${c.slug}.html"><div class="aml-domain-catalog__meta">${esc(c.cardMeta)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p><span class="aml-domain-catalog__read">閱讀文章 →</span></a>`; }
+function domainCard(c){ return `<a class="aml-domain-catalog__card" href="/articles/${c.slug}.html?from=${c.primaryDomain}"><div class="aml-domain-catalog__meta">${esc(c.cardMeta)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p><span class="aml-domain-catalog__read">閱讀文章 →</span></a>`; }
 
 function updateLibraryPage(html,c,total){
   const marker='<div class="article-grid" id="aml-article-grid">'; if(!html.includes(marker)) die('library.html grid marker not found.');
@@ -249,6 +253,7 @@ function updateSitemap(xml,c){
 function updateRss(xml,c){
   const url=`https://allenmindlab.com/articles/${c.slug}`; if(xml.includes(url)) return xml;
   const pub=new Date(`${c.date}T08:00:00+08:00`).toUTCString();
+  xml=xml.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/,`<lastBuildDate>${pub}</lastBuildDate>`);
   const item=`\n    <item>\n      <title>${esc(c.title)}</title>\n      <link>${url}</link>\n      <guid isPermaLink="true">${url}</guid>\n      <pubDate>${pub}</pubDate>\n      <description>${esc(c.summary)}</description>\n    </item>`;
   const pos=xml.indexOf('<item>'); if(pos>=0) return xml.slice(0,pos)+item+'\n    '+xml.slice(pos);
   return xml.replace('</channel>',item+'\n  </channel>');
@@ -317,6 +322,12 @@ function prepare(c){
       pa.navigation=(pa.navigation||[]).filter(x=>x.kind!=='next'); pa.navigation.push({kind:'next',label:`下一篇 ${c.title} →`,href:`/articles/${c.slug}.html`});
       write(join(changes,'data','articles-manifest.json'),jsonPretty(mm));
     }
+  }
+  // Reuse the hall generator on the staged overlay. Only write affected pages.
+  const overlayRead = file => read(existsSync(join(changes,file)) ? join(changes,file) : join(root,file));
+  const synced = hallSync.render(JSON.parse(overlayRead('data/articles-manifest.json')), overlayRead);
+  for (const [file,html] of Object.entries(synced)) {
+    if (html !== overlayRead(file)) write(join(changes,file),html);
   }
   const plan=[
     `Library: library.html`,

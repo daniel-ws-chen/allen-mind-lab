@@ -1,14 +1,35 @@
 #!/usr/bin/env node
-// Regenerate the seven static catalogs and primary-hall footers after manifest edits.
+// Regenerate the static catalogs and primary-hall footers after manifest edits.
 const fs=require('node:fs'), path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+// Keep no-JS markup and the client-side manifest view in agreement.
+function syncCounts(html, counts) {
+  return html
+    .replace(/(data-aml-count="([\w-]+)" data-aml-count-template="([^"]+)">)[^<]*/g,
+      (_,open,key,template) => {
+        if (!Number.isInteger(counts[key])) throw Error('Unknown count: '+key);
+        return open + template.replace('{count}',counts[key]);
+      })
+    .replace(/(data-filter="([\w-]+)"[^>]*>[^<]*<span class="filter-count">\()\d+/g,
+      (match,open,key) => {
+        const count = counts[key === 'all' ? 'total' : key];
+        return Number.isInteger(count) ? open + count : match;
+      })
+    .replace(/(目前共有\s*<strong>|全部文章\s*·\s*)\d+/g,(_,prefix)=>prefix+counts.total);
+}
+
 function render(manifest, read) {
-  const halls = {ot:'職能治療與人類職能',pbs:'PBS 正向行為支持',management:'管理與領導',education:'教育與學習',ai:'AI × 實務',mind:'身心與福祉',notes:'AML 小品集'};
+  const halls = manifest.halls;
+  if (!halls || Object.keys(halls).some(key => !/^[a-z0-9-]+$/.test(key))) throw Error('Invalid hall registry');
   const out = {};
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const articles = manifest.articles;
   if (articles.length !== manifest.counts.total || new Set(articles.map(x=>x.slug)).size !== articles.length) throw Error('Incomplete manifest');
+  for (const file of ['articles.html','index.html','library.html']) {
+    out[file] = syncCounts(read(file),manifest.counts);
+  }
+  const overviewFiles = Object.keys(out).length;
   for (const [key,title] of Object.entries(halls)) {
     const list = articles.filter(x=>x.domains.includes(key)).sort((a,b)=>b.date.localeCompare(a.date) || (Number(a.order)||0)-(Number(b.order)||0));
     const n = list.length;
@@ -29,6 +50,15 @@ function render(manifest, read) {
       .replace(/((?:aml-domain-catalog__count"|id="aml-notes-count"[^>]*)><strong>)\d+/g,(_,prefix)=>prefix+n)
       .replace(/href="(\/articles\/[a-z0-9-]+\.html)"/g,(m,path)=>list.some(x=>x.articlePath===path)?'href="'+path+'?from='+key+'"':m);
     if (!list.every(x=>page.includes('href="'+url(x)+'"'))) throw Error('Catalog: '+key);
+    if (key === 'captains-log') {
+      const links = manifest.series[key].related.map(slug => {
+        const article = articles.find(a => a.slug === slug);
+        if (!article || article.domains.includes(key)) throw Error('Invalid cross-hall link: '+slug);
+        return '<a href="'+article.articlePath+'">'+esc(article.title)+' →</a>';
+      });
+      page = page.replace(/<!-- LOG_LINKS_START -->[\s\S]*?<!-- LOG_LINKS_END -->/,
+        () => '<!-- LOG_LINKS_START -->'+links.join('\n')+'<!-- LOG_LINKS_END -->');
+    }
     out[file]=page;
     list.forEach((x,i)=>{
       if (x.primaryDomain!==key) return;
@@ -57,11 +87,14 @@ function render(manifest, read) {
       });
     });
   }
-  if (Object.keys(out).length!==articles.length+7) throw Error('Missing primary hall');
+  if (Object.keys(out).length!==overviewFiles+articles.length+Object.keys(halls).length) throw Error('Missing primary hall');
   return out;
 }
-const out=render(JSON.parse(read('data/articles-manifest.json')),read);
-for (const [file,html] of Object.entries(out)) if(read(file)!==html){
-  if(process.argv.includes('--check')){console.error('Stale hall navigation: '+file);process.exitCode=1;}
-  else fs.writeFileSync(path.join(root,file),html);
+module.exports = { render };
+if (require.main === module) {
+  const out=render(JSON.parse(read('data/articles-manifest.json')),read);
+  for (const [file,html] of Object.entries(out)) if(read(file)!==html){
+    if(process.argv.includes('--check')){console.error('Stale hall navigation: '+file);process.exitCode=1;}
+    else fs.writeFileSync(path.join(root,file),html);
+  }
 }

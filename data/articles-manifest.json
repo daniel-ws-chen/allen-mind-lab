@@ -3,6 +3,16 @@
   "site": "Allen Mind Lab",
   "generatedAt": "2026-12-13",
   "sourceOfTruth": "/data/articles-manifest.json",
+  "halls": {
+    "ot": "職能治療與人類職能",
+    "pbs": "PBS 正向行為支持",
+    "management": "管理與領導",
+    "education": "教育與學習",
+    "ai": "AI × 實務",
+    "mind": "身心與福祉",
+    "notes": "AML 小品集",
+    "captains-log": "AML 航行日誌"
+  },
   "counts": {
     "total": 118,
     "ot": 40,
@@ -94,6 +104,7 @@
       ]
     },
     "captains-log": {
+      "related": ["knowledge-garden-without-walls", "ai-learning-accessibility-journey"],
       "title": "AML 航行日誌（Captain's Log）",
       "description": "記錄花園航艦的成長軌跡、重要發現、知識交流與航行里程碑。",
       "items": [
@@ -180,6 +191,11 @@
           "kind": "previous",
           "label": "上一篇 ← 知識花園，沒有圍牆",
           "href": "/articles/knowledge-garden-without-walls.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 當知識花園開始被世界看見",
+          "href": "/articles/captains-log-001.html"
         }
       ],
       "readingPaths": []

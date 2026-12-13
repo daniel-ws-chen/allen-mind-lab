@@ -11,6 +11,7 @@ const skipExact = new Set([
   ".wrangler",
   "node_modules",
   "worker",
+  "scripts",
   "dist",
   ".assetsignore",
   "wrangler.json",
@@ -347,6 +348,20 @@ function transformCompactFooter(html, relativePath) {
 }
 
 
+// Keep navigation usable before client scripts load, including compact footers.
+function addLogEntry(html) {
+  const link = '<a href="/captains-log.html">AML 航行日誌</a>';
+  return html.replace(/<(nav|footer)\b[^>]*\baml-global-(?:nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, (block, tag) => {
+    if (block.includes('href="/captains-log.html"')) return block;
+    if (tag === 'nav' && !block.includes('href="/notes.html"')) {
+      return block.replace(/<a\b[^>]*href="\/articles\.html"[^>]*>[\s\S]*?<\/a>/g, match => match + link);
+    }
+    const anchor = tag === 'nav' ? /<a\b[^>]*href="\/notes\.html"[^>]*>[\s\S]*?<\/a>/g
+      : /<a\b[^>]*href="\/(?:library|articles)\.html"[^>]*>[\s\S]*?<\/a>/;
+    return block.replace(anchor, match => match + link);
+  });
+}
+
 function addExchangeEntry(html) {
   const entry='<a href="/exchange.html">交流互動館</a>';
   const extend=block=>block.includes('href="/exchange.html"')?block:block.replace(/<a\b[^>]*href=["']\/resources\.html["'][^>]*>[\s\S]*?<\/a>/i,m=>m+entry);
@@ -366,7 +381,7 @@ function patchHtmlFiles(dir) {
     if (!/\.html?$/i.test(name)) continue;
     const before = readFileSync(p, "utf8");
     const after = transformCompactFooter(transform(normalizePublicNavigation(addReadingRouteEntries(addContributionEntry(ensureSkipLink(before)))), name, gardenFooterStyle), p.slice(dist.length+1).split('\\').join('/'));
-    const linked = addExchangeEntry(after);
+    const linked = addLogEntry(addExchangeEntry(after));
     if (linked !== before) writeFileSync(p, linked, "utf8");
   }
 }

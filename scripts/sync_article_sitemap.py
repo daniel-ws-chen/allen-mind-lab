@@ -63,6 +63,17 @@ def plan(root):
         raise ValueError("Manifest count mismatch")
     seen = set()
     missing = []
+    for key in manifest.get("halls", {}):
+        if not SLUG.fullmatch(key):
+            raise ValueError(f"Invalid hall: {key}")
+        canonical = BASE + "/" + key
+        if canonical in existing:
+            continue
+        h = Head()
+        h.feed((root / (key + ".html")).read_text(encoding="utf-8"))
+        if h.canonical != [canonical] or h.noindex:
+            raise ValueError(f"Canonical/noindex mismatch: {key}")
+        missing.append((canonical, datetime.date.fromisoformat(manifest["generatedAt"][:10]).isoformat()))
     for a in articles:
         slug = a["slug"]
         if not SLUG.fullmatch(slug):

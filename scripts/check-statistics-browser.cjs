@@ -35,11 +35,11 @@ const listen=()=>new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(se
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   const base='http://127.0.0.1:'+port+'/education.html';
   const cases=[
-   {name:'desktop real manifest',width:1440,body:manifest,count:current.length,title:latest.title,href:latest.articlePath},
-   {name:'mobile real manifest',width:390,body:manifest,count:current.length,title:latest.title,href:latest.articlePath},
-   {name:'new article',width:1440,body:{...manifest,articles:[{...latest,slug:'future-stats-case',date:'2099-01-01',title:'新增統計測試文章',articlePath:'/articles/future-stats-case.html'},...manifest.articles]},count:current.length+1,title:'新增統計測試文章',href:'/articles/future-stats-case.html'},
+   {name:'desktop real manifest',width:1440,body:manifest,count:current.length,title:latest.title,href:latest.articlePath+'?from=education'},
+   {name:'mobile real manifest',width:390,body:manifest,count:current.length,title:latest.title,href:latest.articlePath+'?from=education'},
+   {name:'new article',width:1440,body:{...manifest,articles:[{...latest,slug:'future-stats-case',date:'2099-01-01',title:'新增統計測試文章',articlePath:'/articles/future-stats-case.html'},...manifest.articles]},count:current.length+1,title:'新增統計測試文章',href:'/articles/future-stats-case.html?from=education'},
    {name:'offline static fallback',width:390,offline:true},
-   {name:'unsafe external URL ignored',width:1440,body:{...manifest,articles:[{...latest,slug:'injected',date:'2099-01-01',title:'外部錯誤連結',articlePath:'https://example.invalid'},...manifest.articles]},count:current.length,title:latest.title,href:latest.articlePath}
+   {name:'unsafe external URL ignored',width:1440,body:{...manifest,articles:[{...latest,slug:'injected',date:'2099-01-01',title:'外部錯誤連結',articlePath:'https://example.invalid'},...manifest.articles]},count:current.length,title:latest.title,href:latest.articlePath+'?from=education'}
   ];
   for(const test of cases){
    const page=await browser.newPage({viewport:{width:test.width,height:900}});

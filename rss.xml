@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
 <channel>
+<item><title>當知識花園開始被世界看見</title><link>https://allenmindlab.com/articles/captains-log-001</link><guid isPermaLink="true">https://allenmindlab.com/articles/captains-log-001</guid><pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate><description>近萬次搜尋曝光、120個國家及地區的搜尋紀錄，以及一場不容易被看見的網站深層優化工程。AML 首篇航行日誌，記錄花園航艦向外探索、向內深耕的歷程。</description></item>
 <item><title>當社交功能都外包給 AI，人類還剩下什麼？</title><link>https://allenmindlab.com/articles/ai-social-outsourcing-moho</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-social-outsourcing-moho</guid><pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate><description>從10億 Token 的行銷浪潮出發，透過消費心理學與人類職能模式（MOHO），反思 AI 時代的自主選擇、真實互動、實務經驗，以及人類有意義的職能參與。</description></item>
 <item><title>知識花園，沒有圍牆</title><link>https://allenmindlab.com/articles/knowledge-garden-without-walls</link><guid isPermaLink="true">https://allenmindlab.com/articles/knowledge-garden-without-walls</guid><pubDate>Wed, 09 Dec 2026 13:35:00 GMT</pubDate><description>一封意料之外的閱讀交流來信，促成 AML 交流互動館的誕生。從原創知識分享到跨站共讀與觀點交流，Allen Mind Lab 3.8 在真實需求與外部回饋中，逐漸長出新的發展方向。</description></item>
 <item><title>第四張椅子：一場跨越時空的生命對話</title><link>https://allenmindlab.com/articles/the-fourth-chair</link><guid isPermaLink="true">https://allenmindlab.com/articles/the-fourth-chair</guid><pubDate>Tue, 08 Dec 2026 14:56:46 +0000</pubDate><description>從朋友分享的 GPT 新玩法出發，與杜拉克、法蘭克及榮格展開一場想像中的跨時空對話，探索 AI 眼中的自己，並透過三道 GPT 指令，邀請讀者展開自己的生命探索。</description></item>
@@ -46,7 +47,7 @@
 <link>https://allenmindlab.com/</link>
 <description>Allen Mind Lab｜Notes from the Lab</description>
 <language>zh-TW</language>
-<lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item><title>歷經 25 天的網站閉關修練，無障礙標章 GET！</title><link>https://allenmindlab.com/articles/aml-accessibility-25-days</link><guid isPermaLink="true">https://allenmindlab.com/articles/aml-accessibility-25-days</guid><pubDate>Fri, 30 Oct 2026 16:00:00 GMT</pubDate><description>歷經 25 天的網站閉關修練，AML 正式取得無障礙網站 A 級標章。這段反覆檢測與修正的歷程，也重新提醒我們：網站能看見，不代表每個人都能使用。</description></item>
 <item><title>局部的成功，有時候正是整體困境的開始</title><link>https://allenmindlab.com/articles/local-success-overall-dilemma</link><guid isPermaLink="true">https://allenmindlab.com/articles/local-success-overall-dilemma</guid><pubDate>Wed, 14 Oct 2026 07:00:00 GMT</pubDate><description>從利害關係人管理、整合順序與路徑依賴，探討階段性成功如何影響改革的整體目標。</description></item>
 <item><title>看得見的效率，與看不見的成本</title><link>https://allenmindlab.com/articles/visible-efficiency-hidden-costs</link><guid isPermaLink="true">https://allenmindlab.com/articles/visible-efficiency-hidden-costs</guid><pubDate>Wed, 14 Oct 2026 04:00:00 GMT</pubDate><description>從虛構企業情境，重新思考數位管理、隱形工作成本與組織整體效率。</description></item>

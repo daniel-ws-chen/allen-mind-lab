@@ -32,6 +32,16 @@ def check_visible_article_counts(total, category_counts):
     """Verify initial HTML count fallbacks against the published manifest."""
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     library = (ROOT / "library.html").read_text(encoding="utf-8")
+    overview = (ROOT / "articles.html").read_text(encoding="utf-8")
+    for domain, count in {"total": total, **category_counts}.items():
+        badge = re.findall(r'data-aml-count="' + re.escape(domain) + r'"[^>]*>(\d+) 篇', overview)
+        if badge != [str(count)]:
+            err(f"overview {domain}: expected one badge with {count}, got {badge}")
+        if domain != "total":
+            if not (ROOT / f"{domain}.html").is_file():
+                err(f"Missing hall page: {domain}")
+            if not re.search(r'<a class="aml-topic-hall[^"]*" href="/' + re.escape(domain) + r'\.html"', overview):
+                err(f"Missing hall card: {domain}")
     expected = {
         "homepage total": (home, r"全站收錄\s*(\d+)\s*篇文章", total),
         "library feedback total": (library, r"目前共有\s*<strong>(\d+)</strong>\s*篇文章", total),
@@ -220,7 +230,7 @@ def main():
     if manifest.get("counts", {}).get("total") != len(articles):
         err(f"counts.total != articles length ({len(articles)})")
     slugs, paths, canonical = set(), set(), set()
-    expected_counts = {k: 0 for k in ("ot", "mind", "pbs", "education", "management", "ai", "notes")}
+    expected_counts = {k: 0 for k in manifest["halls"]}
     for i, a in enumerate(articles):
         slug = a.get("slug", "")
         path = a.get("articlePath", "")
@@ -242,6 +252,7 @@ def main():
         else:
             for domain in set(a["domains"]):
                 if domain in expected_counts: expected_counts[domain] += 1
+                else: err(f"Unknown article domain: {domain}")
         # Knowledge-network metadata supports string series IDs and {id, ...} records.
         series = a.get("series", [])
         if not isinstance(series, list):
@@ -265,7 +276,7 @@ def main():
     for domain, count in expected_counts.items():
         declared = manifest.get("counts", {}).get(domain)
         if declared != count:
-            warn(f"Legacy domain count {domain}: declared {declared}, calculated {count}; review before changing totals")
+            err(f"Manifest domain count {domain}: declared {declared}, calculated {count}; review before changing totals")
     check_visible_article_counts(len(articles), expected_counts)
     validate_sequence_and_practice(articles)
     validate_latest_article_links(articles)

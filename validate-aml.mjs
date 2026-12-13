@@ -71,7 +71,13 @@ if (!existsSync(manifestPath)) {
     }
 
     // Domain counts are derived from membership and may overlap.
-    for (const d of ['ot','mind','pbs','education','management','ai']) {
+    const halls = Object.keys(manifest.halls || {});
+    if (!halls.length) addError('Missing hall registry.');
+    for (const key of new Set(articles.flatMap(a => a.domains || []))) {
+      if (!halls.includes(key)) addError('Unregistered hall: '+key);
+    }
+    for (const d of halls) {
+      if (!/^[a-z0-9-]+$/.test(d) || !existsSync(join(root,d+'.html'))) addError('Missing hall page: '+d);
       const actual = articles.filter(a => Array.isArray(a.domains) && a.domains.includes(d)).length;
       if (manifest.counts?.[d] !== actual) addError(`counts.${d}=${manifest.counts?.[d]} but derived count is ${actual}.`);
     }

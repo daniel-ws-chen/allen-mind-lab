@@ -11,7 +11,10 @@ const root = resolve(arg('--site-root', process.cwd()));
 const manifestPath = resolve(arg('--manifest', join(root,'data','articles-manifest.json')));
 const outputPath = resolve(arg('--output', join(root,'search-index.js')));
 
+if(!existsSync(manifestPath)) throw new Error(`Manifest not found: ${manifestPath}`);
+const manifest=JSON.parse(read(manifestPath));
 const STATIC_PAGES = [
+  ...Object.entries(manifest.halls).map(([key,label]) => [key+'.html','館藏',label]),
   ['about.html','關於','認識 AML'],
   ['articles.html','館藏','主題館藏'],
   ['library.html','館藏','完整文章館藏'],
@@ -54,7 +57,10 @@ function clean(s=''){
 function attr(html, re){ const m=html.match(re); return m ? clean(m[1]) : ''; }
 function extractPage(file,type,category){
   const p=join(root,file);
-  if(!existsSync(p)) return null;
+  if(!existsSync(p)) {
+    if (Object.hasOwn(manifest.halls,basename(file,'.html'))) throw new Error('Missing hall: '+file);
+    return null;
+  }
   const html=read(p);
   const title=attr(html,/<title>([\s\S]*?)<\/title>/i).replace(/\s*[｜|]\s*Allen Mind Lab.*$/i,'').trim() || category;
   const summary=attr(html,/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)
@@ -68,8 +74,7 @@ function extractPage(file,type,category){
   return {title,url:'/'+file,type,category,summary,keywords,date:''};
 }
 
-if(!existsSync(manifestPath)) throw new Error(`Manifest not found: ${manifestPath}`);
-const manifest=JSON.parse(read(manifestPath));
+
 const articles=(manifest.articles||[]).map(a=>({
   title:a.title,
   url:a.articlePath || `/articles/${a.slug}.html`,

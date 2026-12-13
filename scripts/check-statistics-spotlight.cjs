@@ -50,14 +50,14 @@ async function main(){
  await scenario('normal existing articles',mainData,{
    '[data-aml-stat-count]':'目前收錄 '+stats.length+' 篇系列文章 · 一條八階段閱讀航線',
    '[data-aml-stat-latest-title]':latest.title,
-   '.aml-statistics-feature__card--story::href':latest.articlePath
+   '.aml-statistics-feature__card--story::href':latest.articlePath+'?from=education'
  });
  const future=structuredClone(mainData);
  future.articles.unshift({...latest,slug:'sample-statistics-future',title:'新增測試文章',date:'2099-01-01',articlePath:'/articles/sample-statistics-future.html'});
  await scenario('new statistics article',future,{
    '[data-aml-stat-count]':'目前收錄 '+(stats.length+1)+' 篇系列文章 · 一條八階段閱讀航線',
    '[data-aml-stat-latest-title]':'新增測試文章',
-   '.aml-statistics-feature__card--story::href':'/articles/sample-statistics-future.html'
+   '.aml-statistics-feature__card--story::href':'/articles/sample-statistics-future.html?from=education'
  });
  await scenario('offline fallback',mainData,{
    '[data-aml-stat-count]':'STATIC_FALLBACK',
@@ -70,7 +70,7 @@ async function main(){
  malicious.articles.unshift({...latest,date:'2099-01-01',title:'外部連結測試',articlePath:'https://example.invalid/outside.html'});
  await scenario('invalid URL excluded',malicious,{
    '[data-aml-stat-latest-title]':latest.title,
-   '.aml-statistics-feature__card--story::href':latest.articlePath
+   '.aml-statistics-feature__card--story::href':latest.articlePath+'?from=education'
  });
  console.log('All statistics spotlight safety checks passed.');
 }

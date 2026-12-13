@@ -9,7 +9,7 @@ from pathlib import PurePosixPath
 MANIFEST = "data/articles-manifest.json"
 FOOTER = re.compile(r'<section\b[^>]*class=["\'][^"\']*\baml-article-footer-nav\b[^"\']*["\'][^>]*>[\s\S]*?</section>', re.I)
 SYNC = {"index.html", "library.html", "latest.html", "articles.html", "sitemap.xml", "rss.xml", MANIFEST,
-        "ot.html", "pbs.html", "management.html", "education.html", "ai.html", "mind.html", "notes.html",
+        "ot.html", "pbs.html", "management.html", "education.html", "ai.html", "mind.html", "notes.html", "captains-log.html",
         "reading-paths.html", "management-learning.html", "pbs-learning.html", "helper-learning.html",
         "disability-learning.html", "ot-beyond-clinic-learning.html", "ai-practice-learning.html",
         "statistics-evidence-learning.html", "adhd-self-understanding-learning.html"}

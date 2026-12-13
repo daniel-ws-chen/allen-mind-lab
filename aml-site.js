@@ -167,7 +167,7 @@ const loadAmlArticleManifest = (() => {
     const compactPaths = new Set([
       '/articles','/articles.html',
       '/library','/library.html',
-      '/notes','/notes.html',
+      '/notes','/notes.html','/captains-log','/captains-log.html',
       '/ot','/ot.html',
       '/pbs','/pbs.html',
       '/management','/management.html',
@@ -204,6 +204,23 @@ const loadAmlArticleManifest = (() => {
   }
 
   function normalizeCollectionNav() {
+    const switcher = document.querySelector('.aml-hall-switch-inner');
+    if (switcher && !switcher.querySelector('a[href="/captains-log.html"]') &&
+        !/^\/captains-log(?:\.html)?$/.test(location.pathname)) {
+      const link = document.createElement('a');
+      link.href = '/captains-log.html';
+      link.textContent = 'AML 航行日誌';
+      switcher.append(link);
+      switcher.classList.add('aml-hall-switch-expanded');
+    }
+    document.querySelectorAll('.aml-global-footer').forEach(footer => {
+      const library = footer.querySelector('a[href="/library.html"]');
+      if (!library || footer.querySelector('a[href="/captains-log.html"]')) return;
+      const log = document.createElement('a');
+      log.href = '/captains-log.html';
+      log.textContent = 'AML 航行日誌';
+      library.after(log);
+    });
     const order = [
       {href:'/articles.html', label:'探索主題館藏', className:'aml-collection-entry aml-collection-entry--overview'},
       {href:'/ot.html', label:'職能治療與人類職能', className:'aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start'},
@@ -213,6 +230,7 @@ const loadAmlArticleManifest = (() => {
       {href:'/management.html', label:'管理與領導', className:'aml-collection-entry aml-collection-entry--core'},
       {href:'/ai.html', label:'AI × 實務', className:'aml-collection-entry aml-collection-entry--core'},
       {href:'/notes.html', label:'AML 小品集', className:'aml-collection-entry aml-collection-entry--notes'},
+      {href:'/captains-log.html', label:'AML 航行日誌', className:'aml-collection-entry aml-collection-entry--log'},
       {href:'/library.html', label:'搜尋全部文章', className:'aml-collection-entry aml-collection-entry--library'}
     ];
 
@@ -247,7 +265,7 @@ const loadAmlArticleManifest = (() => {
         a.href = item.href;
         a.className = item.className;
         a.textContent = item.label;
-        if (index === 1 || index === 7 || index === 8) a.style.borderTop = '1px solid rgba(15,23,42,.10)';
+        if (index === 1 || item.className.endsWith('--notes') || item.className.endsWith('--library')) a.style.borderTop = '1px solid rgba(15,23,42,.10)';
         menu.insertBefore(a, node || null);
       });
     });
@@ -887,7 +905,7 @@ const loadAmlArticleManifest = (() => {
       education: "Education",
       management: "Management & Leadership",
       ai: "AI × Practice",
-      notes: "AML Notes"
+      notes: "AML Notes", 'captains-log': "AML 航行日誌"
     };
 
     const labelFor = (article) =>
@@ -1309,7 +1327,7 @@ const loadAmlArticleManifest = (() => {
       pbs: 'PBS',
       education: 'Education',
       management: 'Management & Leadership',
-      ai: 'AI × Practice'
+      ai: 'AI × Practice', notes: 'AML Notes', 'captains-log': 'AML 航行日誌'
     })[id] || 'AML';
   }
   function hasExistingRelated(main) {
@@ -1422,7 +1440,7 @@ const loadAmlArticleManifest = (() => {
   const hallNames = {
     ot: '職能治療館', mind: '身心健康館', pbs: 'PBS 正向行為支持館',
     education: '教育與學習館', management: '管理與領導館',
-    ai: 'AI × 實務館', notes: 'AML 小品集'
+    ai: 'AI × 實務館', notes: 'AML 小品集', 'captains-log': 'AML 航行日誌'
   };
   const hrefFor = (article) =>
     article.articlePath || ('/articles/' + article.slug + '.html');
@@ -1498,6 +1516,9 @@ const loadAmlArticleManifest = (() => {
       String(hrefFor(article)).replace(/\.html$/, '') === path);
     if (!articles.length || Number(manifest?.counts?.total) !== articles.length || index < 0) return; // Safe fallback on incomplete data.
     const current = articles[index];
+    for (const [key,title] of Object.entries(manifest.halls || {})) {
+      if (/^[a-z0-9-]+$/.test(key) && !Object.hasOwn(hallNames,key)) hallNames[key] = title;
+    }
     const validHall = key => Object.prototype.hasOwnProperty.call(hallNames, key);
     if (!articles.every(a => a && /^[a-z0-9-]+$/.test(a.slug) &&
         a.articlePath === '/articles/' + a.slug + '.html' && a.title && typeof a.date === 'string' &&
