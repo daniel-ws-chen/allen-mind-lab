@@ -1892,3 +1892,9 @@ const loadAmlArticleManifest = (() => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initReadingPosition);
   else initReadingPosition();
 })();
+
+if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
+  Promise.all([import('/article-keepsakes.js'),loadAmlArticleManifest()])
+    .then(([module,manifest])=>module.mountArticle(manifest))
+    .catch(()=>console.warn('AML article collection unavailable'));
+}
