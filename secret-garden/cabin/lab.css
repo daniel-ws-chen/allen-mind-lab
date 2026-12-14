@@ -14,3 +14,19 @@ nav{left:50%;transform:translateX(-50%);top:24%;display:flex;padding:3px 6px;gap
 .name{width:90%}
 h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:ellipsis;overflow:hidden;margin:0}
 @media(max-width:760px){.name{top:17%}h1{font-size:clamp(16px,5vw,32px)}}
+#journal,#demo{position:absolute;left:4%;top:41%;background:#041627e6}
+#notes{max-width:min(92vw,540px)}
+#notes form{float:right}
+#notes ol{padding-left:20px;color:#bcece4;font-size:14px;line-height:1.8}
+#reveal{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);background:#03141bee;text-align:center;width:min(92%,510px);border:1px solid #dba;padding:12px;border-radius:18px;line-height:1.6;white-space:pre-line}
+.actions{flex-wrap:wrap;gap:6px}.actions button{font-size:14px;padding:0 12px}
+#demo{top:54%;padding:8px;border-radius:12px;max-width:170px}
+#demo select{font:inherit;background:#092331;color:#fff;border-radius:8px;padding:5px}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+#journal{top:25%;left:50%;transform:translateX(-50%);font-size:13px;padding:0 10px;white-space:nowrap}
+#demo{top:auto;bottom:14%;left:50%;transform:translateX(-50%);max-width:100%;white-space:nowrap;font-size:13px}
+#letter{padding:0 8px;gap:2px}
+#letter svg{display:none}
+#reveal{bottom:24%;font-size:14px}
+.name{top:13%}
+}

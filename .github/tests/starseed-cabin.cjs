@@ -27,6 +27,8 @@ const base=process.env.AML_TEST_BASE||'http://127.0.0.1:8765'
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    assert.equal(await p.innerText('h1'),'晨光')
    if(age===60){
+    await p.waitForSelector('#reveal:not([hidden])')
+    assert.match(await p.innerText('#reveal'),/曦兒/)
     for(const btn of await p.locator('.care button').all()){
      if(mobile)await btn.tap();else await btn.click()
      assert.equal(await btn.getAttribute('aria-pressed'),'true')
@@ -34,7 +36,7 @@ const base=process.env.AML_TEST_BASE||'http://127.0.0.1:8765'
     await p.screenshot({path:'/tmp/cabin'+width+'.jpg'})
    }
    await p.click('#letter')
-   for(const control of ['#save','#share'])assert.equal(await p.isEnabled(control),age===60)
+   for(const control of ['#save','#share','#fb','#mail'])assert.equal(await p.isEnabled(control),age===60)
    if(age===60){
     await p.fill('#note','願你自在生長')
     const [download]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
@@ -42,7 +44,11 @@ const base=process.env.AML_TEST_BASE||'http://127.0.0.1:8765'
     assert.equal(png.readUInt32BE(16),1800);assert.equal(png.readUInt32BE(20),2400)
    }
    await p.keyboard.press('Escape')
-   assert.deepEqual(await keys(),before)
+   const after=await keys()
+   const care='amlGardenCareV1:'+seed.id
+   if(age===60)assert.deepEqual(JSON.parse(after[care]).counts,[1,1,1])
+   delete before[care];delete after[care]
+   assert.deepEqual(after,before)
    console.log('PASS',width,name)
   }
   await p.emulateMedia({reducedMotion:'reduce'})

@@ -1,12 +1,13 @@
-// Pure view of elapsed time and current keepsakes. No progress or event log.
+import {elapsed,historyFor} from "./care.js"
 const palette = {
   ot:'#7debd1', pbs:'#ffc58d', management:'#ffe392', education:'#96caff',
   ai:'#bac2ff', mind:'#e6b0ff', notes:'#ffaec8', 'captains-log':'#81f6ff'
 };
 const days = (now,start) => Math.max(0,Math.floor((now-start)/3600000))/24;
 
-export function evolution(seed, catalog, now=Date.now()) {
-  const age=days(now,seed.bornAt);
+export function evolution(seed, catalog, now=Date.now(), effective) {
+  let age=effective??days(now,seed.bornAt);
+  if(effective==null)try{age=Math.floor(elapsed(seed,historyFor(seed),[],now).days*24)/24}catch{}
   const curve=parseInt(seed.id.slice(10,12),16)/255;
   const growth=age/(age+10+curve*12);
   const themes=new Map();
@@ -26,7 +27,7 @@ export function evolution(seed, catalog, now=Date.now()) {
   }
   const colors=Object.entries(palette).filter(([key])=>themes.has(key)).map(([key,color])=>{
     const {weight,light}=themes.get(key);
-    return {label:catalog.halls[key],color,maturity:light/weight};
+    return {key,weight,label:catalog.halls[key],color,maturity:light/weight};
   });
   return {growth,curve,colors};
 }

@@ -22,8 +22,8 @@ function jewel(c,x,y,r,color){
 function blade(c,x,y,angle,L,B,curl,petal,pulse,phase,style={}){
  c.save();c.translate(x,y);c.rotate(angle)
  function at(u,v){
-  const b=B*pow(Math.max(0,sin(PI*u)),petal?.65:.9)*(petal?.58+u:.75+u*.53)
-  return [curl*sin(u*PI*.82)+v*b*(1+.04*sin(phase+u*19)), -L*u+v*b*.23*sin(u*4+phase)]
+  const b=B*pow(Math.max(0,sin(PI*u)),petal?style.petal??.65:style.shape??.9)*(petal?.58+u:.75+u*.53)
+  return [curl*sin(u*PI*.82)+v*b*(1+(style.frill??.04)*sin(phase+u*19)), -L*u+v*b*.23*sin(u*4+phase)]
  }
  const grad=stops(c.createLinearGradient(0,0,0,-L),petal?
  ['#eea057ce',style.base||'#ff9da9dc',style.tip||'#f9c6f4c9','#fff8dfef']:['#145554d9','#138b8bcc','#63ebc4b0','#d6ffe394'])
@@ -34,8 +34,8 @@ function blade(c,x,y,angle,L,B,curl,petal,pulse,phase,style={}){
   line(c,points,petal?'#fff3d8bf':'#b0ffecaa',.85)
   c.fillStyle=grad;c.fill()
   if(side===1){c.fillStyle=petal?'#fff9ff42':'#07154246';c.fill()}
-  for(let i=1;i<13;i++){
-   const u=i/14,a=petal?.05:u*.83
+  for(let i=1;i<(style.veins??13);i++){
+   const u=i/((style.veins??13)+1),a=petal?.05:u*.83
    const pts=[]
    for(let j=0;j<=9;j++){
     const k=j/9
@@ -51,7 +51,7 @@ function blade(c,x,y,angle,L,B,curl,petal,pulse,phase,style={}){
  if(pulse>0){c.globalAlpha=pulse;line(c,rib,'#fff68a',2);const [X,Y]=at(.64,0);glow(c,X,Y,B*1.5,'#ffd15d',.65)}
  c.restore()
 }
-function vessel(c,t,stage,feed,water){
+function vessel(c,t,stage,feed,water,spec){
  const metal=stops(c.createLinearGradient(-125,0,125,0),['#79512c','#ffe4a4','#97623a','#eab874','#fff6c9','#956328','#feebad'])
  oval(c,0,125,148,18,'#0008')
  oval(c,0,127,87,14,'#312323',metal,4)
@@ -65,9 +65,9 @@ function vessel(c,t,stage,feed,water){
   let x=122*sin(i*32.7),y=112-((i*27.7+t*(2+i%6))%110)
   oval(c,x,y,.6+i%3*.42,.6+i%3*.42,null,'#c2fff994',.7)
  }
- for(let i=0;i<6+stage*4;i++){
-  const len=49+54*(.5+.5*cos(i*21)),dx=sin(i*37)*84
-  const root=u=>[dx*pow(u,.8)+sin(i+u*11+t*.3)*u*9,4+len*u]
+ for(let i=0;i<6+stage*4+spec.extra;i++){
+  const len=49+54*(.5+.5*cos(i*21)),dx=sin(i*37+spec.twist)*spec.spread
+  const root=u=>[dx*pow(u,.8)+sin(i+u*(6+spec.curl*.55)+t*.3)*u*spec.curl,4+len*u]
   const pts=Array.from({length:36},(_,j)=>root(j/35))
   line(c,pts,'#61f2d744',4);line(c,pts,i%3?'#a1fff2c9':'#ffdeb4ce',1.1)
   for(let j=2;j<8;j++){
@@ -95,36 +95,38 @@ export const lunar={stem:181,leaf:[[-1,17,1.18,138,27,19],[1,18,1.22,137,28,20],
 function plant(c,t,stage,water=0,feed=0,sun=0,spec=lunar){
  const breath=.5+.5*sin(t*1.6),sway=sin(t*.94)*4+sun*8
  const height=[0,75,160,spec.stem][stage]
- const stem=u=>[sin(u*TAU)*9+u*sway,-height*u]
+ const stem=u=>[sin(u*TAU)*spec.arc+u*(sway+spec.lean),-height*u]
  glow(c,0,-70,195,'#18d2bf',.12+.06*breath+feed*.2)
- vessel(c,t,stage,feed,water)
+ vessel(c,t,stage,feed,water,spec)
  if(height){
   let pts=Array.from({length:60},(_,i)=>stem(i/59))
   line(c,pts,'#1b6852',6);line(c,pts,'#7ffdd5',3);line(c,pts,'#fff7bd',.9)
  }
  for(let i=0;i<[0,4,5,6][stage];i++){
   const [side,h,a,l,b,d]=spec.leaf[i], [x,y]=stem(stage===1&&i>1?1:Math.min(.88,h/height))
-  const k=stage===1?.68:1
-  blade(c,x,y,side*(a+.045*sin(t*1.25+i)+water*.09-sun*.16),l*k*(1+.07*water),b*k*(1+water*.25),side*d,false,feed,i,spec.colors?.[i%spec.colors.length])
+  const k=(stage===1?.68:1)*(i===[0,3,4,5][stage]?.65+.35*spec.detail:1)
+  blade(c,x,y,side*(a+spec.lean*.008+.045*sin(t*1.25+i)+water*.09-sun*.16),l*k*(1+.07*water),b*k*(1.2-spec.shape*.26)*(1+water*.25),side*d,false,feed,i,{...spec,...spec.colors[i%spec.colors.length]})
  }
  glow(c,0,0,43,'#ffe88c',.5+breath*.38)
  jewel(c,0,-4,stage?10:20,'#ffe497')
- if(!stage)for(let s of [-1,1])blade(c,0,6,s*.56,41,10,s*7,false,feed,1)
+ if(!stage)for(let s of [-1,1])blade(c,0,6,s*.56,41,8+spec.width*.18,s*(7+spec.lean*.22),false,feed,1,{...spec,...spec.colors[0]})
  if(stage<2)return
  const [X,Y]=stem(1)
  c.save();c.translate(X,Y);c.rotate(sway*.009)
- const bloom=stage===3
+ const bloom=stage===3,open=bloom?spec.open:0
  glow(c,0,-12,bloom?101:56,'#ffb7c5',.35+.16*breath)
  for(let layer=0;layer<3;layer++){
-  const n=[9,8,6][layer]
+  const n=spec.crown[layer]
   for(let i=0;i<n;i++){
-   const angle=bloom?(i*TAU/n+layer*.39):((i/(n-1))-.5)*(1.05-.21*layer)
-   let len=bloom?74-16*layer+sin(i*15)*5:53-layer*5
+   const spread=((i/(n-1))-.5)
+   const angle=spread*(1.05-.21*layer)*(1-open)+open*((i>n/2?i-n:i)*TAU/n+layer*.39+spec.twist)
+   let len=(1-open)*(41+10*spec.detail-layer*5)+open*(71-15*layer+sin(i*15)*4)
    if(bloom)len*=1-.27*pow(sin(angle),2)-.43*Math.max(0,-cos(angle))
-   blade(c,0,0,angle+.03*sin(i+t),len*(1+.027*breath),bloom?15-layer:11,6*sin(i*7),true,0,i,spec)
+   blade(c,0,0,angle+.03*sin(i+t),len*(1+.027*breath),11+(spec.width-layer-11)*open,6*sin(i*7),true,0,i,layer===1&&spec.accent?{...spec,tip:spec.accent+"bc"}:spec)
   }
  }
- if(bloom){
+ if(open>.4){
+  c.globalAlpha=Math.min(1,(open-.4)*2)
   for(let i=0;i<29;i++){
    const a=i*2.4,r=6+i%11,x=r*cos(a),y=r*sin(a)*.72-3
    line(c,[[0,1],[x,y]],'#ffc661');jewel(c,x,y,1.25,'#ffca66')
