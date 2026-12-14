@@ -1,0 +1,142 @@
+// One origin-local record per article avoids lost updates between different tabs.
+const prefix = 'amlArticleSavedV1:';
+const changed = 'aml-article-saved-change';
+
+export function createCollection(manifest) {
+  const articles = new Map();
+  for (const a of manifest.articles) {
+    if (!/^[a-z0-9-]+$/.test(a.slug) || a.articlePath !== '/articles/'+a.slug+'.html' ||
+        !a.title || articles.has(a.slug)) throw Error('Invalid article');
+    articles.set(a.slug,a);
+  }
+  if (!articles.size || articles.size !== manifest.counts.total) throw Error('Incomplete catalog');
+
+  function savedAt(slug) {
+    if (!articles.has(slug)) throw Error('Unknown article');
+    const raw = localStorage.getItem(prefix+slug);
+    if (raw === null) return null;
+    if (!/^\d+$/.test(raw) || !Number.isFinite(new Date(Number(raw)).getTime())) {
+      throw Error('Invalid saved date');
+    }
+    return Number(raw);
+  }
+
+  function setSaved(slug,on) {
+    if (typeof on !== 'boolean') throw TypeError('Expected boolean');
+    if ((savedAt(slug) !== null) === on) return;
+    if (on) localStorage.setItem(prefix+slug,String(Date.now()));
+    else localStorage.removeItem(prefix+slug);
+    window.dispatchEvent(new Event(changed));
+  }
+
+  function list() {
+    const items = [];
+    for (const {slug,title,articlePath} of articles.values()) {
+      const at = savedAt(slug);
+      if (at !== null) items.push({slug,title,articlePath,savedAt:at});
+    }
+    return items.sort((a,b)=>b.savedAt-a.savedAt);
+  }
+
+  function subscribe(update) {
+    const sync = e => { if (!e.key || e.key.startsWith(prefix)) update(); };
+    const events = [changed,'storage','pageshow'];
+    events.forEach(name=>window.addEventListener(name,sync));
+    return () => events.forEach(name=>window.removeEventListener(name,sync));
+  }
+  return {savedAt,setSaved,list,subscribe};
+}
+
+const failure = '無法存取珍藏。請檢查瀏覽器的儲存設定或可用空間。';
+function node(tag,text,cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className=cls;
+  el.textContent=text;
+  return el;
+}
+
+export function mountArticle(manifest) {
+  const store=createCollection(manifest);
+  const path=location.pathname.replace(/\.html$/,'');
+  const article=manifest.articles.find(a=>a.articlePath===path+'.html');
+  const anchor=document.querySelector('[data-aml-share]');
+  if (!article || !anchor || document.querySelector('.aml-keepsake')) return;
+  const bar=node('div','','aml-keepsake');
+  const button=node('button','珍藏文章');
+  button.type='button';
+  button.setAttribute('aria-label','珍藏文章');
+  const link=node('a','查看我的珍藏 →');
+  link.href='/my-aml.html#saved-articles';
+  const status=node('span','');
+  status.setAttribute('role','status');
+  bar.append(button,link,status);
+  (anchor.closest('.aml-article-share,.aml-share,.aml106-share') || anchor.parentElement).before(bar);
+  function refresh() {
+    try {
+      const on=store.savedAt(article.slug)!==null;
+      button.setAttribute('aria-pressed',String(on));
+      button.textContent=on?'★ 已珍藏文章':'☆ 珍藏文章';
+      status.textContent='';
+    } catch {status.textContent=failure;}
+  }
+  button.onclick=()=>{
+    const on=button.getAttribute('aria-pressed')!=='true';
+    try {
+      store.setSaved(article.slug,on);
+      refresh();
+      status.textContent=on?'已加入我的珍藏。':'已取消珍藏。';
+    } catch {status.textContent=failure;}
+  };
+  store.subscribe(refresh);
+  refresh();
+}
+
+async function mountShelf(panel) {
+  const status=panel.querySelector('[role=status]');
+  const list=panel.querySelector('[data-keepsakes]');
+  let store;
+  try {
+    const res=await fetch('/data/articles-manifest.json',{cache:'no-cache'});
+    if (!res.ok) throw Error('Unavailable');
+    store=createCollection(await res.json());
+  } catch {
+    status.textContent='暫時無法載入文章目錄，請稍後重新整理。';
+    return;
+  }
+  function refresh() {
+    let items;
+    try {items=store.list();} catch {status.textContent=failure;return;}
+    status.textContent='';
+    const active=document.activeElement;
+    const old=active.closest('[data-keepsake-id]');
+    const index=[...list.children].indexOf(old);
+    const rows=items.map(item=>{
+      const row=node('div','','myaml-personal__item');
+      row.dataset.keepsakeId=item.slug;
+      const link=node('a',item.title);
+      link.href=item.articlePath;
+      link.append(node('small','珍藏於 '+new Date(item.savedAt).toLocaleDateString('zh-TW')));
+      const remove=node('button','取消珍藏');
+      remove.type='button';
+      remove.setAttribute('aria-label','取消珍藏「'+item.title+'」');
+      remove.onclick=()=>{
+        try {
+          store.setSaved(item.slug,false);
+          status.textContent='已取消珍藏「'+item.title+'」。';
+        } catch {status.textContent=failure;}
+      };
+      row.append(link,remove);
+      return row;
+    });
+    list.replaceChildren(...rows);
+    if (!rows.length) list.append(node('p','在文章末尾按「☆ 珍藏文章」，就能把想重讀的文章留在這裡。','myaml-personal__empty'));
+    if (index>=0) {
+      const row=rows.find(r=>r.dataset.keepsakeId===old.dataset.keepsakeId) || rows[Math.min(index,rows.length-1)];
+      (row?.querySelector(active.tagName) || panel.querySelector('h3')).focus();
+    }
+  }
+  store.subscribe(refresh);
+  refresh();
+}
+const panel=document.querySelector('[data-keepsake-panel]');
+if (panel) mountShelf(panel);

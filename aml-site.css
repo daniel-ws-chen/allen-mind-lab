@@ -2060,3 +2060,11 @@ main .aml-resume-reading:focus-visible {outline:3px solid #215844;outline-offset
 @media(max-width:820px){
   .aml-hall-switch .aml-hall-switch-inner.aml-hall-switch-expanded {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.aml-keepsake{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:24px auto;max-width:820px}
+.aml-keepsake button,.aml-keepsake a{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:1rem;font-weight:700;color:#215844}
+.aml-keepsake button{cursor:pointer;padding:8px 16px;border-radius:24px;background:#f4faf7;border:1px solid #215844}
+.aml-keepsake button[aria-pressed=true]{background:#215844;color:white}
+.aml-keepsake [role=status]:not(:empty){flex-basis:100%;font-size:.95rem}
+.aml-keepsake :focus-visible,[data-keepsakes] :focus-visible{outline:3px solid #215844;outline-offset:3px}
+@media print{.aml-keepsake{display:none}}

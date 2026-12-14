@@ -154,6 +154,11 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
       <div class="myaml-personal" aria-label="我的學習清單">
         <section class="myaml-personal__box"><h3 tabindex="-1">最近開啟</h3><div class="myaml-personal__list" data-recent-list><p class="myaml-personal__empty">從上方開啟學習路徑後，最近使用的入口會顯示在這裡。</p></div></section>
         <section class="myaml-personal__box"><h3 id="saved-routes" tabindex="-1" style="scroll-margin-top:6rem">稍後學習</h3><div role="status" data-personal-status></div><div class="myaml-personal__list" data-saved-list><p class="myaml-personal__empty">按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。</p></div></section>
+        <section class="myaml-personal__box" style="grid-column:1/-1" data-keepsake-panel>
+          <h3 id="saved-articles" tabindex="-1" style="scroll-margin-top:6rem">我的文章珍藏</h3>
+          <div class="myaml-personal__list" data-keepsakes></div>
+          <div role="status">載入珍藏中…</div>
+        </section>
         <section class="myaml-personal__box" style="grid-column:1/-1" data-article-history hidden>
           <h3 tabindex="-1">最近閱讀的文章</h3>
           <p class="myaml-personal__empty">保留最近開啟的五篇文章。移除清單項目會保留文章內的閱讀位置。</p>
@@ -178,6 +183,7 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
   });
 })();
 </script>
+<script type="module" src="/article-keepsakes.js"></script>
 <script defer src="/my-aml.js?v=articles-1"></script>
 </body>
 </html>

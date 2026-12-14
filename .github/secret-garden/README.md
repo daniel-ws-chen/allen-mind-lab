@@ -63,3 +63,13 @@ python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/aml-garden-check/d
 ```
 
 在另一終端從 AML 根目錄執行 node .github/secret-garden/restore-smoke.cjs，需 Playwright 與 Chromium。測試只用隔離瀏覽器和虛構 JSON，不使用真實個資。完成後停止伺服器。Phase 0 已驗證 Git 還原、公開檔相符、390 與 1280 寬度可從 #rift 進入並完成匯入及匯出往返。尚未在原使用者裝置驗證，未實作正式移轉。
+
+## Phase 1｜文章珍藏與星光的單一資料來源
+
+2026-12-14，開發分支基準 039f926fa2b88209d8515f9ae9372dbbb8f5e64a。以上 Phase 0 描述保留為歷史盤點。本期只加入主動珍藏及 My AML 清單，未啟用花園、星種、年輪或舊資料移轉。
+
+- article-keepsakes.js 匯出 createCollection(manifest)。文章頁共用 aml-site.js 的 manifest 請求，接受同一文章的乾淨網址或 .html 路徑，忽略查詢與片段。My AML 依 manifest 顯示標題與日期。
+- 每篇使用一個 localStorage 鍵 amlArticleSavedV1: 加 slug，值為十進位 Unix 毫秒字串。不同文章可由不同分頁獨立更新。同篇同時寫入以最後成功寫入為準。移除後重加視為新一次珍藏。沒有取消紀錄、歷史年輪或額外星光副本。
+- 未來花園使用 list() 取得由新到舊的 slug、title、articlePath、savedAt，使用 subscribe(refresh) 接收同頁、跨頁與返回頁面通知，卸載時呼叫回傳的取消訂閱函式。savedAt(slug) 回傳時間或 null。只有明確使用者操作才可呼叫 setSaved(slug, boolean)。同一狀態重送不改時間。
+- 只讀取已登錄 slug。舊 slug 不再列出但鍵保留，仍需日後建立改名對照。無網路時目錄可能無法載入。儲存遭阻擋時保留閱讀功能。清除瀏覽器資料會失去珍藏，尚無跨裝置同步。外站 α0.7 無法讀取本站珍藏。
+- 建置後用 8765 埠服務 dist，執行 node .github/tests/keepsakes.cjs。回退時撤回 Phase 1 的程式變更即可，保留珍藏鍵與所有既有資料。
