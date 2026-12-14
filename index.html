@@ -1176,6 +1176,13 @@
 .aml-map-wrap{position:relative;max-width:1360px;margin:0 auto;padding:0 3vw}
 .aml-map-frame{position:relative;overflow:hidden;border-radius:28px;background:#dfeeed;box-shadow:0 24px 70px rgba(20,54,58,.16);border:1px solid rgba(23,49,58,.1)}
 .aml-map-frame img{display:block;width:100%;height:auto}
+/* Event Horizon: isolated, motion-free map link */
+.aml-map-frame>a.aml-event-horizon{position:absolute;z-index:3;top:10%;left:77%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:none}
+.aml-event-horizon::before,.aml-event-horizon::after{content:"";position:absolute;transform:rotate(-26deg);border-radius:50%}
+.aml-event-horizon::before{width:clamp(14px,1.8vw,24px);aspect-ratio:1;background:#110728;box-shadow:0 0 0 2px #e1caff,0 0 0 3px #522883,0 0 12px 5px #8849ddb0,inset 0 0 5px #9751f0}
+.aml-event-horizon::after{width:clamp(28px,3vw,41px);height:6px;border:2px solid #51206d;border-top-color:transparent;box-shadow:0 1px 1px #fff}
+.aml-map-frame>a.aml-event-horizon:is(:hover,:focus-visible){outline:3px solid #1e1147;outline-offset:-4px;box-shadow:inset 0 0 0 6px white}
+@media(max-width:560px){.aml-map-frame>a.aml-event-horizon{left:78%;top:24px;width:40px;height:40px}}
 .aml-map-hotspot{position:absolute;height:13%;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:transparent;background:transparent;border:2px solid transparent;transition:.2s ease;outline-offset:4px;cursor:pointer}
 .aml-map-hotspot:hover,.aml-map-hotspot:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(9,39,42,.18);transform:translateY(-3px)}
 .aml-map-hotspot--read{left:4.6%;top:20.7%;width:17.6%}
@@ -1409,6 +1416,7 @@ document.addEventListener('error',event=>{
 <section class="aml-map-wrap" id="aml-map" aria-label="Allen Mind Lab 全館導覽地圖">
   <div class="aml-map-frame">
     <img src="/images/aml-campus-map.webp" srcset="/images/home/campus-768.webp 768w, /images/home/campus-1152.webp 1152w, /images/aml-campus-map.webp 1672w" sizes="(max-width: 760px) 92vw, (max-width: 1360px) 94vw, 1280px" alt="曦兒帶領訪客探索 Allen Mind Lab 園區，包含知識館藏、閱讀路徑、互動實驗室與 AML 辦公室四個入口" fetchpriority="high" decoding="async" loading="eager" width="1672" height="940"/>
+    <a class="aml-event-horizon" href="https://aml-garden-40-preview.alivelake16387.chatgpt.site/#rift" aria-label="調查紫色黑洞，進入曦兒的祕密基地（外部互動體驗）" title="偵測到時空異常……"><span class="aml-sr-only">曦兒的祕密基地</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--read" href="/articles.html" aria-label="我想探索知識館藏，前往主題館藏"><span class="aml-sr-only">閱讀文章</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--learn" href="/reading-paths.html" aria-label="我有一個問題或主題想找方向，前往閱讀路徑"><span class="aml-sr-only">閱讀路徑</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--play" href="/tools.html" aria-label="前往互動實驗室，探索體驗與智能支援"><span class="aml-sr-only">互動實驗室</span></a>
