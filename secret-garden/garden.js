@@ -1,3 +1,4 @@
+import {visitSeed} from './seed.js';
 import {createCollection} from '../article-keepsakes.js';
 
 const byId=id=>document.getElementById(id);
@@ -69,9 +70,11 @@ async function observe() {
 }
 
 function navigate() {
-  const view=location.hash==='#stars'?'stars':location.hash==='#arrival'?'arrival':'sky';
+  const route=location.hash.slice(1);
+  const view=['stars','arrival','seed'].includes(route)?route:'sky';
   for (const section of document.querySelectorAll('main section')) section.hidden=section.id!==view;
   if (view==='stars') observe();
+  if (view==='seed') visitSeed();
   const target=view==='sky'?byId('rift'):byId(view).querySelector('h1');
   target.focus({preventScroll:true});
   window.scrollTo(0,0);

@@ -85,3 +85,12 @@ python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/aml-garden-check/d
 在 AML 根目錄執行 node build-dist.mjs 後用 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist 提供測試站。另一終端執行 node .github/tests/garden-phase2.cjs，需 Playwright、Chromium 和 @axe-core/playwright。使用同一來源開啟文章末尾的珍藏按鈕，再回到觀測站。測試覆蓋 320、390、768、1280 寬度，390 和 1280 另檢查三個場景的 axe 規則。
 
 若要回退，撤回 Phase 2 提交並重新建置，毋須清除瀏覽器或修改文章珍藏。未經確認不要合併至 main。
+
+## Phase 3｜星種誕生與視覺原型
+
+2026-12-14，基準 3aa74001。從曦兒場景或星光觀測站前往 /secret-garden/#seed。進入時只讀取資料。無珍藏也可以主動迎接星種，未迎接時仍可珍藏及觀看星光。
+
+- 每個來源與瀏覽器設定檔共用一筆 localStorage 的 amlGardenSeedV1，包含隨機 128 位元 id（32 個十六進位字元）、bornAt（毫秒）和 name（去除頭尾空白後最多 16 個 Unicode 碼點）。名稱可留空，不用作識別。個體外觀由 id 推導，色相、水滴輪廓、傾斜角、光脈與周圍微光只用於表達差異，沒有稀有度。名字與時間不影響外觀。
+- Web Locks 支援環境會將同來源的建立與改名操作排隊。無此 API 時改為讀取後寫入，極短的同時操作可能由最後一次寫入決定。遇到無法解析的紀錄，停止建立與覆寫。未提供重新抽取、清除、跨裝置同步、舊版移轉或個人備份。清除網站儲存會丟失星種。
+- 本期沒有時間演化或依文章內容修改星種。建議下一階段先確立哪些初始特質永久保留、哪些特質能受文章主題與時間影響，以及取消珍藏的規則。不可把停留時間、連續登入或篇數當成成長門檻。
+- 使用 Phase 2 的本機測試站，執行 node .github/tests/garden-phase3.cjs。涵蓋並發建立、名稱長度、重載、跨分頁、異常紀錄、寫入失敗與 axe 掃描。回退程式時保留 amlGardenSeedV1，Phase 2 不會讀寫此鍵。
