@@ -33,14 +33,28 @@
   </div>
 </section>
 <section id="arrival" hidden>
-  <img src="./assets/xier.webp" alt="曦兒穿著深綠制服，手托鹿角蕨，身後是花園與星空。" width="1536" height="1024">
+  <div class="poster">
+  <img src="./assets/xier.webp" alt="曦兒身著深綠制服，在溫室托起鹿角蕨。" width="1536" height="1024">
   <div class="words">
-    <small>曦兒　／　黑洞花園守護者</small>
+    <small>歡迎來到 AML 祕密花園</small>
     <h1 tabindex="-1">噓……小聲一點。</h1>
-    <p>我是曦兒。你來得正好，觀測站的燈剛亮。<br>想看看哪些文章陪你走到了這裡嗎？</p>
-    <a class="action" href="#stars">到觀測站看星光　→</a>
-    <a href="#seed">種下第一顆星</a>
-    <a href="#rift">回星空</a>
+    <p>這裡是藏在黑洞後方的一座祕密基地。</p>
+    <a class="journey" href="#seed">開啟我的星種旅程</a>
+    <a class="action" href="#stars">前往星光觀測站</a>
+    <a href="#rift">回到星空</a>
+  </div></div>
+  <div class="guide">
+    <h2>知識在這裡發芽，<br>生命在陪伴中綻放，<br>祝福從這裡啟航。</h2>
+    <dl>
+      <div><dt>✦ 珍藏星光</dt><dd>將喜愛的文章化為知識養分，讓閱讀不只是收藏，也成為生命的滋養。</dd></div>
+      <div><dt>✦ 認領星種</dt><dd>遇見並命名一株屬於自己的星種，探索獨特的生命樣貌。</dd></div>
+      <div><dt>✦ 溫柔培育</dt><dd>透過澆水、滋養及日照，享受陪伴小生命的療癒時光。</dd></div>
+      <div><dt>✦ 等待綻放</dt><dd>觀察新葉、花苞及生命變化，期待屬於自己的花貌與花語。</dd></div>
+      <div><dt>✦ 寄一縷星光</dt><dd>當星種首次綻放，便可製作屬於自己的專屬花語祝福小卡。</dd></div>
+      <div><dt>✦ 傳遞祝福</dt><dd>親手寫下一句話，留給自己或送給他人，透過下載、Facebook、Email 等方式傳遞心意。</dd></div>
+    </dl>
+    <p>這是您私人的知識花園。星種與珍藏留在這個瀏覽器裡。</p>
+    <p>這裡沒有競賽，也沒有必須完成的任務。<br>在自己的節奏裡，享受生命成長的美好。</p>
   </div>
 </section>
 <section id="stars" hidden>
@@ -62,6 +76,7 @@
     <p id="traits"></p>
     <p id="seed-note">在這座花園裡，你會遇見一顆星種。即使還沒有珍藏，也可以現在就讓它誕生。</p>
     <div id="growth" hidden>
+      <a class="action" href="/secret-garden/cabin/">進入培育艙　→</a>
       <p id="season"></p>
       <ul id="tints" aria-label="映入星種的館藏"></ul>
       <button id="reload-tints" hidden>重試讀取珍藏</button>

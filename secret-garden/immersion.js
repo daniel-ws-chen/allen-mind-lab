@@ -125,8 +125,8 @@ export function sceneChanged(view){
     document.querySelector('#arrival h1').textContent=knocked?'噓……你回來啦。':'噓……小聲一點。';
     document.querySelector('#arrival p').textContent=planted?
       '我把靠窗的位子留給了你的星種。要不要一起看看，它今天有什麼變化？':
-      '這座花園，連園丁都還沒完全探索過呢。既然你找到這裡了，就陪我一起守住這個祕密，好嗎？';
-    document.querySelector('#arrival a[href="#seed"]').textContent=planted?'探望我的星種':'種下第一顆星';
+      '這裡是藏在黑洞後方的一座祕密基地。\n我是曦兒。在這裡，您珍藏的知識，將慢慢化為一株屬於自己的小生命。\n讓我們一起看看，這株星種會長成什麼模樣。';
+    document.querySelector('#arrival a[href="#seed"]').textContent=planted?'探望我的星種':'開啟我的星種旅程';
     visited=true;
   }
 }

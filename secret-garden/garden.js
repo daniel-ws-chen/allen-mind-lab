@@ -90,3 +90,11 @@ document.querySelector('.aml-skip-link')?.addEventListener('click',event=>{
   heading.tabIndex=-1;
   heading.focus();
 });
+
+// Native fragment navigation can reset focus after module initialization.
+if(location.hash==='#arrival') addEventListener('load',()=>requestAnimationFrame(()=>{
+ if(location.hash==='#arrival' && document.activeElement===document.body){
+  byId('arrival').querySelector('h1').focus({preventScroll:true})
+  scrollTo(0,0)
+ }
+}),{once:true})
