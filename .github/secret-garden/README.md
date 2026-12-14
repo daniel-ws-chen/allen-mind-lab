@@ -73,3 +73,15 @@ python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/aml-garden-check/d
 - 未來花園使用 list() 取得由新到舊的 slug、title、articlePath、savedAt，使用 subscribe(refresh) 接收同頁、跨頁與返回頁面通知，卸載時呼叫回傳的取消訂閱函式。savedAt(slug) 回傳時間或 null。只有明確使用者操作才可呼叫 setSaved(slug, boolean)。同一狀態重送不改時間。
 - 只讀取已登錄 slug。舊 slug 不再列出但鍵保留，仍需日後建立改名對照。無網路時目錄可能無法載入。儲存遭阻擋時保留閱讀功能。清除瀏覽器資料會失去珍藏，尚無跨裝置同步。外站 α0.7 無法讀取本站珍藏。
 - 建置後用 8765 埠服務 dist，執行 node .github/tests/keepsakes.cjs。回退時撤回 Phase 1 的程式變更即可，保留珍藏鍵與所有既有資料。
+
+## Phase 2｜祕密基地與星光觀測站
+
+2026-12-14，基準 76b54766。獨立入口 /secret-garden/#rift，#arrival 為曦兒場景，#stars 為觀測站。只在開發分支測試，沒有修改主站黑洞或外站原型。noindex 只用於搜尋引擎，並非存取控制。
+
+三張 WebP 依 α0.7 原檔複製。為了先驗證同源珍藏，這版從黑洞直接進入曦兒場景，也可從頁尾直達觀測站。尚未移入多次敲門、問答、舊遊戲、三盆、星種演化與匯入機制。保留原始快照供比較。
+
+觀測站透過 article-keepsakes.js 的 createCollection、list、subscribe 顯示珍藏，每篇一星，標題可用鍵盤選取與開啟。星位僅供視覺排列，沒有分數或成長含義。目錄讀取與儲存錯誤有重試入口。跨網域、跨瀏覽器不會同步。
+
+在 AML 根目錄執行 node build-dist.mjs 後用 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist 提供測試站。另一終端執行 node .github/tests/garden-phase2.cjs，需 Playwright、Chromium 和 @axe-core/playwright。使用同一來源開啟文章末尾的珍藏按鈕，再回到觀測站。測試覆蓋 320、390、768、1280 寬度，390 和 1280 另檢查三個場景的 axe 規則。
+
+若要回退，撤回 Phase 2 提交並重新建置，毋須清除瀏覽器或修改文章珍藏。未經確認不要合併至 main。
