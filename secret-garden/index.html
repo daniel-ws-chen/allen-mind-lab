@@ -52,6 +52,14 @@
     <h1 tabindex="-1">初遇星種</h1>
     <p id="traits"></p>
     <p id="seed-note">在這座花園裡，你會遇見一顆星種。即使還沒有珍藏，也可以現在就讓它誕生。</p>
+    <div id="growth" hidden>
+      <p id="season"></p>
+      <ul id="tints" aria-label="映入星種的館藏"></ul>
+      <button id="reload-tints" hidden>重試讀取珍藏</button>
+      <details><summary>星種怎麼變化？</summary>
+        <p>光葉隨時間舒展，離開花園也會繼續。珍藏的文章讓葉脈染上館藏的顏色，留得越久，色澤越深。取消珍藏會重新調色，葉片仍會生長。</p>
+      </details>
+    </div>
     <form id="naming" hidden>
       <label for="nickname">給它一個名字（可留白，最多 16 字）</label>
       <input id="nickname" autocomplete="off" type="text">

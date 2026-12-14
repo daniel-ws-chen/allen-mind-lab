@@ -1,10 +1,32 @@
+import {evolution,fronds} from './evolution.js';
+import {loadCatalog} from './catalog.js';
 const key='amlGardenSeedV1';
 const get=id=>document.getElementById(id);
 const portrait=get('portrait'), status=get('seed-status');
 const tones=['琥珀','青玉','冰藍','紫晶','玫瑰'];
 const hues=[37,164,204,266,337];
 
-function draw(id) {
+let currentSeed, catalog, unavailable=false;
+function draw(seed) {
+  const id=seed?.id;
+  get('growth').hidden=!seed;
+  let view;
+  if (seed) {
+    let failed=unavailable;
+    try {view=evolution(seed,catalog);}
+    catch {failed=true; view=evolution(seed,null);}
+    const stage=view.growth<.18?'光葉剛探出來':view.growth<.6?'光葉正向兩側舒展':'光葉已舒展成一片星芒';
+    const note=failed?'暫時讀不到珍藏，仍會自然生長。':!catalog?'正在讀取星光…':
+      view.colors.length?'葉脈映著你珍藏的館藏色彩。':'葉脈透著星種原本的光。';
+    get('season').textContent=stage+'。'+note;
+    get('reload-tints').hidden=!failed;
+    get('tints').replaceChildren(...view.colors.map(({label,color})=>{
+      const li=document.createElement('li');
+      li.style.setProperty('--tint',color);
+      li.textContent=label;
+      return li;
+    }));
+  }
   const born=Boolean(id);
   const genes=(id || '00'.repeat(16)).match(/../g).map(x=>parseInt(x,16));
   const tone=genes[0]%tones.length;
@@ -33,6 +55,7 @@ function draw(id) {
       <circle r="202" stroke-dasharray="1 7"/><circle r="181"/>
       <ellipse rx="218" ry="91" transform="rotate(-32)"/>
     </g>${sparks}
+    ${born?fronds(view,color):''}
     ${born?`<g transform="rotate(${tilt})">
       <path d="${outline}" fill="url(#shell)" stroke="${color}" stroke-width="3"/>
       ${veins}
@@ -64,11 +87,13 @@ function refresh() {
     get('birth').hidden=get('naming').hidden=true;
     get('seed-note').textContent='暫時無法讀取星種。請檢查儲存設定或備份原有紀錄。';
     get('seed').querySelector('h1').textContent='星種室';
+    currentSeed=null;
     draw(null);
     return;
   }
   portrait.classList.remove('born');
-  draw(seed?.id);
+  currentSeed=seed;
+  draw(seed);
   get('birth').hidden=!!seed;
   get('naming').hidden=!seed;
   get('nickname').value=seed?.name || '';
@@ -76,7 +101,28 @@ function refresh() {
   get('seed-note').textContent=seed?'誕生於 '+new Date(seed.bornAt).toLocaleDateString('zh-TW')+'。你可以慢慢想名字，隨時回來改。':initial;
 }
 const initial=get('seed-note').textContent;
+function repaint() {
+  if (!document.hidden && !get('seed').hidden && currentSeed) draw(currentSeed);
+}
+let loading=false;
+async function connect() {
+  if (loading) return;
+  loading=true;
+  try {
+    if (!catalog) {
+      catalog=await loadCatalog();
+      catalog.collection.subscribe(repaint);
+    }
+    unavailable=false;
+  } catch {unavailable=true;}
+  finally {loading=false;repaint();}
+}
+get('reload-tints').onclick=connect;
+document.addEventListener('visibilitychange',repaint);
+setInterval(repaint,60000);
+
 export function visitSeed(){
+  if (!catalog) connect();
   status.textContent='';
   refresh();
 }

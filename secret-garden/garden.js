@@ -1,5 +1,5 @@
 import {visitSeed} from './seed.js';
-import {createCollection} from '../article-keepsakes.js';
+import {loadCatalog} from './catalog.js';
 
 const byId=id=>document.getElementById(id);
 const field=byId('field'), shelf=byId('shelf'), message=byId('message'), retry=byId('retry');
@@ -59,9 +59,7 @@ async function observe() {
   message.textContent='正在讀取我的文章珍藏…';
   try {
     if (!collection) {
-      const response=await fetch('/data/articles-manifest.json',{cache:'no-cache'});
-      if (!response.ok) throw Error('Unavailable');
-      collection=createCollection(await response.json());
+      collection=(await loadCatalog()).collection;
       collection.subscribe(render);
     }
     render();
@@ -82,3 +80,11 @@ function navigate() {
 retry.onclick=observe;
 window.addEventListener('hashchange',navigate);
 navigate();
+
+// The build adds a skip link. Preserve the scene hash when moving focus.
+document.querySelector('.aml-skip-link')?.addEventListener('click',event=>{
+  event.preventDefault();
+  const heading=document.querySelector('main section:not([hidden]) h1');
+  heading.tabIndex=-1;
+  heading.focus();
+});

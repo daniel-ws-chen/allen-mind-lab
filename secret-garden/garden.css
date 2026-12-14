@@ -72,3 +72,10 @@ nav{margin-top:28px}
   #portrait.born svg{animation:unfold 1.4s ease-out}
   @keyframes unfold{from{opacity:0;transform:scale(.35)}}
 }
+#growth{margin:0 0 18px}
+#growth p{font-size:1rem;margin:0 0 8px}
+#growth summary{cursor:pointer;min-height:44px;line-height:44px;color:#ffe4ab}
+#tints{display:flex;flex-wrap:wrap;gap:4px 15px;margin:0;font-size:.92rem}
+#tints li::before{content:"✦";color:var(--tint);margin-right:6px}
+#reload-tints{margin-block:8px}
+.aml-skip-link:not(:focus){clip-path:inset(50%)}
