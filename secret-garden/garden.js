@@ -1,3 +1,4 @@
+import {sceneChanged} from './immersion.js';
 import {visitSeed} from './seed.js';
 import {loadCatalog} from './catalog.js';
 
@@ -71,6 +72,7 @@ function navigate() {
   const route=location.hash.slice(1);
   const view=['stars','arrival','seed'].includes(route)?route:'sky';
   for (const section of document.querySelectorAll('main section')) section.hidden=section.id!==view;
+  sceneChanged(view);
   if (view==='stars') observe();
   if (view==='seed') visitSeed();
   const target=view==='sky'?byId('rift'):byId(view).querySelector('h1');
