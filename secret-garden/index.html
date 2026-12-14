@@ -9,12 +9,21 @@
 <script type="module" src="./garden.js"></script>
 </head>
 <body>
-<header><a href="#rift">✧　AML <span>／ 祕密花園</span></a><small>4.0 · 第一期</small></header>
+<div id="fog" aria-hidden="true"></div>
+<canvas id="skyfield" aria-hidden="true"></canvas>
+<dialog id="crossing" aria-label="穿越黑洞">
+  <canvas id="tunnel" aria-hidden="true"></canvas>
+  <button id="skip" autofocus>跳過穿越</button>
+</dialog>
+<header><a href="#rift">✧　AML <span>／ 祕密花園</span></a><small>4.0 · 第一期</small><button id="motion">靜止星空</button></header>
 <main>
 <section id="sky">
   <div class="planet">
-    <img src="./assets/world.webp" alt="" width="2100" height="1400">
-    <a id="rift" href="#arrival" aria-label="穿過紫色黑洞，拜訪曦兒"><span></span></a>
+    <i class="sun"></i>
+    <img id="world" src="./assets/world.webp" alt="" width="2100" height="1400">
+    <i class="moon"></i><i class="near"></i>
+    <div id="whisper" role="status"></div>
+    <a id="rift" aria-describedby="whisper" href="#arrival" aria-label="穿過紫色黑洞，拜訪曦兒"><span></span></a>
   </div>
   <div class="intro">
     <small>01　／　星空邊界</small>
@@ -26,11 +35,11 @@
 <section id="arrival" hidden>
   <img src="./assets/xier.webp" alt="曦兒穿著深綠制服，手托鹿角蕨，身後是花園與星空。" width="1536" height="1024">
   <div class="words">
-    <small>02　／　曦兒的祕密基地</small>
+    <small>曦兒　／　黑洞花園守護者</small>
     <h1 tabindex="-1">噓……小聲一點。</h1>
     <p>我是曦兒。你來得正好，觀測站的燈剛亮。<br>想看看哪些文章陪你走到了這裡嗎？</p>
     <a class="action" href="#stars">到觀測站看星光　→</a>
-    <a href="#seed">星種室</a>
+    <a href="#seed">種下第一顆星</a>
     <a href="#rift">回星空</a>
   </div>
 </section>

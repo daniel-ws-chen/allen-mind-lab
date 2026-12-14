@@ -70,7 +70,7 @@ function draw(seed) {
   portrait.setAttribute('aria-label',traits||'一束微光，等待星種誕生');
 }
 
-function read() {
+export function read() {
   const raw=localStorage.getItem(key);
   if (raw===null) return null;
   const seed=JSON.parse(raw);
