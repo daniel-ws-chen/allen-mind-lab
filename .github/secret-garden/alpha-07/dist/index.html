@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>事件視界｜曦兒的祕密基地 • Allen Mind Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c25;color:#fcf7e6;font:16px/1.8 system-ui,sans-serif}main{width:min(1140px,90%);margin:auto}header,nav,footer,.row{display:flex;align-items:center;gap:25px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:23px 0;border-bottom:1px solid #ffffff30}strong{font: bold 24px Georgia}strong i,small,.gold{color:#f5cb81}small{font-size:14px;letter-spacing:.15em}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:none;padding:0}button:hover,a:hover{color:#ffdc89}section{position:relative;min-height:520px;display:grid;align-items:center;padding:50px 0}#sky{position:absolute;right:-4%;width:55%;pointer-events:none}article{position:relative;width:53%}h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.45;font-weight:500}h1{font-size:clamp(35px,3.65vw,56px);margin:22px 0;text-wrap:balance}p{color:#bfd1d0;max-width:33em}article p{font-size:18px;width:88%}.pill{border-radius:40px;border:1px solid #85a6a5;padding:10px 22px}.primary,.pill[aria-pressed=true]{background:#f6d18f;color:#122933;border-color:transparent}.primary:hover{background:#ffe4b0;color:#09232a}.row{gap:12px;margin-top:28px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tile{text-align:left;padding:26px 30px;border-radius:18px;background:linear-gradient(120deg,#153c40,#112f39);border:1px solid #ffffff24;position:relative}.tile+button{background:linear-gradient(120deg,#292f49,#1c2a40)}.tile:hover{border-color:#ecc786}.tile b{float:right;font-size:27px;color:#edcf99}h2{font-size:28px;margin:6px 0}.tile p{margin:0}footer{color:#a4bebc;font-size:14px;margin-top:24px;border:0}dialog{width:min(620px,94%);background:#102c37;color:inherit;border:1px solid #71908e;border-radius:20px;padding:32px}dialog::backdrop{background:#02131bda}#close{float:right;font-size:25px;line-height:1.2}h3{font-size:25px}#result{margin:22px 0;padding:18px 0;border-block:1px solid #ffffff30}#result a{color:#ffda94;text-decoration:underline;text-underline-offset:5px}#result p{font-size:18px}#tabs{display:flex;flex-wrap:wrap;gap:9px}#tabs button{padding:6px 14px}#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+@media(max-width:760px){header{gap:12px;padding:16px 0}nav{font-size:14px;gap:18px}section{padding:10px 0 32px}#sky{position:relative;width:100%;right:auto;height:245px}article,article p{width:100%}h1{margin:12px 0;font-size:32px}.tiles{grid-template-columns:1fr}.tile,dialog{padding:20px}.pill{padding:9px 15px}footer{gap:6px}}
+
+body{background:#040816;overflow-x:clip}#fog{position:fixed;inset:-5%;z-index:-2;background:linear-gradient(90deg,#030819d6,transparent 72%),url(nebula.webp) center/cover}#space{width:68%;position:absolute;right:-9%;aspect-ratio:1.5;pointer-events:none}#world{width:100%;position:absolute;mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}.moon,.near,.sun{position:absolute;border-radius:100%}.moon,.near{width:7%;aspect-ratio:1;right:19%;top:9%;background:radial-gradient(circle at 75% 65%,#050a19 39%,#4c5864 62%,#ffdcad 72%);box-shadow:-3px -2px 14px #ffdfb641}.near{width:13%;top:76%;right:61%;filter:blur(1px);background:radial-gradient(circle at 68% 66%,#030719 47%,#224063 67%,#afffff 74%);box-shadow:-2px -2px 20px #80dfff36}.sun{width:2%;aspect-ratio:1;left:34%;top:26%;background:white;box-shadow:0 0 20px 10px #ffefbd,0 0 70px 42px #f99f6755}.sun:after{content:"";position:absolute;left:-1000%;width:2100%;height:2px;top:50%;background:linear-gradient(90deg,transparent,#fff4cc,transparent)}
+.tile,.tile+button{background:#101d33a6;backdrop-filter:blur(16px);border-color:#adcbe944}.tile+button{background:#24203ea6}article{width:49%;text-shadow:0 2px 18px #03071c}section{min-height:clamp(515px,66vh,740px)}#motion{font-size:14px;color:#ffda94}#motion:before{content:'✧　'}main{overflow:visible}body{overflow-x:hidden}header{position:relative;z-index:1}article p,.tile p{color:#dce6ee}
+@media(max-width:760px){section{min-height:0}#space{position:relative;width:100%;right:auto;max-width:490px;margin:auto}article{width:100%}nav{gap:14px}#fog{background-position:67% center}main{width:90%}header{gap:8px}nav button,nav a{padding:4px 0}}
+</style><link rel=stylesheet href=secret.css>
+<div id=fog></div><canvas id=stars aria-hidden=true></canvas><main><header><strong><i>✧</i> Allen Mind Lab <small>4.0</small></strong><nav><button onclick="openMode(1)">知識奇遇</button><button onclick="openMode(2)">觀點交會所</button><a href="https://allenmindlab.com/#aml-map">返回 AML</a><button onclick="irrigation.journal()">閱讀足跡</button><button onclick="openPlot()">我的小花園</button><button id=motion></button></nav></header>
+<section><div id=space><button id=rift aria-label="調查紫色引力異常"><span></span></button><div id=whisper role=status></div><div class=sun></div><img id=world src="world.webp" alt=""><i class=moon></i><i class=near></i></div><article><small id=date></small><h1 id=q></h1><p id=lead></p><div class=row><button class="pill primary" onclick="openMode(0)">打開今日之窗</button><button class=pill onclick="openMode(1)">✧　交給曦兒</button></div></article></section>
+<div class=tiles><button class=tile onclick="openMode(1)"><b>↗</b><small>01　/　SERENDIPITY</small><h2>知識奇遇</h2><p>選一種心情，讓曦兒挑一篇你平常不會點開的文章。</p></button><button class=tile onclick="openMode(2)"><b>↗</b><small>02　/　PERSPECTIVES</small><h2>觀點交會所</h2><p>同一個困惑，換三個位置看。你會改變想法嗎？</p></button></div>
+<footer>Building A Meaningful Life.<span>祕密基地 α 07　·　精選 12 篇館藏</span></footer></main>
+<dialog id=box aria-labelledby=title><button id=close aria-label=關閉 onclick="box.close()">×</button><small id=label></small><h3 id=title></h3><div id=tabs></div><div id=result aria-live=polite></div><button id=next class=pill></button></dialog>
+<script>
+const $=id=>document.getElementById(id),ctx=$('stars').getContext('2d')
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),motion=$('motion')
+let live=!reduce.matches,px=0,py=0,x=0,y=0,t=0,lastFrame=0,frameId=0,w,h,points
+function resize(){w=$('stars').width=innerWidth;h=$('stars').height=innerHeight;points=Array.from({length:Math.min(740,w*h/1450)},()=>[Math.random(),Math.random(),Math.random()]);paint()}
+function paint(){
+ctx.clearRect(0,0,w,h)
+for(let [a,b,c] of points){
+let z=(c+t*.000024)%1,k=.44+z*z*1.6,X=w*(.68+(a-.68)*k)+x*z*46,Y=h*(.34+(b-.34)*k)+y*z*36
+ctx.globalAlpha=Math.sin(z*Math.PI)*(.68+.28*Math.sin(t*.001+a*133))
+ctx.fillStyle=a>.75?'#ffe4b4':'#c9edff';ctx.beginPath();ctx.arc(X,Y,.45+1.65*z*z,0,Math.PI*2);ctx.fill()
+}
+function move(el,d,f){el.style.transform='translate3d('+(x*d)+'px,'+(y*d*.67+Math.sin(t/4900)*f)+'px,0)'}
+move($('fog'),5,1);move($('world'),15,6);move(document.querySelector('.sun'),15,6);move(document.querySelector('.moon'),8,-5);move(document.querySelector('.near'),35,11)
+}
+function tick(now){if(!live)return;if(now-lastFrame>=32){t+=Math.min(50,now-lastFrame);lastFrame=now;x+=(px-x)*.085;y+=(py-y)*.085;paint()}frameId=requestAnimationFrame(tick)}
+function update(){cancelAnimationFrame(frameId);motion.textContent=live?'靜止星空':'啟動星空';if(live)frameId=requestAnimationFrame(tick)}
+motion.onclick=()=>{live=!live;update()};reduce.onchange=()=>{live=!reduce.matches;update()}
+onpointermove=e=>{if(e.pointerType==='mouse'){px=1-e.clientX/w*2;py=1-e.clientY/h*2}}
+onresize=resize;resize();update()
+</script>
+<script>
+const books=[
+['PBS','當情緒升高時，為什麼講道理常常沒有用？','pbs-emotion-escalation-deescalation','回想一次你越解釋，對方越著急的經驗。當時，誰比較急著把話說完？'],
+['支持時機','明明是在幫他冷靜，為什麼結果可能完全不同？','pbs-emotional-cycle-intervention-timing','把那句話提早十分鐘說，或晚十分鐘說，對方聽見的意思會一樣嗎？'],
+['環境','為什麼同一份 PBS 計畫，換個地方就不一定有效？','pbs-plan-contextual-fit','想一想，原來的地方有哪些幫助，因為太習慣，連你也沒發現？'],
+['團隊','好策略不是一個老師很厲害，而是整個系統知道怎麼支持','pbs-system-team-support','如果最有經驗的同事明天休假，哪些小細節會跟著消失？'],
+['職能治療','走出治療室以後：專業支持如何延續到真實生活？','pbs-support-transition-real-life','在練習時做得到，回家卻用不上。那個人平常的一天，是怎麼過的？'],
+['AI 與生活','當社交功能都外包給 AI，人類還剩下什麼？','ai-social-outsourcing-moho','如果朋友寄來一封全由 AI 代寫的慰問信，哪一部分仍會讓你感到被關心？'],
+['管理','職能治療師為什麼需要學管理？','ot-management-why-management-matters','一個好點子，從會議室走到服務現場，需要哪些人替它騰出時間？'],
+['策略','好的策略，不是從填 SWOT 開始','ot-management-strategy-swot','如果只能保留一項服務，你會用什麼理由說服團隊留下它？'],
+['證據','凡事問AI的年代，為何還需要學統計？','why-learn-statistics-in-ai-era','一個回答寫得越流暢，你會越想核對哪個數字？'],
+['統計','住在天龍國，人人都是有錢人？','dragon-city-income-statistics','如果房間裡走進一位億萬富翁，大家的平均財富增加了。你呢？'],
+['成長','在長大以前，我們能為 ADHD 青少年守住什麼？','adhd-adolescent-development-support','如果一個孩子每天聽到的都是提醒，他會怎麼介紹自己？'],
+['感覺處理','不是只有專不專心：從感覺處理看成人 ADHD','adult-adhd-sensory-processing','試著數一數，現在你得忽略多少種聲音，才能讀完這一行字？']]
+const scenes=[
+['為什麼越想幫忙，對方卻越想走開？','你跟在他身後說「我只是想幫你」。他停了一下，把門關上了。',[0,11,1]],
+['最厲害的同事休假了，團隊還好嗎？','交班簿上每一欄都填了。到了下午，大家還是忍不住打電話給她。',[3,6,2]],
+['你會把一句想念，交給 AI 寫嗎？','訊息寫得比你平常溫柔。手指停在送出鍵上，你又把那句不太通順的話改了回來。',[5,4,8]],
+['平均分數進步了，誰還在原地？','期末報告裡有一張漂亮的上升曲線。你卻想起最後一排，那個很久沒舉手的孩子。',[9,10,8]],
+['明明學會了，怎麼回家又做不到？','在教室裡，他自己收好了書包。回到家，光是開始就花了半小時。',[4,2,11]],
+['如果只能留下一件事，你會留下什麼？','下個月少了兩名夥伴。會議桌上的工作清單，卻比上個月多了一頁。',[7,6,3]],
+['開會時，誰最先聽見冷氣聲？','有人把椅子往門邊挪了三次。散會後你才知道，天花板的出風口一直在響。',[11,2,6]],
+['當他說「等一下」，你等了多久？','你答應了。五秒後，你又把同一個問題問了一次。',[1,0,4]],
+['誰替那個好點子排了班？','大家都贊成把晚餐後的散步加進服務計畫。翻開班表，卻找不到一個能陪他出門的人。',[6,3,7]],
+['那個漂亮的百分比，分母是誰？','AI 寫出九成滿意。你往下翻，才發現離開課程的人都沒收到問卷。',[8,9,5]],
+['如果今天只能稱讚他一件事呢？','聯絡簿寫滿了忘帶的東西。放學前，他卻記得幫請假的同學多拿一份講義。',[10,4,3]],
+['一張椅子能改變多少事？','換到靠牆的位子後，他終於願意坐下吃完一頓飯。那份支持計畫，一個字也沒改。',[2,11,1]],
+['你打算什麼時候再談剛才的事？','爭執停了，兩個人都不說話。桌上那杯水，還在他手裡晃。',[0,1,11]],
+['全組都知道的事，新人怎麼會知道？','帶了三年的同事說，出門前記得讓他自己挑帽子。你找遍交班紀錄，沒有這一行。',[3,2,6]],
+['一段完美的道歉，少了什麼？','你請 AI 把道歉信改了三次。最後，朋友只問了一句：「那天你為什麼沒來？」',[5,0,1]],
+['住在同一座城，就是同一種生活嗎？','兩個同學的通勤時間平均四十分鐘。一個住校門口，另一個每天轉兩班車。',[9,4,11]],
+['練了三個月，誰最先發現改變？','評估表上的分數沒動。媽媽卻說，這星期終於能一起去市場買菜了。',[4,8,2]],
+['哪個機會值得說聲謝謝，再婉拒？','新的合作邀請來了。你看著行事曆，想起已經延期兩次的承諾。',[7,6,3]],
+['一趟回家的路，需要多少安靜？','聚餐散場後，她戴起耳機。你問她聽什麼，她笑著說，什麼都沒播。',[11,10,4]],
+['同一句玩笑，今天還好笑嗎？','平常聽到這句話他會笑。今天他把外套拉高，往窗邊又挪了一點。',[1,11,0]],
+['專業工作從哪一分鐘開始？','活動九點開始。八點半，有人在借場地、喬車次，還有人在確認輪椅能不能進電梯。',[6,4,3]],
+['兩個答案都附了數字，你先信哪個？','同一份調查，兩個 AI 各自選了不同的比較基準。標題恰好相反。',[8,5,9]],
+['他說「我不會」，是從哪一天開始的？','小時候他總說「我來試試」。升上國中，老師還沒念完題目，他就先把筆放下了。',[10,2,0]],
+['一套成功的做法，搬得走嗎？','同一張行程表，在家人人都會用。到了新教室，卻一直掛在他看不到的地方。',[2,4,3]],
+['有些話可以等到明天嗎？','夜裡十一點，你打好一大段解釋。按下傳送之前，先讀了一次自己開頭的語氣。',[0,5,1]],
+['如果換一個人帶，還做得到嗎？','今天由新同事接班。你站在門外，忽然不知道該不該走進去幫忙。',[3,6,10]],
+['生日提醒響了，你最先想起什麼？','手機替你寫好了一句生日快樂。你想起那年兩人一起在雨裡等錯公車的事。',[5,4,10]],
+['數字相同的兩個班，需要一樣的幫助嗎？','兩班平均都考七十分。一班分數集中，另一班有一半的人跟不上。',[9,8,6]],
+['自己做早餐，從哪一步算起？','他先選了想吃的口味，請人幫忙開罐，再自己把果醬抹上去。這一餐，他做了多少決定？',[4,10,2]],
+['當每件事都是優先，明早先做哪一件？','會議結束，白板上有七個紅色星號。有人終於問：「那誰可以先把手上的事停下來？」',[7,3,6]]
+]
+;[scenes[5],scenes[29]]=[scenes[29],scenes[5]]
+const day=()=>Math.floor((Date.now()+28800000)/86400000),box=$('box')
+let today,scene,mode,used=[],last=-1
+function daily(){today=day();let s=scenes[(today+18)%scenes.length];$('date').textContent='每日一扇窗　 /　'+new Date(today*86400000).toISOString().slice(5,10).replace('-',' . ');$('q').textContent=s[0];$('lead').textContent=s[1]}daily();setInterval(()=>{if(day()!=today)daily()},30000)
+function tabs(labels,fn){$('tabs').replaceChildren();labels.forEach((x,i)=>{let b=document.createElement('button');b.className='pill';b.textContent=x;b.onclick=()=>{for(let el of $('tabs').children)el.setAttribute('aria-pressed',el===b);fn(i)};$('tabs').append(b)});$('tabs').firstChild.click()}
+function read(i,prefix=''){let [field,name,path,idea]=books[i];$('result').innerHTML='<small>'+prefix+field+'</small><p>'+idea+'</p><a target="_blank" rel="noopener" href="https://allenmindlab.com/articles/'+path+'.html">讀原文｜'+name+' ↗</a>';irrigation.attach($('result').querySelector('a'),i)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day()!=today)daily()})
+function openMode(m,n=(today+18)%scenes.length){mode=m;scene=n;let s=scenes[n],next=$('next');$('label').textContent=['每日一扇窗','曦兒的知識奇遇','觀點交會所　'+String(n+1).padStart(2,'0')+' / '+scenes.length][m];$('title').textContent=m===1?'今天，想帶著什麼心情閱讀？':s[0];next.textContent=['換三個角度看','再遇見一篇','換一道問題'][m]
+if(m===1){let lists=[books.map((_,i)=>i),[1,4,5,10,11],[7,8,9,2],[0,3,6,10]],pick=k=>{let a=lists[k],pool=a.filter(i=>!used.includes(i));if(!pool.length){used=used.filter(i=>!a.includes(i));pool=a.filter(i=>i!==last)}last=pool[Math.floor(Math.random()*pool.length)];used.push(last);read(last,'曦兒選讀　·　');next.onclick=()=>pick(k)};tabs(['隨意逛逛','想喘口氣','挑戰直覺','想懂別人'],pick)}
+else if(!m){$('tabs').replaceChildren();read(s[2][0],'先想一想　·　');next.onclick=()=>openMode(2,n)}
+else{tabs(s[2].map(i=>books[i][0]),k=>{read(s[2][k]);$('result').insertAdjacentHTML('afterbegin','<div>'+s[1]+'</div><br>')});next.onclick=()=>openMode(2,(n+1)%scenes.length)}
+if(!box.open)box.showModal();box.scrollTop=0}
+</script><link rel=stylesheet href="garden.css"><script src=irrigation.js></script><script src=garden.js></script><script src=secret.js></script></html>
