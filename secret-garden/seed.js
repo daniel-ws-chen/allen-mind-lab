@@ -1,6 +1,7 @@
 import {evolution,fronds} from './evolution.js';
 import {loadCatalog} from './catalog.js';
-const key='amlGardenSeedV1';
+import {read,key} from './record.js';
+export {read};
 const get=id=>document.getElementById(id);
 const portrait=get('portrait'), status=get('seed-status');
 const tones=['琥珀','青玉','冰藍','紫晶','玫瑰'];
@@ -68,16 +69,6 @@ function draw(seed) {
   const traits=born?[tones[tone]+'色',width<100?'細長水滴':'圓潤水滴',strands+' 道光脈'].join(' · '):'';
   get('traits').textContent=traits;
   portrait.setAttribute('aria-label',traits||'一束微光，等待星種誕生');
-}
-
-export function read() {
-  const raw=localStorage.getItem(key);
-  if (raw===null) return null;
-  const seed=JSON.parse(raw);
-  if (!seed || typeof seed.id!=='string' || !/^[0-9a-f]{32}$/.test(seed.id) ||
-      typeof seed.name!=='string' || !Number.isSafeInteger(seed.bornAt) ||
-      seed.bornAt<0 || seed.bornAt>8640000000000000) throw Error('Invalid seed');
-  return seed;
 }
 
 function refresh() {

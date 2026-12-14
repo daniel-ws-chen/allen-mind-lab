@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>星種培育艙 · Allen Mind Lab</title>
+<link rel="stylesheet" href="lab.css">
+</head><body>
+<main>
+<img id="cabin" src="cabin.png" alt="">
+<canvas id="room" role="img" aria-label="星際培育艙裡，星種的根系在玻璃容器內發光"></canvas>
+<header><a href="/secret-garden/#seed" aria-label="返回星種室" class="brand"><svg viewBox="0 0 48 48"><path d="M24 44Q-1 40 4 16Q24 20 24 44Q44 40 44 16Q24 20 24 44M24 36Q7 21 24 3Q41 21 24 36ZM24 42V16"/></svg><div>← 星種室<small>AML · STARSEED</small></div></a>
+<button id="pause" title="暫停動態" aria-label="暫停動態">Ⅱ</button>
+<button id="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>祝福小卡</button></header>
+<section class="name"><span>✦</span><h1>星種</h1><small id="phase"></small></section>
+<div class="care" aria-label="培育互動">
+<button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 4.8 11 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 11 14 6 12 2ZM8 15q0 3 3 4"/></svg>澆水</button>
+<button><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1Q19 5 23 6Q19 6 19 10Q18 6 15 6Q19 5 19 1Z"/></svg>滋養</button>
+<button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>日照</button></div>
+<output id="status" class="sr"></output>
+</main>
+<footer>ALLEN MIND LAB　 ·　 4.0 <a href="/secret-garden/#stars">星光觀測站 →</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="關閉">×</button><div class="editor">
+<canvas width="1800" height="2400" id="card" aria-label="星種花語祝福卡預覽"></canvas>
+<div><small>AML　/　FIRST BLOOM</small><h2 id="title">初綻祝福小卡</h2>
+<p id="meaning"></p>
+<label>收件者（選填）<input id="to" maxlength="16" placeholder="想送給誰？"></label>
+<label>想說的話<textarea id="note" rows="3" maxlength="60" placeholder="寫下此刻的心意"></textarea></label>
+<label>署名（選填）<input id="from" maxlength="16" placeholder="你的名字"></label>
+<p id="hint" role="status"></p><div class="actions"><button id="save">下載 PNG</button><button id="share">分享</button></div>
+</div></div></dialog>
+<script type="module" src="lab.js"></script></body></html>
