@@ -61,3 +61,30 @@ h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:
 #notes .journal-guide summary:focus-visible{outline:2px solid #ffe3ac;outline-offset:4px}
 #notes .journal-guide p{color:#d0dfe4;margin:12px 0 0}
 #notes .journal-guide strong{color:#a9dcc8}
+
+/* Compact field guide: sticky close control, botanical stages and actual knowledge colors. */
+#notes .journal-heading{position:sticky;top:-36px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-36px -36px 16px;padding:22px 36px 15px;background:#102735;border-bottom:1px solid #c8a56550;border-radius:25px 25px 0 0}
+#notes .journal-heading h2{padding:0;margin:4px 0 0;font-size:clamp(19px,4.5vw,27px)}
+#notes .journal-heading form{float:none;flex:none;margin:0}
+#notes .journal-heading button{width:44px;font-size:23px}
+#notes #journey-stage.journey-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:10px 0;padding:10px 6px}
+#notes .journey-steps li{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 2px;color:#a9bbc5;line-height:1.5;border-radius:8px}
+#notes .journey-steps li svg{width:44px;height:44px;max-width:100%;color:inherit;stroke-width:1.5}
+#notes .journey-steps li span{font-size:14px}
+#notes .journey-steps li small{font-size:11px;letter-spacing:0;color:inherit}
+#notes .journey-steps .journey-current{color:#bcece4;background:#183b39;box-shadow:inset 0 0 0 1px #9ddbc267}
+#notes .journey-steps .journey-past{color:#e7c78b}
+#notes .journey-steps .journey-future svg{opacity:.62}
+#notes #knowledge-spectrum{padding:12px 14px;border:1px solid #9ccabb35;border-radius:12px;background:#102735;margin:16px 0}
+#notes #knowledge-spectrum h3{margin:0 0 10px;color:#bcece4}
+#notes .spectrum-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0}
+#notes .spectrum-list li{display:flex;gap:7px;align-items:center;background:#071722;border:1px solid #ffffff20;padding:6px 10px;border-radius:18px;font-size:13px;color:#e0e8eb}
+#notes .spectrum-dot{width:10px;height:10px;border-radius:50%;flex:none}
+#notes .spectrum-note{font-size:13px;color:#d6c4a6;margin:10px 0 0}
+.care .care-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+.care .care-label small{font-size:10px;letter-spacing:.08em;color:inherit}
+.care button:nth-child(1){color:#9adcf1}
+.care button:nth-child(2),.care button:nth-child(2) svg{color:#c7abe9}
+.care button:nth-child(3),.care button:nth-child(3) svg{color:#f0ce8a}
+@media(max-width:760px),(max-aspect-ratio:1/1),(max-height:610px){#notes .journal-heading{top:-18px;margin:-18px -18px 12px;padding:14px 18px 12px}}
+@media(max-width:480px){#notes .journey-steps li svg{width:36px;height:36px}#notes .journey-steps li span{font-size:12px}.care .care-label small{font-size:10px}}
