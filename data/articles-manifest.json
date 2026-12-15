@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-15",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 118,
+    "total": 119,
     "ot": 40,
     "mind": 18,
     "pbs": 30,
-    "education": 28,
-    "management": 52,
-    "ai": 31,
+    "education": 29,
+    "management": 53,
+    "ai": 32,
     "notes": 19,
     "captains-log": 1
   },
@@ -104,7 +104,10 @@
       ]
     },
     "captains-log": {
-      "related": ["knowledge-garden-without-walls", "ai-learning-accessibility-journey"],
+      "related": [
+        "knowledge-garden-without-walls",
+        "ai-learning-accessibility-journey"
+      ],
       "title": "AML 航行日誌（Captain's Log）",
       "description": "記錄花園航艦的成長軌跡、重要發現、知識交流與航行里程碑。",
       "items": [
@@ -113,6 +116,52 @@
     }
   },
   "articles": [
+    {
+      "slug": "ai-production-demand-restructuring",
+      "title": "人人皆大師，誰還是顧客？",
+      "summary": "當 AI 降低生產成本，消費者也逐漸具備自產自用的能力，既有市場交易與企業獲利模式可能面臨重構。本文從管理經濟學角度，探討生產過剩、自主學習、經濟利益分配及未來產業的人力需求。",
+      "date": "2026-12-15",
+      "domains": [
+        "management",
+        "ai",
+        "education"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [
+        "ai",
+        "education"
+      ],
+      "tag": "Management & Leadership",
+      "cardMeta": "2026.12.15 · Management & Leadership × AI × Practice × Education",
+      "keywords": [
+        "第119篇",
+        "AI 經濟",
+        "管理經濟學",
+        "生產過剩",
+        "需求重構",
+        "交易成本",
+        "自主學習",
+        "產業轉型",
+        "自製或外購"
+      ],
+      "articlePath": "/articles/ai-production-demand-restructuring.html",
+      "order": -119,
+      "canonical": "https://allenmindlab.com/articles/ai-production-demand-restructuring",
+      "hero": "/images/articles/ai-production-demand-restructuring.webp",
+      "ogImage": "/images/articles/ai-production-demand-restructuring.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當知識花園開始被世界看見",
+          "href": "/articles/captains-log-001.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
     {
       "slug": "captains-log-001",
       "title": "當知識花園開始被世界看見",
@@ -150,6 +199,11 @@
           "kind": "previous",
           "label": "上一篇 ← 當社交功能都外包給 AI，人類還剩下什麼？",
           "href": "/articles/ai-social-outsourcing-moho.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 人人皆大師，誰還是顧客？",
+          "href": "/articles/ai-production-demand-restructuring.html"
         }
       ],
       "readingPaths": []
