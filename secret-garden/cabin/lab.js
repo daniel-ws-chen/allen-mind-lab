@@ -55,7 +55,7 @@ function scene(){
   if(u===1){
    flight=null;$('letter').disabled=false;bless()
    const journeyCard=$('journey-card')
-   if(journeyCard&&mature())journeyCard.textContent='✦ 寄一縷星光｜已初綻，可於培育艙開啟祝福小卡。'
+   if(journeyCard&&mature())journeyCard.textContent='已初綻，可於培育艙開啟祝福小卡。'
    if(mature())$('meaning').textContent=meaning
    if(dialog.open)updateCard()
   }
@@ -223,7 +223,7 @@ function refresh(action){
   journey.id='life-journey'
   journey.setAttribute('aria-labelledby','journey-title')
   journey.style.cssText='border-top:1px solid #c8a56555;margin-top:20px;padding-top:14px'
-  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><p id="journey-stage" style="color:#bcece4;line-height:2"></p><p id="journey-next"></p><p id="journey-card"></p><p>◇ 轉緣之禮｜規劃中：初綻後滿 7 天，可重新結緣。</p><p>◇ 續緣之禮｜規劃中：初綻後滿 14 天，可迎接第二株星種。</p><p style="color:#d6c4a6">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
+  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><p id="journey-stage" style="color:#bcece4;line-height:2"></p><p id="journey-next"></p><div class="milestone-list"><div class="milestone bloom"><strong>✦ 寄一縷星光</strong><p id="journey-card"></p></div><div class="milestone renewal"><strong>◇ 轉緣之禮 <small>規劃中</small></strong><p>初綻後滿 7 天，可重新結緣。</p></div><div class="milestone addition"><strong>◇ 續緣之禮 <small>規劃中</small></strong><p>初綻後滿 14 天，可迎接第二株星種。</p></div></div><p class="journal-blessing">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
   const identity=document.createElement('section')
   identity.style.cssText='border:1px solid #c8a56555;border-radius:14px;padding:12px 16px;background:#102735;margin:18px 0'
   identity.innerHTML='<small>✧ 結緣紀念</small><p id="seed-days" style="font-size:22px;color:#ecd4a7;margin:6px 0"></p><p id="seed-birthday" style="margin:4px 0"></p><p id="seed-story" style="color:#bcece4;margin:8px 0"></p>'
@@ -234,7 +234,7 @@ function refresh(action){
   identity.before(greeting)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
-  const privacy=document.createElement('p');privacy.style.color='#d6c4a6';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
+  const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
   $('events').after(journey)
   journey.after(privacy)
  }
@@ -243,7 +243,7 @@ function refresh(action){
  $('seed-story').textContent=traits.tone+'星種｜'+['溫暖與希望 · 凝聚晨光而生，將微小的暖意慢慢化為生命的光芒。','生機與韌性 · 誕生於寧靜的綠意之中，在日常陪伴裡舒展生命。','沉靜與自在 · 承載星海的清澈，在自己的節奏中緩緩生長。','探索與智慧 · 來自幽深的星空，將未知與好奇孕育成獨特的花朵。','溫柔與祝福 · 由細碎的柔光凝聚而成，等待一段溫暖的陪伴。'][tone]
  $('journey-next').textContent='下一份期待：'+['等待新葉舒展，迎接萌芽。','靜候枝頭孕育第一顆花苞。','等待第一朵花綻放，揭曉花語。','欣賞初綻後持續演化的花語與生命樣貌。'][stage]
  $('journey-stage').textContent=stages.map((name,i)=>i===stage?'【'+name+' · 目前】':i<stage?'✓ '+name:name).join(' → ')
- $('journey-card').textContent=mature()&&flight===null?'✦ 寄一縷星光｜已初綻，可於培育艙開啟祝福小卡。':'◇ 寄一縷星光｜首次綻放後，解鎖花語及祝福小卡。'
+ $('journey-card').textContent=mature()&&flight===null?'已初綻，可於培育艙開啟祝福小卡。':'首次綻放後，解鎖花語及祝福小卡。'
 
  $('meaning').textContent=mature()?meaning:'花語會在星種自然初綻時揭曉。'
  if(dialog.open)updateCard()
