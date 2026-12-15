@@ -2,7 +2,7 @@
 const prefix="/api/starlight-lounge/";
 const planets=["earth","mars","moon","other"], colors=["gold","purple","green","pink","blue"];
 const reply=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
-export async function handleLounge(request,env,url){
+export async function handleLounge(request,env,url,ctx){
  const route=url.pathname.slice(prefix.length);
  if(route!=="notes")return reply({error:"not_found"},404);
  if(!["GET","POST"].includes(request.method))return reply({error:"method"},405);
@@ -32,6 +32,11 @@ export async function handleLounge(request,env,url){
  if(!msg||[...msg].length>100||!colors.includes(body.color)||(planet!==null&&!planets.includes(planet)))return reply({error:"invalid_request"},400);
  const result=await db.prepare("INSERT INTO lounge_notes(id,nickname,message,color,planet,created_at,status) SELECT ?,?,?,?,?,?,'pending' WHERE (SELECT COUNT(*) FROM lounge_notes WHERE created_at>=?)<100 AND (SELECT COUNT(*) FROM lounge_notes WHERE status='pending')<300").bind(id,name,msg,body.color,planet,now,day).run();
  if(!result.meta?.changes)return reply({error:"capacity"},429);
+ // Notifications are optional and cannot change the success of the stored note.
+ if (env.LOUNGE_MAIL && env.LOUNGE_NOTIFY_FROM && env.LOUNGE_NOTIFY_TO && ctx?.waitUntil) {
+  const send = Promise.resolve().then(()=>env.LOUNGE_MAIL.send({from:env.LOUNGE_NOTIFY_FROM,to:env.LOUNGE_NOTIFY_TO,subject:"【AML 星空會客廳】有新留言待審核",text:"有一張新便利貼等待審核。請使用艦長專屬審核室登入查看：https://allenmindlab.com/api/starlight-lounge/admin/"})).catch(()=>console.warn("lounge_notification_failed"));
+  try { ctx.waitUntil(send); } catch { /* notification is non-critical */ }
+ }
  return reply({status:"pending"},201);
  }catch{return reply({error:"not_ready"},503)}
 }
