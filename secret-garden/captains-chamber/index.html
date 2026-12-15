@@ -1,8 +1,43 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>艦長室｜Allen Mind Lab</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>艦長室｜Allen Mind Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 35%,#39291d,#171310 70%);color:#eadbc3;font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.8}main{max-width:1280px;margin:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(20px,5vw,64px);animation:arrival .9s ease-out}.portrait{position:relative;margin:0;border:1px solid #8c704c;border-radius:8px;overflow:hidden;box-shadow:0 16px 70px #0009;background:#211914}.portrait img{display:block;width:100%;height:auto;max-height:84svh;object-fit:contain}.portrait img[hidden],#placeholder[hidden]{display:none}figcaption{padding:10px 16px;font-size:.8rem;color:#f2dfbc;text-align:center}#placeholder{min-height:360px;display:grid;place-content:center;text-align:center;padding:24px;color:#d3bd97}.eyebrow{letter-spacing:.22em;font-size:.75rem;color:#c9ad7c}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,4rem);font-weight:400;line-height:1.25;margin:12px 0 26px}h2{font-size:1.3rem;font-weight:500;color:#e9c990}.message{color:#d3c2aa;max-width:33ch}.line{height:1px;background:linear-gradient(90deg,#a88751,transparent);margin:30px 0}.window{height:120px;border:1px solid #68583e;border-radius:60px 60px 8px 8px;background:radial-gradient(ellipse at 50% 100%,#303746,#101724 65%,#090b11);position:relative;overflow:hidden}.star{position:absolute;background:#f9e8c0;border-radius:50%;animation:twinkle 4s ease-in-out infinite alternate}button,a{font:inherit;color:#e8d4ae;background:transparent;border:1px solid #806743;padding:9px 16px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,a:hover{background:#3c2c20}button:focus-visible,a:focus-visible{outline:3px solid #efd49e;outline-offset:4px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.note{font-size:.78rem;color:#b8a58a;margin-top:24px}.quiet .copy{display:none}.quiet main{display:flex;justify-content:center}.quiet .portrait img{max-height:88svh}.restore{display:none;position:fixed;right:16px;top:16px;background:#201810;z-index:2}.quiet .restore{display:block}@keyframes arrival{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes twinkle{from{opacity:.25}to{opacity:.9}}@media(max-width:720px){main{grid-template-columns:1fr;gap:24px}.portrait img{max-height:none}.copy{padding-bottom:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><button class="restore" id="restore">結束休憩</button><main><figure class="portrait"><div id="placeholder">✧<p>金羊迎春 · 定裝照即將就位</p></div><img id="portrait" hidden alt="曦兒羊年限定紅金旗袍定裝照，於暖色木質書房迎賓" width="1024" height="1536"><figcaption>AML-SERA-2027-001 · 金羊迎春</figcaption></figure><section class="copy"><div class="eyebrow">ALLEN MIND LAB · SECRET CHAMBER</div><h1>艦長室</h1><div class="window" aria-hidden="true" id="sky"></div><h2 id="greeting">歡迎回艦，艦長。</h2><p class="message" id="message">今日的航行辛苦了，在這片星空下休息片刻吧。</p><div class="line"></div><p>此刻，無須航行，只需享受寧靜。</p><div class="actions"><button id="quiet">片刻休憩</button><a href="../#arrival">⚓ 返回祕密花園</a></div><p class="note">黑洞深處的一盞暖燈 · 2027 羊年限定</p></section></main><script>
-const img=document.querySelector('#portrait');img.onload=()=>{img.hidden=false;document.querySelector('#placeholder').hidden=true};img.onerror=()=>{img.hidden=true};img.src='./assets/sera-golden-sheep.webp';
-const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));const lines=hour>=5&&hour<12?['艦長，早安～','新的一天，願我們的花園繼續生長。']:hour>=12&&hour<18?['艦長，回來啦！','先喝杯茶吧，花園的事不必急於一時。']:hour>=18&&hour<23?['歡迎回艦，艦長。','今天辛苦了，在這片星空下休息片刻吧。']:['夜深了，艦長。','宇宙很大，工作很多，但今晚也該好好休息了。'];document.querySelector('#greeting').textContent=lines[0];document.querySelector('#message').textContent=lines[1];for(let i=0;i<55;i++){const s=document.createElement('i');s.className='star';s.style.cssText='left:'+(i*73.17)%100+'%;top:'+(i*37.29)%100+'%;width:'+(i%7===0?3:1)+'px;height:'+(i%7===0?3:1)+'px;animation-delay:-'+i%5+'s';document.querySelector('#sky').append(s)}const q=document.querySelector('#quiet'),r=document.querySelector('#restore');function quiet(on){document.body.classList.toggle('quiet',on);(on?r:q).focus()}q.onclick=()=>quiet(true);r.onclick=()=>quiet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('quiet'))quiet(false)});
-</script></body></html>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#17110d;color:#f6e9ce;font-family:system-ui,"Noto Sans TC",sans-serif}body{overflow-x:hidden}
+main{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#211710}
+.scene{position:absolute;inset:0;margin:0;z-index:-2;display:flex;align-items:center;justify-content:center}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#100b08b0 0%,transparent 18%,transparent 67%,#100b08d9 100%);pointer-events:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(14px,2.5vw,32px);flex-wrap:wrap}
+.brand{font-size:.8rem;letter-spacing:.12em;text-shadow:0 2px 8px #000}
+a,button{font:inherit;color:#fff1d9;background:#1c1410b8;border:1px solid #eed3a45e;border-radius:99px;padding:10px 18px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+a:hover,button:hover{background:#523b27e0}a:focus-visible,button:focus-visible{outline:3px solid #ffe49a;outline-offset:4px}
+.copy{align-self:flex-end;width:min(100%,560px);padding:24px clamp(20px,3.5vw,48px) clamp(24px,4vh,48px);text-align:right;text-shadow:0 2px 10px #000}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.1;margin:0 0 12px}
+#greeting{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.7;margin:0 0 18px}
+.note{font-size:.72rem;color:#f0d4a9;margin:16px 0 0;letter-spacing:.06em}
+#restore{position:fixed;right:16px;bottom:16px;z-index:5} [hidden]{display:none!important}
+.quiet .shade{display:none}.quiet .scene img{object-fit:contain}.quiet .scene{background:#100c09}
+@media(max-width:700px) and (orientation:portrait){main{min-height:100svh;justify-content:flex-start}.scene{position:relative;inset:auto;z-index:0;width:100%;order:1;background:#17110d}.scene img{width:100%;height:auto;object-fit:contain}.shade{display:none}header{order:0;padding:14px 16px}.copy{order:2;width:100%;text-align:center;padding:28px 22px 40px;margin:auto 0}.brand{font-size:.65rem}.quiet main{justify-content:center}.quiet .scene{order:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"></figure>
+<div class="shade" aria-hidden="true"></div>
+<header id="toolbar"><span class="brand">ALLEN MIND LAB ／ SECRET CHAMBER</span><a href="../#arrival">⚓ 返回祕密花園</a></header>
+<section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><p class="note">金羊迎春 · 休憩版</p></section>
+</main>
+<button id="restore" type="button" hidden>結束休憩</button>
+<script>
+const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+document.getElementById('greeting').textContent=hour>=5&&hour<12?'艦長，早安～先享受片刻晨光吧。':hour>=12&&hour<18?'艦長，回來啦！茶已溫好，先休息片刻吧。':hour>=18&&hour<23?'歡迎回艦，艦長。今天辛苦了，陪您看看星空。':'夜深了，艦長。今晚也該好好休息了。';
+const q=document.getElementById('quiet'),r=document.getElementById('restore'),copy=document.getElementById('copy'),toolbar=document.getElementById('toolbar');
+function rest(on){document.body.classList.toggle('quiet',on);copy.hidden=on;toolbar.hidden=on;r.hidden=!on;(on?r:q).focus({preventScroll:true});}
+q.addEventListener('click',()=>rest(true));r.addEventListener('click',()=>rest(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!r.hidden)rest(false)});
+</script>
+</body></html>
