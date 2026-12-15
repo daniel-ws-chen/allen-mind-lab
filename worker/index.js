@@ -1,10 +1,12 @@
 import { handleInterviewLab } from "./interview-lab.js";
 import { handleLounge } from "./lounge.js";
+import { handleLoungeAdmin } from "./lounge-admin.js";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/starlight-lounge/')) return handleLounge(request, env, url);
+    if (url.pathname === '/api/starlight-lounge/admin' || url.pathname.startsWith('/api/starlight-lounge/admin/')) return handleLoungeAdmin(request, env, url);
+    if (url.pathname.startsWith('/api/starlight-lounge/')) return handleLounge(request, env, url, ctx);
 
     // --------------------------------------------------
     // Sera.Phina Mental Health OT Interview Lab API
