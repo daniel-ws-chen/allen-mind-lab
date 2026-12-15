@@ -1,8 +1,10 @@
 import { handleInterviewLab } from "./interview-lab.js";
+import { handleLounge } from "./lounge.js";
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/starlight-lounge/')) return handleLounge(request, env, url);
 
     // --------------------------------------------------
     // Sera.Phina Mental Health OT Interview Lab API
