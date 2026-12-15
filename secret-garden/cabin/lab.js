@@ -207,7 +207,7 @@ $('letter').onclick=()=>{
 function updateCard(){
  drawCard()
  for(const id of ['save','share','mail','fb'])$(id).disabled=!mature()
- $('hint').textContent=mature()?'1800 × 2400 PNG · 留言只在此裝置處理':'星種自然初綻後即可匯出與分享。'
+ $('hint').textContent=mature()?'1800 × 2400 PNG · 留言只在此裝置處理':`🔒 祝福小卡尚未解鎖（目前：${stages[stage]}）。每一朵花都有自己的時節。當星種首次綻放，專屬花語與下載、分享功能將同步解鎖。現在可以先預覽小卡，慢慢陪伴它長大。`
 }
 $('cabin').addEventListener('load',drawCard)
 dialog.oninput=drawCard
