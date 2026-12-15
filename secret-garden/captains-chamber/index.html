@@ -23,21 +23,56 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 .quiet .shade{display:none}.quiet .scene img{object-fit:contain}.quiet .scene{background:#100c09}
 @media(max-width:700px) and (orientation:portrait){main{min-height:100svh;justify-content:flex-start}.scene{position:relative;inset:auto;z-index:0;width:100%;order:1;background:#17110d}.scene img{width:100%;height:auto;object-fit:contain}.shade{display:none}header{order:0;padding:14px 16px}.copy{order:2;width:100%;text-align:center;padding:28px 22px 40px;margin:auto 0}.brand{font-size:.65rem}.quiet main{justify-content:center}.quiet .scene{order:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Hidden tassel hotspot follows the actual image crop. */
+#spa-entry{position:absolute;z-index:1;min-height:0;min-width:0;padding:0;border:0;background:transparent;backdrop-filter:none;border-radius:8px;transform:translate(-50%,-50%);touch-action:manipulation}
+#spa-entry:hover{background:transparent}#spa-entry:focus-visible{outline:2px solid #ffe49a}
+#spa-exit{position:fixed;right:16px;bottom:16px;z-index:6}
+#spa-status{position:fixed;bottom:72px;right:16px;z-index:7;background:#211710;padding:8px 14px;border-radius:8px}
+.spa .scene{background:#100c09}.spa .scene img{object-fit:contain}.spa .shade{display:none}
+.spa main{justify-content:center}
+@media(max-width:700px) and (orientation:portrait){.spa .scene{order:0}}
 </style>
 </head>
 <body>
 <main>
-<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"></figure>
+<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="開啟星空泡泡浴" title="星空泡泡浴"></button></figure>
 <div class="shade" aria-hidden="true"></div>
 <header id="toolbar"><span class="brand">ALLEN MIND LAB ／ SECRET CHAMBER</span><a href="../#arrival">⚓ 返回祕密花園</a></header>
 <section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><p class="note">金羊迎春 · 休憩版</p></section>
 </main>
 <button id="restore" type="button" hidden>結束休憩</button>
+<button id="spa-exit" type="button" hidden>返回艦長室</button>
+<p id="spa-status" role="status" hidden></p>
 <script>
 const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
 document.getElementById('greeting').textContent=hour>=5&&hour<12?'艦長，早安～先享受片刻晨光吧。':hour>=12&&hour<18?'艦長，回來啦！茶已溫好，先休息片刻吧。':hour>=18&&hour<23?'歡迎回艦，艦長。今天辛苦了，陪您看看星空。':'夜深了，艦長。今晚也該好好休息了。';
 const q=document.getElementById('quiet'),r=document.getElementById('restore'),copy=document.getElementById('copy'),toolbar=document.getElementById('toolbar');
 function rest(on){document.body.classList.toggle('quiet',on);copy.hidden=on;toolbar.hidden=on;r.hidden=!on;(on?r:q).focus({preventScroll:true});}
 q.addEventListener('click',()=>rest(true));r.addEventListener('click',()=>rest(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!r.hidden)rest(false)});
+const portrait=document.getElementById('portrait'), entry=document.getElementById('spa-entry'), exit=document.getElementById('spa-exit'), status=document.getElementById('spa-status');
+const loungeSrc=portrait.getAttribute('src'), loungeAlt=portrait.alt, spaSrc='./assets/sera-starlight-spa.webp';
+let spa=false, previousQuiet=false, loading=false;
+function alignTassel(){
+  if(spa)return;
+  const w=portrait.clientWidth,h=portrait.clientHeight;
+  if(!w||!h)return;
+  const fit=getComputedStyle(portrait).objectFit;
+  const scale=fit==='cover'?Math.max(w/1672,h/941):Math.min(w/1672,h/941);
+  const iw=1672*scale,ih=941*scale;
+  entry.style.left=(portrait.offsetLeft+(w-iw)/2+iw*.494)+'px';
+  entry.style.top=(portrait.offsetTop+(h-ih)/2+ih*.694)+'px';
+  entry.style.width=Math.max(44,iw*.052)+'px';
+  entry.style.height=Math.max(44,ih*.14)+'px';
+}
+new ResizeObserver(alignTassel).observe(portrait);portrait.addEventListener('load',alignTassel);window.addEventListener('resize',alignTassel);q.addEventListener('click',()=>requestAnimationFrame(alignTassel));r.addEventListener('click',()=>requestAnimationFrame(alignTassel));alignTassel();
+entry.addEventListener('click',()=>{
+ if(spa||loading)return;loading=true;entry.disabled=true;status.hidden=true;
+ const img=new Image();
+ img.onload=()=>{loading=false;entry.disabled=false;previousQuiet=document.body.classList.contains('quiet');spa=true;document.body.classList.add('spa','quiet');toolbar.hidden=true;copy.hidden=true;r.hidden=true;entry.hidden=true;portrait.width=1685;portrait.height=933;portrait.alt='星空泡泡浴，暖金浴缸、玫瑰花瓣與窗外星空';portrait.src=spaSrc;exit.hidden=false;exit.focus({preventScroll:true});};
+ img.onerror=()=>{loading=false;entry.disabled=false;status.textContent='星空泡泡浴尚未開放，請稍後再試。';status.hidden=false;};
+ img.src=spaSrc;
+});
+function leaveSpa(){if(!spa)return;spa=false;document.body.classList.remove('spa');portrait.width=1672;portrait.height=941;portrait.alt=loungeAlt;portrait.src=loungeSrc;exit.hidden=true;entry.hidden=false;rest(previousQuiet);requestAnimationFrame(()=>{alignTassel();entry.focus({preventScroll:true});});}
+exit.addEventListener('click',leaveSpa);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&spa)leaveSpa();});
 </script>
 </body></html>
