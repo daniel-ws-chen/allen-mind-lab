@@ -9,16 +9,15 @@
 <button id="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>寄一縷星光</button></header>
 <section class="name"><span>✦</span><h1>星種</h1><small id="phase"></small></section>
 <div class="care" aria-label="培育互動">
-<button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 4.8 11 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 11 14 6 12 2ZM8 15q0 3 3 4"/></svg>澆水</button>
-<button><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1Q19 5 23 6Q19 6 19 10Q18 6 15 6Q19 5 19 1Z"/></svg>滋養</button>
-<button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>日照</button></div>
+<button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 4.8 11 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 11 14 6 12 2ZM8 15q0 3 3 4"/></svg><span class="care-label">澆水<small>星泉</small></span></button>
+<button><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1Q19 5 23 6Q19 6 19 10Q18 6 15 6Q19 5 19 1Z"/></svg><span class="care-label">滋養<small>星露</small></span></button>
+<button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span class="care-label">日照<small>曦光</small></span></button></div>
 <button id="journal" aria-controls="notes">✧ 曦兒手記</button>
 <div id="reveal" hidden role="status"></div>
 <output id="status" class="sr"></output>
 </main>
 <footer>ALLEN MIND LAB　 ·　 4.0 <a href="/secret-garden/#stars">星光觀測站 →</a></footer>
-<dialog id="notes" aria-labelledby="diary"><form method="dialog"><button aria-label="關閉手記">×</button></form>
-<small>AML · FIELD NOTES</small><h2 id="diary">曦兒的生命觀察手記</h2>
+<dialog id="notes" aria-labelledby="diary"><div class="journal-heading"><div><small>AML · FIELD NOTES</small><h2 id="diary">曦兒的生命觀察手記</h2></div><form method="dialog"><button aria-label="關閉手記">×</button></form></div>
 <p id="current"></p><ol id="events"></ol>
 <details class="journal-guide"><summary>✧ 培育小指南（點開閱讀）</summary><p><strong>知識滋養｜</strong>珍藏不同主題，葉脈會染上不同的光。每篇文章用七天沉澱，取消珍藏會重新調色，已吸收的養分會留下。</p>
 <p><strong>日常陪伴｜</strong>澆水讓葉片舒展，滋養喚醒根系，日照引導枝葉向光。每種照顧在星種自己的每個 24 小時內各吸收一次，再用一天慢慢釋放。想再陪它一會兒，隨時都可以。</p>
