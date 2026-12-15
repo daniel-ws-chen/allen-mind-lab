@@ -167,6 +167,20 @@ function refresh(action){
  ['種核旁有兩片小葉，接下來會長出嫩莖。','新葉正沿著嫩莖伸展，接下來會孕育花苞。','枝頭已有花苞，初綻時會揭曉花語。',meaning][stage]+
  (view.colors.length?' 葉脈映著'+view.colors.map(x=>x.label).join('、')+'的光。':'')
  $('events').replaceChildren(...record.events.map(e=>{const li=document.createElement('li');li.textContent=new Date(e.now).toLocaleString('zh-TW')+'　'+e.text;return li}))
+ // Read-only journey preview: no changes to seed or care storage.
+ let journey=$('life-journey')
+ if(!journey){
+  journey=document.createElement('section')
+  journey.id='life-journey'
+  journey.setAttribute('aria-labelledby','journey-title')
+  journey.style.cssText='border-top:1px solid #c8a56555;margin-top:20px;padding-top:14px'
+  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><p id="seed-birthday"></p><p id="journey-stage" style="color:#bcece4"></p><p id="journey-card"></p><p>◇ 轉緣之禮｜規劃中：初綻後滿 7 天，可重新結緣。</p><p>◇ 續緣之禮｜規劃中：初綻後滿 14 天，可迎接第二株星種。</p><p>曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
+  $('events').after(journey)
+ }
+ $('seed-birthday').textContent='星種誕生日：'+new Date(seed.bornAt).toLocaleDateString('zh-TW')
+ $('journey-stage').textContent=stages.map((name,i)=>i===stage?'【'+name+' · 目前】':i<stage?'✓ '+name:name).join(' → ')
+ $('journey-card').textContent=stage===3&&record.bloom?'✦ 寄一縷星光｜已初綻，可於培育艙開啟祝福小卡。':'◇ 寄一縷星光｜首次綻放後，解鎖花語及祝福小卡。'
+
  $('meaning').textContent=mature()?meaning:'花語會在星種自然初綻時揭曉。'
  if(dialog.open)updateCard()
  if(W)paint()
