@@ -44,3 +44,20 @@ h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:
 #notes #journey-next{color:#ecd4a7}
 #notes #journey-card{padding-top:10px;border-top:1px solid #c8a56533}
 @media(max-width:480px){#notes{padding:18px}#notes h3{font-size:16px}#notes #seed-days{font-size:20px!important}#notes #journey-stage{font-size:13px}}
+
+/* Journal reading hierarchy: distinct milestones, quiet guidance, compact reference. */
+#notes .milestone-list{display:grid;gap:10px;margin:16px 0}
+#notes .milestone{padding:12px 14px;border:1px solid #ffffff16;border-left:3px solid var(--milestone-accent);border-radius:10px;background:var(--milestone-bg)}
+#notes .milestone.bloom{--milestone-accent:#e7c78b;--milestone-bg:#302b22}
+#notes .milestone.renewal{--milestone-accent:#cbb2ed;--milestone-bg:#24243b}
+#notes .milestone.addition{--milestone-accent:#9ddbc2;--milestone-bg:#17332f}
+#notes .milestone strong{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--milestone-accent)}
+#notes .milestone small{display:inline;letter-spacing:0;color:#d1d8de;font-size:11px;font-weight:400;border:1px solid #ffffff30;border-radius:5px;padding:1px 6px}
+#notes .milestone p,#notes #journey-card{margin:5px 0 0;padding:0;border:0;color:#e0e8eb;font-size:14px}
+#notes .journal-blessing{color:#e4d1ad;border-left:2px solid #b99b65;padding:8px 12px;background:#c8a5650b}
+#notes .journal-privacy{font-size:13px;color:#c3cdd5;background:#071722;border:1px solid #78909c35;border-radius:10px;padding:12px 14px;margin:18px 0 10px}
+#notes .journal-guide{margin:10px 0 0;padding:12px 14px;border:1px solid #9ccabb35;border-radius:10px;background:#102735}
+#notes .journal-guide summary{color:#bcece4;cursor:pointer;font-weight:500;font-size:14px;line-height:1.7}
+#notes .journal-guide summary:focus-visible{outline:2px solid #ffe3ac;outline-offset:4px}
+#notes .journal-guide p{color:#d0dfe4;margin:12px 0 0}
+#notes .journal-guide strong{color:#a9dcc8}
