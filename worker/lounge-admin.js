@@ -10,31 +10,41 @@ function bytes(s) {
  if (!/^[A-Za-z0-9_-]+$/.test(s)) throw new Error("bad_encoding");
  return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 }
+// Record only coarse failure categories in private Worker logs. Never log claims or tokens.
+function denied(stage){console.warn("[AML Lounge Access] "+stage);return false;}
 export async function authorized(request,env) {
+ let stage="request";
  try {
-  if (new URL(request.url).origin!==HOST) return false;
-  if (!env.LOUNGE_ACCESS_ISSUER || !env.LOUNGE_ACCESS_AUD || !env.LOUNGE_ADMIN_EMAIL) return false;
-  const issuer=new URL(env.LOUNGE_ACCESS_ISSUER);
-  if (issuer.protocol!=="https:" || !/^[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer.hostname) || issuer.port || issuer.username || issuer.password || issuer.pathname!=="/" || issuer.search || issuer.hash) return false;
+  if (new URL(request.url).origin!==HOST) return denied("host");
+  if (!env.LOUNGE_ACCESS_ISSUER || !env.LOUNGE_ACCESS_AUD || !env.LOUNGE_ADMIN_EMAIL) return denied("configuration_missing");
+  stage="issuer_configuration";
+  const issuer=new URL(env.LOUNGE_ACCESS_ISSUER.trim());
+  if (issuer.protocol!=="https:" || !/^[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer.hostname) || issuer.port || issuer.username || issuer.password || issuer.pathname!=="/" || issuer.search || issuer.hash) return denied(stage);
+  stage="assertion_header";
   const token=request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!token || token.length>12000) return false;
+  if (!token || token.length>12000) return denied(stage);
+  stage="token_format";
   const parts=token.split(".");
-  if(parts.length!==3)return false;
+  if(parts.length!==3)return denied(stage);
   const [h,p,s]=parts, header=JSON.parse(decoder.decode(bytes(h))), claims=JSON.parse(decoder.decode(bytes(p)));
   const now=Math.floor(Date.now()/1000);
-  if (header.alg!=="RS256" || typeof header.kid!=="string" || claims.iss!==issuer.origin ||
-      !Array.isArray(claims.aud) || !claims.aud.includes(env.LOUNGE_ACCESS_AUD) ||
-      typeof claims.exp!=="number" || claims.exp<=now ||
-      (claims.nbf!==undefined && (typeof claims.nbf!=="number" || claims.nbf>now)) ||
-      typeof claims.email!=="string" || claims.email.toLowerCase()!==env.LOUNGE_ADMIN_EMAIL.trim().toLowerCase()) return false;
+  if (header.alg!=="RS256" || typeof header.kid!=="string") return denied("algorithm");
+  if (claims.iss!==issuer.origin) return denied("issuer_mismatch");
+  if (!Array.isArray(claims.aud) || !claims.aud.includes(env.LOUNGE_ACCESS_AUD.trim())) return denied("audience_mismatch");
+  if (typeof claims.exp!=="number" || claims.exp<=now ||
+      (claims.nbf!==undefined && (typeof claims.nbf!=="number" || claims.nbf>now))) return denied("token_time");
+  if (typeof claims.email!=="string" || claims.email.toLowerCase()!==env.LOUNGE_ADMIN_EMAIL.trim().toLowerCase()) return denied("email_mismatch");
+  stage="signing_keys_fetch";
   const res=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"error"});
-  if(!res.ok)return false;
+  if(!res.ok)return denied(stage);
+  stage="signing_key_lookup";
   const jwks=await res.json();
   const jwk=jwks.keys?.find(k=>k.kid===header.kid && k.kty==="RSA" && (!k.alg || k.alg==="RS256"));
-  if(!jwk)return false;
+  if(!jwk)return denied(stage);
+  stage="signature_verification";
   const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-  return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,bytes(s),new TextEncoder().encode(h+"."+p));
- } catch {return false;}
+  return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,bytes(s),new TextEncoder().encode(h+"."+p)) || denied(stage);
+ } catch {return denied(stage);}
 }
 export async function handleLoungeAdmin(request,env,url) {
  if (!await authorized(request,env)) return reply({error:"access_required"},403);
