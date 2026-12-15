@@ -30,3 +30,17 @@ h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:
 #reveal{bottom:24%;font-size:14px}
 .name{top:13%}
 }
+
+/* Xier field notes: scoped typography, a quiet reading surface and clear milestones. */
+#notes{width:min(92vw,580px);max-width:580px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#8c7959 #081b27;background:linear-gradient(155deg,#102735 0%,#081b27 43%,#071722 100%);overflow-wrap:anywhere}
+#notes h2{font-size:clamp(23px,5vw,30px);line-height:1.35;letter-spacing:.06em;padding-right:44px}
+#notes h3{font:500 17px/1.5 system-ui,sans-serif;letter-spacing:.09em;color:#ecd4a7;margin:22px 0 8px}
+#notes p,#notes blockquote{line-height:1.85}
+#notes form button{min-width:44px;padding:0 12px}
+#notes #events{margin:10px 0 20px;padding-left:22px}
+#notes #events li{padding:5px 0;border-bottom:1px solid #c8a56525}
+#notes #events li:last-child{border-bottom:0}
+#notes #journey-stage{padding:10px 12px;border-radius:10px;background:#071722;border:1px solid #c8a56533;line-height:2}
+#notes #journey-next{color:#ecd4a7}
+#notes #journey-card{padding-top:10px;border-top:1px solid #c8a56533}
+@media(max-width:480px){#notes{padding:18px}#notes h3{font-size:16px}#notes #seed-days{font-size:20px!important}#notes #journey-stage{font-size:13px}}
