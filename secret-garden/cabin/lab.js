@@ -52,7 +52,13 @@ function scene(){
    const a=i*2.4,r=(25+i%8*14)*open
    jewel(c,spec.lean+cos(a)*r,-166+sin(a)*r*.8,.1+2*sin(PI*u),'#ffe89a')
   }
-  if(u===1){flight=null;$('letter').disabled=false;bless()}
+  if(u===1){
+   flight=null;$('letter').disabled=false;bless()
+   const journeyCard=$('journey-card')
+   if(journeyCard&&mature())journeyCard.textContent='✦ 寄一縷星光｜已初綻，可於培育艙開啟祝福小卡。'
+   if(mature())$('meaning').textContent=meaning
+   if(dialog.open)updateCard()
+  }
  }
  plant(c,time,stage,water,feed,sun,{...spec,open})
  for(let i=0;i<45;i++){
@@ -76,6 +82,7 @@ function scene(){
 }
 function paint(now=performance.now()){
  cancelAnimationFrame(frame)
+ if(!seed||!spec)return
  if(!paused)time+=Math.max(0,Math.min(.06,(now-last)/1000))
  last=now;scene()
  if(!paused&&!document.querySelector('dialog[open]'))frame=requestAnimationFrame(paint)
@@ -107,6 +114,7 @@ const demo=location.hash==='#demo' && (['localhost','127.0.0.1'].includes(locati
 let seed,spec,meaning,catalog,label,record=blank(),flight=null,notice,absorb=-1e6
 let previewTone=0,previewStage=3
 function mature(){
+ if(flight!==null||!seed)return false
  if(demo)return stage===3
  try{return stage===3 && read()?.id===seed.id && record.bloom}catch{return false}
 }
@@ -157,7 +165,7 @@ function refresh(action){
  try{
   seed=demo?{id:'0'+previewTone+'1234567890abcdef1234567890abcd',name:'展示星種',bornAt:now-[0,2,9,60][previewStage]*day}:read()
  }catch{seed=null}
- if(!seed){location.replace('/secret-garden/#seed');return}
+ if(!seed){cancelAnimationFrame(frame);location.replace('/secret-garden/#seed');return}
  updateWhisper(now)
  if(previous && previous!==seed.id){flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()}
  if(!demo)try{record=historyFor(seed)}catch{safe=false;if(previous!==seed.id)record=blank()}
@@ -283,6 +291,7 @@ function drawCard(){
  write('ALLEN MIND LAB　·　allenmindlab.com',756,14,'#f9dca2')
 }
 $('letter').onclick=()=>{
+ if(!refresh()||$('letter').disabled)return
  dialog.showModal();cancelAnimationFrame(frame);updateCard()
 }
 function updateCard(){
@@ -295,8 +304,7 @@ dialog.oninput=drawCard
 $('close').onclick=()=>dialog.close()
 dialog.onclose=()=>paint()
 function exportCard(share,via){
- refresh()
- if(!mature())return
+ if(!refresh()||!mature())return
  const exporting=seed.id
  const target=via==='fb'?window.open('about:blank','_blank'):null
  if(target)target.opener=null
@@ -340,6 +348,7 @@ if(seed){
  if(!demo){
   addEventListener('storage',e=>{if(!e.key||e.key===key||e.key===careKey(seed))refresh()})
   addEventListener('pageshow',()=>refresh())
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
   loadCatalog().then(data=>{
    catalog=data
    catalog.collection.subscribe(()=>refresh())
