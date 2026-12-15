@@ -223,7 +223,7 @@ function refresh(action){
   journey.id='life-journey'
   journey.setAttribute('aria-labelledby','journey-title')
   journey.style.cssText='border-top:1px solid #c8a56555;margin-top:20px;padding-top:14px'
-  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><p id="journey-stage" style="color:#bcece4;line-height:2"></p><p id="journey-next"></p><div class="milestone-list"><div class="milestone bloom"><strong>✦ 寄一縷星光</strong><p id="journey-card"></p></div><div class="milestone renewal"><strong>◇ 轉緣之禮 <small>規劃中</small></strong><p>初綻後滿 7 天，可重新結緣。</p></div><div class="milestone addition"><strong>◇ 續緣之禮 <small>規劃中</small></strong><p>初綻後滿 14 天，可迎接第二株星種。</p></div></div><p class="journal-blessing">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
+  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><ol id="journey-stage" class="journey-steps" aria-label="星種生命階段"></ol><p id="journey-next"></p><div class="milestone-list"><div class="milestone bloom"><strong>✦ 寄一縷星光</strong><p id="journey-card"></p></div><div class="milestone renewal"><strong>◇ 轉緣之禮 <small>規劃中</small></strong><p>初綻後滿 7 天，可重新結緣。</p></div><div class="milestone addition"><strong>◇ 續緣之禮 <small>規劃中</small></strong><p>初綻後滿 14 天，可迎接第二株星種。</p></div></div><p class="journal-blessing">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
   const identity=document.createElement('section')
   identity.style.cssText='border:1px solid #c8a56555;border-radius:14px;padding:12px 16px;background:#102735;margin:18px 0'
   identity.innerHTML='<small>✧ 結緣紀念</small><p id="seed-days" style="font-size:22px;color:#ecd4a7;margin:6px 0"></p><p id="seed-birthday" style="margin:4px 0"></p><p id="seed-story" style="color:#bcece4;margin:8px 0"></p>'
@@ -233,6 +233,7 @@ function refresh(action){
   greeting.textContent='園丁種下知識，而我守候生命。\n我會陪您留意那些微小的變化，見證每一次萌芽與綻放。\n您不必每天回來，也不必急著讓它長大。\n偶爾想起這裡時，就來看看它吧。\n星空依舊，花園也在。\n—— 曦兒'
   identity.before(greeting)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
+  const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：您曾珍藏的知識，正在以另一種形式，成為生命的一部分。</p>';$('current').after(spectrum)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
   const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
   $('events').after(journey)
@@ -242,13 +243,30 @@ function refresh(action){
  $('seed-days').textContent='與 '+label+' 相遇的第 '+(Math.floor(Math.max(0,now-seed.bornAt)/day)+1)+' 天'
  $('seed-story').textContent=traits.tone+'星種｜'+['溫暖與希望 · 凝聚晨光而生，將微小的暖意慢慢化為生命的光芒。','生機與韌性 · 誕生於寧靜的綠意之中，在日常陪伴裡舒展生命。','沉靜與自在 · 承載星海的清澈，在自己的節奏中緩緩生長。','探索與智慧 · 來自幽深的星空，將未知與好奇孕育成獨特的花朵。','溫柔與祝福 · 由細碎的柔光凝聚而成，等待一段溫暖的陪伴。'][tone]
  $('journey-next').textContent='下一份期待：'+['等待新葉舒展，迎接萌芽。','靜候枝頭孕育第一顆花苞。','等待第一朵花綻放，揭曉花語。','欣賞初綻後持續演化的花語與生命樣貌。'][stage]
- $('journey-stage').textContent=stages.map((name,i)=>i===stage?'【'+name+' · 目前】':i<stage?'✓ '+name:name).join(' → ')
+ renderJourney(stage)
+ renderSpectrum(view.colors)
  $('journey-card').textContent=mature()&&flight===null?'已初綻，可於培育艙開啟祝福小卡。':'首次綻放後，解鎖花語及祝福小卡。'
 
  $('meaning').textContent=mature()?meaning:'花語會在星種自然初綻時揭曉。'
  if(dialog.open)updateCard()
  if(W)paint()
  return {credited,safe,bloomStarted}
+}
+function renderJourney(current){
+ const shapes=[
+ '<path d="M24 38V24M24 29Q9 28 10 16Q24 17 24 29M24 24Q38 24 38 12Q24 12 24 24"/>',
+ '<path d="M24 40V12M24 31Q8 30 8 20Q24 19 24 31M24 24Q40 23 40 12Q24 12 24 24M24 16Q13 15 15 6Q25 6 24 16"/>',
+ '<path d="M24 40V16M24 32Q8 31 8 21Q24 20 24 32M24 25Q40 24 40 15Q24 15 24 25M24 16Q12 9 24 3Q36 9 24 16Z"/>',
+ '<path d="M24 40V17M24 32Q8 31 8 21Q24 20 24 32M24 25Q40 24 40 15Q24 15 24 25"/><circle cx="24" cy="10" r="4"/><path d="M24 6Q14 -2 15 8Q6 13 18 16Q24 25 30 16Q42 13 33 8Q34 -2 24 6Z"/>'
+ ]
+ $('journey-stage').replaceChildren(...stages.map((name,i)=>{const li=document.createElement('li');li.className=i===current?'journey-current':i<current?'journey-past':'journey-future';if(i===current)li.setAttribute('aria-current','step');li.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+shapes[i]+'<path d="M8 41H40"/></svg>';const title=document.createElement('span');title.textContent=name;li.append(title);const status=document.createElement('small');status.textContent=i===current?'目前':i<current?'已走過':'待相遇';li.append(status);return li}))
+}
+function renderSpectrum(colors){
+ const target=$('spectrum-colors')
+ if(!colors.length){const p=document.createElement('p');p.textContent='目前葉脈透著星種原本的光。當您珍藏喜愛的文章，知識色彩將在此慢慢浮現。';target.replaceChildren(p);return}
+ const list=document.createElement('ul');list.className='spectrum-list'
+ for(const {label,color} of colors){const li=document.createElement('li');const dot=document.createElement('span');dot.className='spectrum-dot';dot.style.backgroundColor=color;dot.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=label;li.append(dot,name);list.append(li)}
+ target.replaceChildren(list)
 }
 function bless(){show('曦兒 ✦ 願你的每一次綻放，都有人溫柔看見。\n'+meaning)}
 $('journal').onclick=()=>{
