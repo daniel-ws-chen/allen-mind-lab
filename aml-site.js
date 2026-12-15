@@ -1607,7 +1607,9 @@ const loadAmlArticleManifest = (() => {
       const links = el('div','aml-article-footer-nav__hub-links');
       links.append(link('/'+hall+'.html','回本館'),link('/library.html','完整館藏'));
       hub.append(links);
-      grid.replaceChildren(card(list[i+1],'本館上一篇','prev',hall),hub,card(list[i-1],'本館下一篇','next',hall));
+      const prevCard=card(list[i+1],'本館上一篇','prev',hall),nextCard=card(list[i-1],'本館下一篇','next',hall);
+      if (footer.classList.contains('aml-reading-tail-nav')) grid.replaceChildren(prevCard,nextCard,hub);
+      else grid.replaceChildren(prevCard,hub,nextCard);
       for (const button of switcher.querySelectorAll('button'))
         button.setAttribute('aria-pressed', String(button.value === hall));
     }
