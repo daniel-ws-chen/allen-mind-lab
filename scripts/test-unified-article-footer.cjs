@@ -25,14 +25,24 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
           const footer = page.locator(".aml-article-footer-nav");
           assert.equal(await footer.count(), 1);
           const grid = footer.locator(".aml-article-footer-nav__grid");
-          const children = grid.locator(":scope > *");
-          assert.equal(await children.count(), 3, "three standard columns");
-          const previous = children.nth(0);
-          const center = children.nth(1);
-          const next = children.nth(2);
-          assert.ok(await previous.getAttribute("class").then(x => x.includes("card--prev")));
-          assert.ok(await center.getAttribute("class").then(x => x.includes("__hub")));
-          assert.ok(await next.getAttribute("class").then(x => x.includes("card--next")));
+          // The enhanced reading tail deliberately puts previous/next first,
+          // followed by the full-width hub. Legacy footers retain prev/hub/next.
+          // Inspect order and mode atomically to avoid asynchronous mount races.
+          const assertFooterOrder = async () => {
+            const layout = await grid.evaluate(g => ({
+              enhanced: g.closest('.aml-article-footer-nav').classList.contains('aml-reading-tail-nav'),
+              order: Array.from(g.children, node =>
+                node.classList.contains('aml-article-footer-nav__card--prev') ? 'prev' :
+                node.classList.contains('aml-article-footer-nav__card--next') ? 'next' :
+                node.classList.contains('aml-article-footer-nav__hub') ? 'hub' : 'unexpected')
+            }));
+            assert.deepEqual(layout.order, layout.enhanced ? ['prev','next','hub'] : ['prev','hub','next'], 'correct three-part footer order for active layout');
+          };
+          await assertFooterOrder();
+          const previous = grid.locator(":scope > .aml-article-footer-nav__card--prev");
+          const center = grid.locator(":scope > .aml-article-footer-nav__hub");
+          const next = grid.locator(":scope > .aml-article-footer-nav__card--next");
+          for (const component of [previous, center, next]) assert.equal(await component.count(), 1);
           const inHall = key => articles.filter(a => a.domains.includes(key))
             .sort((a,b)=>b.date.localeCompare(a.date) || Number(a.order||0)-Number(b.order||0));
           const group = inHall(article.primaryDomain), rank = group.indexOf(article);
@@ -76,6 +86,7 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
               assert.equal(await toggle.getAttribute('aria-pressed'),'true');
               assert.equal(new URL(page.url()).searchParams.get('from'), hall);
             }
+            await assertFooterOrder();
             const members = inHall(hall), at = members.indexOf(article);
             assert.ok(at>=0);
             assert.ok((await footer.locator('.aml-article-footer-nav__route').innerText()).includes((members.length-at)+' / '+members.length));
