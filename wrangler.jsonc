@@ -2,11 +2,9 @@
   "name": "allen-mind-lab",
   "main": "./worker/index.js",
   "compatibility_date": "2026-09-10",
-
   "build": {
     "command": "node build-dist.mjs"
   },
-
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -14,12 +12,26 @@
       "/api/*"
     ]
   },
-
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "aml-infection-control-pilot",
       "database_id": "89114e21-2e9d-431a-ad61-cee8ccacf08f"
+    },
+    {
+      "binding": "LOUNGE_DB",
+      "database_name": "aml-starlight-lounge",
+      "database_id": "fb8781f9-da11-4e3f-9655-3820f6d45566"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LOUNGE_LIMIT",
+      "namespace_id": "2026121601",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
     }
   ]
 }
