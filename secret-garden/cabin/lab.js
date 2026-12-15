@@ -184,6 +184,10 @@ function refresh(action){
   identity.style.cssText='border:1px solid #c8a56555;border-radius:14px;padding:12px 16px;background:#102735;margin:18px 0'
   identity.innerHTML='<small>✧ 結緣紀念</small><p id="seed-days" style="font-size:22px;color:#ecd4a7;margin:6px 0"></p><p id="seed-birthday" style="margin:4px 0"></p><p id="seed-story" style="color:#bcece4;margin:8px 0"></p>'
   $('current').before(identity)
+  const greeting=document.createElement('blockquote')
+  greeting.style.cssText='margin:16px 0;padding:10px 14px;border-left:2px solid #c8a565;color:#e2d1b4;font-size:14px;line-height:1.85;white-space:pre-line'
+  greeting.textContent='園丁種下知識，而我守候生命。\n我會陪您留意那些微小的變化，見證每一次萌芽與綻放。\n您不必每天回來，也不必急著讓它長大。\n偶爾想起這裡時，就來看看它吧。\n星空依舊，花園也在。\n—— 曦兒'
+  identity.before(greeting)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
   const privacy=document.createElement('p');privacy.style.color='#d6c4a6';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
@@ -209,6 +213,7 @@ function write(s,y,size,color='#fff1cf'){
  p.font=size+'px "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif';p.fillStyle=color;p.fillText(s,300,y,515)
 }
 function drawCard(){
+ if(!seed||!spec)return
  p.setTransform(3,0,0,3,0,0);p.textAlign='center'
  p.fillStyle='#041626';p.fillRect(0,0,600,800)
  if($('cabin').naturalWidth)p.drawImage($('cabin'),-118,0,836,558)
@@ -218,9 +223,15 @@ function drawCard(){
  for(const x of [48,552]) {
   line(p,[[x,51],[x+2,64],[x+10,66],[x+2,68],[x,81],[x-2,68],[x-10,66],[x-2,64],[x,51]],'#f9dca2')
  }
- p.font='30px serif';p.fillStyle='#fff1cf';p.fillText(label,76,443);write(stages[stage],102,12)
+ const date=new Date(),birthday=new Date(seed.bornAt)
+ const dateLabel=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('.')
+ const companionDays=Math.floor(Math.max(0,date.getTime()-seed.bornAt)/day)+1
+ write(spec.tone+'星種 · '+stages[stage],62,16,'#f9dca2')
+ write(label,443,30)
  write(mature()?meaning:'靜待初綻',477,23)
- write('願每一次安靜的等待，都有光溫柔地回應你。',515,17,'#bce7df')
+ write('願每一次安靜的等待，都有光溫柔地回應你。',507,17,'#bce7df')
+ write('結緣 '+dateLabel(birthday)+'　·　相伴第 '+companionDays+' 天',535,15,'#e9d8b8')
+ write('紀念日期 '+dateLabel(date),731,13,'#e9d8b8')
  const to=$('to').value.trim(),from=$('from').value.trim()
  if(to)write('致　'+to,563,18)
  const text=Array.from($('note').value.replace(/\s+/g,' ').trim())
@@ -253,7 +264,7 @@ function exportCard(share,via){
  drawCard()
  card.toBlob(async blob=>{
   if(!mature()||!blob||seed.id!==exporting){target?.close();return}
-  const file=new File([blob],'AML-starseed.png',{type:'image/png'})
+  const file=new File([blob],'AML-starseed-'+exporting.slice(0,8)+'.png',{type:'image/png'})
   if(share&&navigator.canShare?.({files:[file]})){
    try{await navigator.share({files:[file],title:label+' · 初綻祝福'});return}
    catch(e){if(e.name==='AbortError')return}
