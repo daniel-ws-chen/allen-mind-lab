@@ -172,6 +172,7 @@ function refresh(action){
  ['種核旁有兩片小葉，接下來會長出嫩莖。','新葉正沿著嫩莖伸展，接下來會孕育花苞。','枝頭已有花苞，初綻時會揭曉花語。',meaning][stage]+
  (view.colors.length?' 葉脈映著'+view.colors.map(x=>x.label).join('、')+'的光。':'')
  $('events').replaceChildren(...record.events.map(e=>{const li=document.createElement('li');li.textContent=new Date(e.now).toLocaleString('zh-TW')+'　'+e.text;return li}))
+ if(!record.events.length){const li=document.createElement('li');li.textContent='手記才剛翻開第一頁，期待與您一起記下新的生命時光。';$('events').append(li)}
  // Read-only journey preview: no changes to seed or care storage.
  let journey=$('life-journey')
  if(!journey){
@@ -207,7 +208,10 @@ function refresh(action){
  return {credited,safe,bloomStarted}
 }
 function bless(){show('曦兒 ✦ 願你的每一次綻放，都有人溫柔看見。\n'+meaning)}
-$('journal').onclick=()=>$('notes').showModal()
+$('journal').onclick=()=>{
+ if(!refresh())return
+ $('notes').showModal()
+}
 $('notes').onclose=()=>paint()
 function write(s,y,size,color='#fff1cf'){
  p.font=size+'px "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif';p.fillStyle=color;p.fillText(s,300,y,515)
@@ -263,7 +267,8 @@ function exportCard(share,via){
  if(target)target.opener=null
  drawCard()
  card.toBlob(async blob=>{
-  if(!mature()||!blob||seed.id!==exporting){target?.close();return}
+  if(!mature()||seed.id!==exporting){target?.close();return}
+  if(!blob){target?.close();$('hint').textContent='暫時無法產生圖片，請再試一次。您的星種與留言仍然保留。';return}
   const file=new File([blob],'AML-starseed-'+exporting.slice(0,8)+'.png',{type:'image/png'})
   if(share&&navigator.canShare?.({files:[file]})){
    try{await navigator.share({files:[file],title:label+' · 初綻祝福'});return}
@@ -273,7 +278,7 @@ function exportCard(share,via){
   if(target)target.location.href='https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fallenmindlab.com%2Fsecret-garden%2F'
   if(via==='mail')location.href='mailto:?subject='+encodeURIComponent('寄一縷星光 · AML')+'&body=https%3A%2F%2Fallenmindlab.com%2Fsecret-garden%2F'
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-  $('hint').textContent=via?'已下載小卡，請手動附加 PNG。':share?'瀏覽器無法直接分享，已改用 PNG 下載。':'已準備高解析度 PNG。'
+  $('hint').textContent=via==='fb'&&!target?'已提出 PNG 下載請求；瀏覽器未開啟 Facebook 分享頁，請自行開啟 Facebook 並附加圖片。':via?'已提出 PNG 下載請求，請確認檔案已儲存，再手動附加圖片。':share?'瀏覽器無法直接分享，已改用 PNG 下載，請確認檔案已儲存。':'已提出高解析度 PNG 下載請求，請確認檔案已儲存。'
  },'image/png')
 }
 $('save').onclick=()=>exportCard(false)
