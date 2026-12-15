@@ -70,7 +70,61 @@ export function mountArticle(manifest) {
   const status=node('span','');
   status.setAttribute('role','status');
   bar.append(button,link,status);
-  (anchor.closest('.aml-article-share,.aml-share,.aml106-share') || anchor.parentElement).before(bar);
+  const box=anchor.closest('.aml-share');
+  const main=box?.closest('main');
+  const actions=box?.querySelector('.aml-share-actions');
+  const copy=box?.querySelector('.aml-share-copy');
+  const footer=document.querySelector('section.aml-article-footer-nav');
+  // Enhance only the standard structure; preserve legacy controls and their handlers.
+  if (main && actions && actions.parentElement===box && actions.children.length===2 &&
+      actions.contains(anchor) && actions.querySelector('[data-aml-copy-link]') &&
+      [...actions.children].every(el=>el.matches('button')) &&
+      (!copy || copy.parentElement===box)) {
+    const intro=copy || node('div','','aml-share-copy');
+    const kicker=node('small','AML · READING KEEPSAKE','aml-tail-kicker');
+    const heading=node('strong','讓知識繼續旅行');
+    const originalTitle=intro.querySelector('strong');
+    if (originalTitle && originalTitle.textContent.trim()==='覺得這篇文章值得分享？') originalTitle.replaceWith(heading);
+    else if (!originalTitle) intro.prepend(heading);
+    if (!copy) intro.append(node('p','珍藏觸動您的文字，也將值得分享的觀點傳遞給他人。'));
+    intro.prepend(kicker);
+    if (!copy) box.prepend(intro);
+    actions.before(bar);
+    bar.insertBefore(actions,link);
+    box.classList.add('aml-reading-tail');
+    box.setAttribute('aria-label','文章珍藏與分享');
+    if (footer) {
+      footer.classList.add('aml-reading-tail-nav');
+      if (main.lastElementChild===box && main.nextElementSibling===footer) main.classList.add('aml-reading-tail-end');
+      const grid=footer.querySelector('.aml-article-footer-nav__grid');
+      const hub=grid?.querySelector('.aml-article-footer-nav__hub');
+      if (hub && hub.parentElement===grid) grid.append(hub);
+    }
+    // Match the content column, not the full viewport or a fixed article width.
+    const reference=box.closest('article') || main.querySelector('article') || main;
+    const widthOf=el=>{
+      const style=getComputedStyle(el);
+      return Math.floor(el.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0));
+    };
+    const resize=()=>{
+      const width=Math.min(widthOf(reference),widthOf(box.parentElement));
+      if (width>0) {
+        const value=width+'px';
+        if (box.style.getPropertyValue('--aml-tail-width')!==value) {
+          box.style.setProperty('--aml-tail-width',value);
+          footer?.style.setProperty('--aml-tail-width',value);
+        }
+      }
+    };
+    resize();
+    if (typeof ResizeObserver==='function') {
+      const observer=new ResizeObserver(resize);
+      observer.observe(reference);
+      if (reference!==box.parentElement) observer.observe(box.parentElement);
+    } else window.addEventListener('resize',resize);
+  } else {
+    (anchor.closest('.aml-article-share,.aml-share,.aml106-share') || anchor.parentElement).before(bar);
+  }
   function refresh() {
     try {
       const on=store.savedAt(article.slug)!==null;
