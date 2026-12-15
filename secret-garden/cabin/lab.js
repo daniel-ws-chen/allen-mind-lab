@@ -116,6 +116,40 @@ function show(text){
  $('reveal').textContent=text
  notice=setTimeout(()=>$('reveal').hidden=true,7200)
 }
+// A quiet, calendar-based message; no tracking, storage, rewards or network calls.
+const whispers=[
+ '有些成長，在看不見的地方悄悄發生。',
+ '知識不必急著累積，生命也不必急著綻放。',
+ '今天若只是來看看它，也是一種美好的陪伴。',
+ '每一片新葉，都有自己的時節。',
+ '值得珍藏的文字，往往會在日後的某一刻重新發光。',
+ '不必讓每一天都有成果，安靜的日子也有意義。',
+ '一點溫柔，便足以讓平凡的日子多一分光。',
+ '閱讀是與世界相遇，陪伴是與生命相遇。',
+ '花園不問您離開了多久，只歡迎您此刻的到來。',
+ '根系在寂靜中伸展，生命在等待中積蓄力量。',
+ '不必追逐所有星光，留住真正照亮您的那一道。',
+ '花開有時，花未開時，也有自己的美。',
+ '願您照顧小生命的同時，也留一點溫柔給自己。',
+ '有些問題不必立刻找到答案，可以先讓它在心裡發芽。',
+ '一朵花不必與另一朵花比較，才能擁有自己的美好。',
+ '偶爾慢下來，才會看見那些平日忽略的微光。'
+]
+function updateWhisper(now){
+ const date=new Date(now)
+ const index=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/day)
+ const phrase=whispers[((index%whispers.length)+whispers.length)%whispers.length]
+ let aside=$('xier-whisper')
+ if(!aside){
+  aside=document.createElement('aside')
+  aside.id='xier-whisper'
+  aside.setAttribute('aria-label','曦兒的星空低語')
+  aside.style.cssText='max-width:680px;margin:0 auto;padding:22px 20px 18px;text-align:center;border-top:1px solid #c8a56540;color:#e2d1b4;overflow-wrap:anywhere'
+  aside.innerHTML='<small>✧ 曦兒的星空低語</small><p id="whisper-phrase" style="font-size:15px;line-height:1.8;margin:8px 0 0"></p>'
+  document.querySelector('footer').before(aside)
+ }
+ if($('whisper-phrase').textContent!==phrase)$('whisper-phrase').textContent=phrase
+}
 function refresh(action){
  const previous=seed?.id
  const now=Date.now()
@@ -124,6 +158,7 @@ function refresh(action){
   seed=demo?{id:'0'+previewTone+'1234567890abcdef1234567890abcd',name:'展示星種',bornAt:now-[0,2,9,60][previewStage]*day}:read()
  }catch{seed=null}
  if(!seed){location.replace('/secret-garden/#seed');return}
+ updateWhisper(now)
  if(previous && previous!==seed.id){flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()}
  if(!demo)try{record=historyFor(seed)}catch{safe=false;if(previous!==seed.id)record=blank()}
  const old=JSON.stringify(record)
