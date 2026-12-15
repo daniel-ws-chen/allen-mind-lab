@@ -89,8 +89,9 @@ export function mountArticle(manifest) {
     if (!copy) intro.append(node('p','珍藏觸動您的文字，也將值得分享的觀點傳遞給他人。'));
     intro.prepend(kicker);
     if (!copy) box.prepend(intro);
-    actions.before(bar);
-    bar.insertBefore(actions,link);
+    const controls=node('div','','aml-tail-controls');
+    actions.before(controls);
+    controls.append(bar,actions);
     box.classList.add('aml-reading-tail');
     box.setAttribute('aria-label','文章珍藏與分享');
     if (footer) {
