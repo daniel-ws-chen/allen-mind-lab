@@ -186,8 +186,9 @@ function refresh(action){
   $('current').before(identity)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
-  const privacy=document.createElement('p');privacy.style.color='#d6c4a6';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。';journey.after(privacy)
+  const privacy=document.createElement('p');privacy.style.color='#d6c4a6';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
   $('events').after(journey)
+  journey.after(privacy)
  }
  $('seed-birthday').textContent='星種誕生日：'+new Date(seed.bornAt).toLocaleDateString('zh-TW')
  $('seed-days').textContent='與 '+label+' 相遇的第 '+(Math.floor(Math.max(0,now-seed.bornAt)/day)+1)+' 天'
