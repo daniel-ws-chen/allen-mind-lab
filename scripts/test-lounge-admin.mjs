@@ -3,7 +3,7 @@ import { authorized, handleLoungeAdmin } from '../worker/lounge-admin.js';
 const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
 const pub=await crypto.subtle.exportKey('jwk',key.publicKey);
 const env={LOUNGE_ACCESS_ISSUER:'https://example.cloudflareaccess.com',LOUNGE_ACCESS_AUD:'test-audience',LOUNGE_ADMIN_EMAIL:'owner@example.com'};
-globalThis.fetch=async url=>{assert.equal(url,env.LOUNGE_ACCESS_ISSUER+'/cdn-cgi/access/certs');return Response.json({keys:[{...pub,kid:'test',alg:'RS256'}]})};
+globalThis.fetch=async (url,options)=>{assert.equal(options.redirect,'manual');assert.equal(url,env.LOUNGE_ACCESS_ISSUER+'/cdn-cgi/access/certs');return Response.json({keys:[{...pub,kid:'test',alg:'RS256'}]})};
 const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
 const claims={iss:env.LOUNGE_ACCESS_ISSUER,aud:[env.LOUNGE_ACCESS_AUD],email:env.LOUNGE_ADMIN_EMAIL,exp:Date.now()/1000+300};
 async function issue(overrides={}) {const body=encode({alg:'RS256',kid:'test'})+'.'+encode({...claims,...overrides});const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,new TextEncoder().encode(body));return body+'.'+Buffer.from(sig).toString('base64url')}
@@ -19,7 +19,7 @@ assert.equal(await authorized(request(await issue({exp:1})),env),false);
 assert.equal(await authorized(request(token.slice(0,-8)+'AAAAAAAA'),env),false);
 assert.equal(await authorized(new Request('https://example.workers.dev/api/starlight-lounge/admin/',{headers:{'Cf-Access-Jwt-Assertion':token}}),env),false);
 let dbCalls=0;
-env.LOUNGE_DB={prepare(sql){dbCalls++;return {bind(...args){return {all:async()=>({results:[{id:'x',status:'pending'}]}),run:async()=>({meta:{changes:1}})}}}}};
+env.LOUNGE_DB={prepare(sql){dbCalls++;return {first:async()=>null,bind(...args){return {all:async()=>({results:[{id:'x',status:'pending'}]}),first:async()=>null,run:async()=>({meta:{changes:1}})}}}}};
 const handle=(r,e=env)=>handleLoungeAdmin(r,e,new URL(r.url));
 assert.equal((await handle(request(null,'notes'))).status,403);
 assert.equal(dbCalls,0);
