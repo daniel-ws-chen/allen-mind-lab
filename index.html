@@ -1401,7 +1401,25 @@ document.addEventListener('error',event=>{
   .aml-home-topics strong{grid-column:1/-1}
   .aml-home-topics a{padding:6px 2px;font-size:.94rem}
 }
-</style></head>
+</style><style>
+#aml-cruise-v2{box-sizing:border-box;padding:0;width:min(92%,1200px);margin:18px auto 24px;background:#0e2838;color:#fff;border-radius:20px;overflow:hidden}
+#aml-cruise-v2 .cruise-row{display:flex;align-items:center;gap:clamp(16px,2vw,32px);padding-right:24px}
+#aml-cruise-v2 img{display:block;width:24%;height:auto;align-self:stretch;object-fit:cover}
+#aml-cruise-v2 .cruise-copy{flex:1;padding:18px 0}
+#aml-cruise-v2 h2{font-size:clamp(1.2rem,2vw,1.65rem);color:#ffe3a1;line-height:1.45;margin:0 0 6px}
+#aml-cruise-v2 p{font-size:1rem;color:#f0f7ff;line-height:1.65;margin:0}
+#aml-cruise-v2 .cruise-actions{display:grid;gap:8px;text-align:center;padding:16px 0}
+#aml-cruise-v2 button{font:inherit;font-weight:700;background:#ffe1a0;color:#0a2638;cursor:pointer;border:0;border-radius:30px;min-height:46px;padding:10px 20px}
+#aml-cruise-v2 a{font-size:.94rem;color:#fff;text-decoration:underline;text-underline-offset:4px;line-height:1.7}
+#aml-cruise-v2 :is(button,a):focus-visible{outline:3px solid #98efe3;outline-offset:4px}
+#aml-cruise-screen iframe{display:block;border:0;width:100%;aspect-ratio:16/9}
+@media(max-width:760px){
+ #aml-cruise-v2 .cruise-row{display:block;padding:0 18px 18px}
+ #aml-cruise-v2 img{width:calc(100% + 36px);max-width:none;margin:0 -18px;height:clamp(100px,32vw,168px);object-position:50% 44%}
+ #aml-cruise-v2 .cruise-actions{padding:0}
+}
+</style>
+</head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Allen Mind Lab｜Building A Meaningful Life</h1>
 <a class="aml-skip-link" href="#aml-main">跳到主要內容</a>
@@ -1454,6 +1472,45 @@ document.addEventListener('error',event=>{
     <p class="aml-xier-foot" id="amlXierFoot">V1 為規則式導航，只協助連結 AML 既有文章、工具與學習入口；若無法判斷或沒有適合內容，會優先引導至閱讀路徑，再提供主題館藏或外部資源。不進行診斷或專業判定。請避免輸入可辨識個人的敏感資料；若有立即安全或醫療風險，請優先尋求當地緊急或專業協助。</p>
   </section>
 </div>
+
+<section id="aml-cruise-v2" aria-labelledby="aml-cruise-title">
+  <div class="cruise-row">
+    <img loading="lazy" decoding="async" src="/images/aml-garden-starship-hero.webp" width="288" height="162" alt="">
+    <div class="cruise-copy">
+      <h2 id="aml-cruise-title">第一次登艦？跟曦兒逛花園</h2>
+      <p>從一篇文章到一場情境練習，兩分鐘找到你的閱讀起點。</p>
+    </div>
+    <div class="cruise-actions">
+      <button type="button" hidden aria-controls="aml-cruise-screen" aria-expanded="false">▶ 播放兩分鐘導覽</button>
+      <a href="https://youtu.be/Bq_YewKP_W0">在 YouTube 觀看完整版</a>
+    </div>
+  </div>
+  <div id="aml-cruise-screen" hidden></div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('aml-cruise-v2');
+  const button = root.querySelector('button');
+  const screen = root.querySelector('#aml-cruise-screen');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const open = screen.hidden;
+    screen.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '收起巡航導覽' : '▶ 播放兩分鐘導覽';
+    screen.replaceChildren();
+    if (!open) return;
+    const player = document.createElement('iframe');
+    player.title = 'Allen Mind Lab｜兩分鐘探索知識花園・跟著曦兒登上花園艦艇';
+    player.src = 'https://www.youtube-nocookie.com/embed/Bq_YewKP_W0?autoplay=1&playsinline=1&rel=0';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    screen.append(player);
+    screen.scrollIntoView({block:'nearest', behavior:'instant'});
+  });
+})();
+</script>
 
 <section class="aml-latest-home" aria-labelledby="amlLatestTitle">
   <div class="aml-latest-home__head">
