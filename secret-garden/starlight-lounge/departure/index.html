@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>星海啟航臺｜Allen Mind Lab</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#06182d;color:#f8f3e8;font-family:system-ui,"Noto Sans TC",sans-serif}
+main{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#12324e,#06182d 75%)}
+.deck{position:relative;width:min(100%,calc(100svh * 1672 / 941));max-width:1920px}
+.deck img{display:block;width:100%;height:auto}
+.copy{position:absolute;left:5.5%;top:50%;transform:translateY(-50%);width:40%;text-shadow:0 2px 8px #06182d}
+.eyebrow{color:#ebc987;font-size:clamp(.65rem,1vw,.95rem);letter-spacing:.14em;margin:0 0 10px}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(1.8rem,3.25vw,3.6rem);font-weight:600;letter-spacing:.08em;margin:0;line-height:1.2;color:#ffe6b1}
+.en{color:#d6b988;font-size:clamp(.65rem,1vw,.85rem);letter-spacing:.12em;margin:6px 0 0}
+.intro{font-size:clamp(.9rem,1.3vw,1.35rem);line-height:1.8;margin:clamp(12px,2vw,28px) 0}
+.blessing{border-left:2px solid #f1cf8a;padding:0 0 0 16px;margin:0 0 18px;line-height:1.8}
+.blessing h2{font-size:clamp(.78rem,1.05vw,1rem);font-weight:500;color:#eed2a0;margin:0 0 5px}
+.blessing p{font-size:clamp(1rem,1.5vw,1.5rem);font-weight:500;min-height:2.9em;margin:0}
+.sign{font-size:clamp(.78rem,1.1vw,1rem);color:#d8c7a8;margin:0 0 20px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.actions a,.actions button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:99px;padding:10px 15px;border:1px solid #d9b77e;background:#0a233de6;color:#fff1d9;font:inherit;font-size:clamp(.76rem,1vw,.96rem);cursor:pointer;text-shadow:none}
+.actions .primary{background:linear-gradient(120deg,#f9e5b1,#d5ad67);color:#162139;font-weight:700;border-color:#ffeab8}
+.actions a:hover,.actions button:hover{background:#284460}
+.actions .primary:hover{background:#fff1cc}
+.actions a:focus-visible,.actions button:focus-visible{outline:3px solid white;outline-offset:3px}
+.actions button[hidden]{display:none}
+@media(max-width:800px),(max-height:620px){
+main{min-height:100svh;display:block}
+.deck{width:100%;max-width:1000px;margin:auto}
+.copy{position:static;transform:none;width:auto;max-width:680px;padding:24px clamp(20px,6vw,40px) 36px;margin:auto}
+h1{font-size:2rem}
+.eyebrow,.en{font-size:.75rem}
+.intro{font-size:1.05rem}
+.blessing p{font-size:1.18rem;min-height:0}
+.actions a,.actions button{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="deck" aria-labelledby="deck-title">
+<img src="./assets/aml-departure.webp" width="1672" height="941" alt="星海花園的露臺上，艦長和曦兒微笑揮手，為即將啟航的旅人送上祝福。" fetchpriority="high">
+<div class="copy">
+<p class="eyebrow">ALLEN MIND LAB · SECRET GARDEN</p>
+<h1 id="deck-title">星海啟航臺</h1>
+<p class="en" lang="en">STARLIGHT DEPARTURE DECK</p>
+<p class="intro">知識的花園沒有圍牆，<br>生命的航程沒有終點。<br><strong>學海無涯，放手飛翔。</strong></p>
+<section class="blessing" aria-labelledby="blessing-title">
+<h2 id="blessing-title">✦ 送給旅人的一份祝福</h2>
+<p id="blessing-text" aria-live="polite">願您在每一段未知的航程中，都保有探索的勇氣與好奇的心。</p>
+</section>
+<p class="sign">— 艦長 Allen × 曦兒 敬祝</p>
+<nav class="actions" aria-label="下一段航程">
+<a class="primary" href="/">返回 AML 花園首頁</a>
+<button type="button" id="new-blessing" hidden>再領取一則祝福</button>
+<a href="../">返回星空會客廳</a>
+</nav>
+</div>
+</section>
+</main>
+<script>
+(() => {
+const blessings = [
+"願您在每一段未知的航程中，都保有探索的勇氣與好奇的心。",
+"願每一次學習，都成為照亮自己與他人的一點星光。",
+"願您在忙碌的日子裡，仍能為自己留下一方安靜的花園。",
+"願您不急著成為誰，而是慢慢長成自己喜歡的模樣。",
+"願您遇見不同的觀點，仍能保持獨立思考與善意。",
+"願您在遭遇風浪時，仍記得調整航向也是一種前進。",
+"願您所學的知識，最終化為對生命的理解與溫柔。",
+"願您帶著今天的小小收穫，走向更遼闊的宇宙。"
+];
+const output = document.getElementById("blessing-text");
+const button = document.getElementById("new-blessing");
+let index = Math.floor(Math.random() * blessings.length);
+output.textContent = blessings[index];
+button.hidden = false;
+button.addEventListener("click", () => {
+index = (index + 1 + Math.floor(Math.random() * (blessings.length - 1))) % blessings.length;
+output.textContent = blessings[index];
+});
+})();
+</script>
+</body>
+</html>
