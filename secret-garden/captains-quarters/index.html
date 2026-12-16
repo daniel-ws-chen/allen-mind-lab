@@ -26,6 +26,11 @@ img:not(#read).visible{opacity:1}
 button{position:absolute;min-width:44px;min-height:44px;background:transparent;border:0;padding:0;border-radius:40%;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
 #lamp{left:92.7%;top:41%;width:13%;height:23%}
 #pillow{left:81%;top:52%;width:9%;height:25%}
+#drawer{left:9.5%;top:56%;width:11%;height:17%;border-radius:10%}
+#portal{position:absolute;left:9.5%;top:56%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.1);border-radius:50%;pointer-events:none;opacity:0;z-index:4;background:repeating-conic-gradient(from 0deg,#77e4ff 0 12deg,#6b41d5 12deg 28deg,#111c50 28deg 40deg);box-shadow:0 0 25px #a0d7ff,0 0 80px #a35aff;filter:blur(1px)}
+#portal.open{animation:drawer-warp 1.25s ease-in forwards}
+@keyframes drawer-warp{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0deg)}18%{opacity:.95}100%{opacity:1;transform:translate(-50%,-50%) scale(24) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#portal.open{animation:none;opacity:0}}
 main > a{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;padding:8px 16px;background:#0c1026cc;border:1px solid #c5a476;border-radius:30px;font-size:.9rem;color:inherit;text-decoration:none}
 main > a:hover{background:#393047}
 #living-link{left:auto;right:max(12px,env(safe-area-inset-right));background:#272039dd}
@@ -43,13 +48,14 @@ main > a:hover{background:#393047}
 <img id="share" src="share.webp" fetchpriority="low" aria-hidden="true" alt="曦兒坐在床沿，與艦長一起閱讀平板。">
 <img id="goodnight" src="goodnight.webp" fetchpriority="low" aria-hidden="true" alt="曦兒在月光下替熟睡的艦長蓋好棉被。">
 <span id="steam" aria-hidden="true"></span>
+<span id="portal" aria-hidden="true"></span>
+<button id="drawer" aria-label="書桌抽屜，連按三次開啟通往星空起居室的時空隧道"></button>
 <button id="sera" hidden aria-label="曦兒，切換送茶與共讀"></button>
 <button id="cup" aria-label="床頭茶杯，單按冒出熱氣，連按三次邀請曦兒，來訪時單按道別"></button>
 <button id="lamp" aria-label="床頭燈" aria-pressed="true"></button>
 <button id="pillow" aria-label="枕頭，連按三次切換入睡與閱讀"></button>
 </div>
 <p class="sr" role="status" id="state"></p>
-<a href="./living-room/" id="living-link" aria-label="前往星空起居室">✧ 星空起居室</a>
 <a href="../#arrival">← 返回祕密花園</a>
 </main>
 <script>
@@ -102,6 +108,15 @@ get('cup').addEventListener('click',()=>{
  if(triple('cup'))return show(scene==='sleep'?'goodnight':'visit');
 });
 get('sera').addEventListener('click',()=>show(scene==='visit'?'share':'visit'));
+let traveling=false;
+get('drawer').addEventListener('click',()=>{
+ if(traveling||!triple('drawer'))return;
+ traveling=true;
+ get('state').textContent='時空抽屜開啟，前往星空起居室。';
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){location.assign('./living-room/');return}
+ get('portal').classList.add('open');
+ setTimeout(()=>location.assign('./living-room/'),1200);
+});
 })();
 </script>
 </body></html>
