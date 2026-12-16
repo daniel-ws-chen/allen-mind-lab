@@ -25,6 +25,12 @@
       "database_id": "fb8781f9-da11-4e3f-9655-3820f6d45566"
     }
   ],
+  "send_email": [
+    {
+      "name": "LOUNGE_MAIL",
+      "allowed_sender_addresses": ["starlight@notify.allenmindlab.com"]
+    }
+  ],
   "ratelimits": [
     {
       "name": "LOUNGE_LIMIT",
