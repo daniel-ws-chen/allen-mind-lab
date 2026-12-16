@@ -1,3 +1,4 @@
+import { readBoard } from "./lounge-featured.js";
 // Separate public guestbook database; never fall back to env.DB.
 const prefix="/api/starlight-lounge/";
 const planets=["earth","mars","moon","other"], colors=["gold","purple","green","pink","blue"];
@@ -10,8 +11,9 @@ export async function handleLounge(request,env,url,ctx){
  const db=env.LOUNGE_DB;
  try{
  if(request.method==="GET"){
-  const r=await db.prepare("SELECT id,nickname,message,color,planet,created_at FROM lounge_notes WHERE status='approved' ORDER BY created_at DESC LIMIT 60").all();
-  return reply({notes:r.results});
+  const offset=Number(url.searchParams.get("offset")||0);
+  if(!Number.isSafeInteger(offset)||offset<0||offset>100000||offset%6!==0)return reply({error:"invalid_request"},400);
+  return reply(await readBoard(db,offset));
  }
  if(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json"))return reply({error:"invalid_request"},403);
  // Fail closed unless a separate Cloudflare rate-limiting binding is enabled.
