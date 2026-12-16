@@ -23,9 +23,9 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 .quiet .shade{display:none}.quiet .scene img{object-fit:contain}.quiet .scene{background:#100c09}
 @media(max-width:700px) and (orientation:portrait){main{min-height:100svh;justify-content:flex-start}.scene{position:relative;inset:auto;z-index:0;width:100%;order:1;background:#17110d}.scene img{width:100%;height:auto;object-fit:contain}.shade{display:none}header{order:0;padding:14px 16px}.copy{order:2;width:100%;text-align:center;padding:28px 22px 40px;margin:auto 0}.brand{font-size:.65rem}.quiet main{justify-content:center}.quiet .scene{order:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-/* Hidden tassel hotspot follows the actual image crop. */
-#spa-entry{position:absolute;z-index:1;min-height:0;min-width:0;padding:0;border:0;background:transparent;backdrop-filter:none;border-radius:8px;transform:translate(-50%,-50%);touch-action:manipulation}
-#spa-entry:hover{background:transparent}#spa-entry:focus-visible{outline:2px solid #ffe49a}
+/* Hidden hotspots follow the actual image crop. */
+#spa-entry,#telescope-entry{position:absolute;z-index:1;min-height:0;min-width:0;padding:0;border:0;background:transparent;backdrop-filter:none;border-radius:8px;transform:translate(-50%,-50%);touch-action:manipulation}
+#spa-entry:hover,#telescope-entry:hover,#telescope-entry:active{background:transparent}#spa-entry:focus-visible,#telescope-entry:focus-visible{outline:2px solid #ffe49a}
 #spa-exit{position:fixed;right:16px;bottom:16px;z-index:6}
 #spa-status{position:fixed;bottom:72px;right:16px;z-index:7;background:#211710;padding:8px 14px;border-radius:8px}
 .spa .scene{background:#100c09}.spa .scene img{object-fit:contain}.spa .shade{display:none}
@@ -35,7 +35,7 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 </head>
 <body>
 <main>
-<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="曦兒流蘇，連按三次開啟星空泡泡浴"></button></figure>
+<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="曦兒流蘇，連按三次開啟星空泡泡浴"></button><button id="telescope-entry" type="button" aria-label="望遠鏡，連按三次開啟艦長留言審核室（新分頁）"></button></figure>
 <div class="shade" aria-hidden="true"></div>
 <header id="toolbar"><span class="brand">ALLEN MIND LAB ／ SECRET CHAMBER</span><a href="../#arrival">⚓ 返回祕密花園</a></header>
 <section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><p class="note">金羊迎春 · 休憩版</p></section>
@@ -50,8 +50,9 @@ const q=document.getElementById('quiet'),r=document.getElementById('restore'),co
 function rest(on){document.body.classList.toggle('quiet',on);copy.hidden=on;toolbar.hidden=on;r.hidden=!on;(on?r:q).focus({preventScroll:true});}
 q.addEventListener('click',()=>rest(true));r.addEventListener('click',()=>rest(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!r.hidden)rest(false)});
 const portrait=document.getElementById('portrait'), entry=document.getElementById('spa-entry'), exit=document.getElementById('spa-exit'), status=document.getElementById('spa-status');
+const telescope=document.getElementById('telescope-entry');
 const loungeSrc=portrait.getAttribute('src'), loungeAlt=portrait.alt, spaSrc='./assets/sera-starlight-spa.webp';
-let spa=false, previousQuiet=false, loading=false, firstTap=0, tapCount=0;
+let spa=false, previousQuiet=false, loading=false, firstTap=0, tapCount=0, telescopeFirst=0, telescopeCount=0;
 function alignTassel(){
   if(spa)return;
   const w=portrait.clientWidth,h=portrait.clientHeight;
@@ -63,8 +64,21 @@ function alignTassel(){
   entry.style.top=(portrait.offsetTop+(h-ih)/2+ih*.694)+'px';
   entry.style.width=Math.max(44,iw*.052)+'px';
   entry.style.height=Math.max(44,ih*.14)+'px';
+  // The brass telescope is centered around 46.7% x, 26% y in the original scene.
+  telescope.style.left=(portrait.offsetLeft+(w-iw)/2+iw*.467)+'px';
+  telescope.style.top=(portrait.offsetTop+(h-ih)/2+ih*.26)+'px';
+  telescope.style.width=Math.max(44,iw*.088)+'px';
+  telescope.style.height=Math.max(44,ih*.18)+'px';
 }
 new ResizeObserver(alignTassel).observe(portrait);portrait.addEventListener('load',alignTassel);window.addEventListener('resize',alignTassel);q.addEventListener('click',()=>requestAnimationFrame(alignTassel));r.addEventListener('click',()=>requestAnimationFrame(alignTassel));alignTassel();
+telescope.addEventListener('click',()=>{
+ if(spa||loading)return;
+ const now=performance.now();
+ if(!telescopeCount||now-telescopeFirst>3000){telescopeFirst=now;telescopeCount=0;}
+ if(++telescopeCount!==3)return;
+ telescopeCount=0;
+ window.open('/api/starlight-lounge/admin/','_blank','noopener,noreferrer');
+});
 entry.addEventListener('click',()=>{
  if(spa||loading)return;
  const now=performance.now();
@@ -72,11 +86,11 @@ entry.addEventListener('click',()=>{
  if(++tapCount!==3)return;
  tapCount=0;loading=true;entry.disabled=true;status.hidden=true;
  const img=new Image();
- img.onload=()=>{loading=false;entry.disabled=false;previousQuiet=document.body.classList.contains('quiet');spa=true;document.body.classList.add('spa','quiet');toolbar.hidden=true;copy.hidden=true;r.hidden=true;entry.hidden=true;portrait.width=1685;portrait.height=933;portrait.alt='星空泡泡浴，暖金浴缸、玫瑰花瓣與窗外星空';portrait.src=spaSrc;exit.hidden=false;exit.focus({preventScroll:true});};
+ img.onload=()=>{loading=false;entry.disabled=false;previousQuiet=document.body.classList.contains('quiet');spa=true;document.body.classList.add('spa','quiet');toolbar.hidden=true;copy.hidden=true;r.hidden=true;entry.hidden=true;telescope.hidden=true;telescopeCount=0;portrait.width=1685;portrait.height=933;portrait.alt='星空泡泡浴，暖金浴缸、玫瑰花瓣與窗外星空';portrait.src=spaSrc;exit.hidden=false;exit.focus({preventScroll:true});};
  img.onerror=()=>{loading=false;entry.disabled=false;status.textContent='星空泡泡浴尚未開放，請稍後再試。';status.hidden=false;};
  img.src=spaSrc;
 });
-function leaveSpa(){if(!spa)return;spa=false;document.body.classList.remove('spa');portrait.width=1672;portrait.height=941;portrait.alt=loungeAlt;portrait.src=loungeSrc;exit.hidden=true;entry.hidden=false;rest(previousQuiet);requestAnimationFrame(()=>{alignTassel();entry.focus({preventScroll:true});});}
+function leaveSpa(){if(!spa)return;spa=false;document.body.classList.remove('spa');portrait.width=1672;portrait.height=941;portrait.alt=loungeAlt;portrait.src=loungeSrc;exit.hidden=true;entry.hidden=false;telescope.hidden=false;rest(previousQuiet);requestAnimationFrame(()=>{alignTassel();entry.focus({preventScroll:true});});}
 exit.addEventListener('click',leaveSpa);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&spa)leaveSpa();});
 </script>
 </body></html>
