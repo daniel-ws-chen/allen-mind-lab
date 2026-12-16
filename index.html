@@ -1189,6 +1189,13 @@
 .aml-map-hotspot--learn{left:76.6%;top:20.7%;width:18%}
 .aml-map-hotspot--play{left:4.6%;top:56%;width:17.6%}
 .aml-map-hotspot--about{left:77.7%;top:56%;width:16.8%}
+
+/* Main pavilion: visible entry to the Starlight Lounge, independent of Xier's guide. */
+.aml-map-frame>a.aml-map-hotspot--lounge{display:block;left:52%;top:39.2%;width:13%;height:23%;min-width:44px;min-height:44px;z-index:8;border-radius:14px;transform:none}
+.aml-map-hotspot--lounge .lounge-map-label{position:absolute;left:50%;top:0;transform:translate(-50%,-65%);white-space:nowrap;background:#142b40;color:#fff2d2;border:1px solid #e4c58a;border-radius:99px;padding:5px 10px;font-size:clamp(.68rem,1.05vw,.95rem);font-weight:700;line-height:1.2;box-shadow:0 2px 9px #102a3d45;pointer-events:none}
+.aml-map-frame>a.aml-map-hotspot--lounge:is(:hover,:focus-visible){transform:none;outline:3px solid #fff1c6;outline-offset:0;border-color:#a27b35;background:#fff8d91c}
+@media(max-width:760px){.aml-map-frame>a.aml-map-hotspot--lounge{display:block;min-width:44px;min-height:44px}.aml-map-hotspot--lounge .lounge-map-label{font-size:11px;padding:3px 6px;transform:translate(-50%,-58%)}}
+
 .aml-route-cards{display:none}
 .aml-fleet-note{text-align:center;color:#50635e;font-size:.9rem;margin:18px auto 0;padding:0 6vw}
 @media(max-width:760px){
@@ -1391,10 +1398,6 @@ document.addEventListener('error',event=>{
   .aml-route-cards a{gap:8px;padding:14px}
 }
 
-.aml-home-lounge-shortcut a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-height:46px;padding:10px 18px;border:1px solid #b99556;border-radius:24px;background:#142b40;color:#fff1cf;font-weight:700;text-decoration:none;line-height:1.35}
-.aml-home-lounge-shortcut a small{color:#ffe0a0;font-weight:400;font-size:.8rem}
-.aml-home-lounge-shortcut a:hover{background:#25435b;text-decoration:underline}
-@media(max-width:760px){.aml-home-lounge-shortcut{grid-column:1/-1}.aml-home-lounge-shortcut a small{display:inline}.aml-home-lounge-shortcut a{border-radius:12px;padding:12px 16px}}
 .aml-home-topics{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:1120px;margin:24px auto 0}
 .aml-home-topics strong{color:#17313a;margin-right:8px}
 .aml-home-topics a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:1px solid #8fa9a4;border-radius:24px;color:#204e49;background:white;text-decoration:none;font-weight:600}
@@ -1437,17 +1440,18 @@ document.addEventListener('error',event=>{
 <main class="aml-fleet-home" id="aml-main">
 <section class="aml-map-wrap" id="aml-map" aria-label="Allen Mind Lab 全館導覽地圖">
   <div class="aml-map-frame">
-    <img src="/images/aml-campus-map.webp" srcset="/images/home/campus-768.webp 768w, /images/home/campus-1152.webp 1152w, /images/aml-campus-map.webp 1672w" sizes="(max-width: 760px) 92vw, (max-width: 1360px) 94vw, 1280px" alt="曦兒帶領訪客探索 Allen Mind Lab 園區，包含知識館藏、閱讀路徑、互動實驗室與 AML 辦公室四個入口" fetchpriority="high" decoding="async" loading="eager" width="1672" height="940"/>
+    <img src="/images/aml-campus-map.webp" srcset="/images/home/campus-768.webp 768w, /images/home/campus-1152.webp 1152w, /images/aml-campus-map.webp 1672w" sizes="(max-width: 760px) 92vw, (max-width: 1360px) 94vw, 1280px" alt="曦兒帶領訪客探索 Allen Mind Lab 園區，包含知識館藏、閱讀路徑、互動實驗室與 AML 辦公室四個入口，中央玻璃穹頂主館可進入星空會客廳" fetchpriority="high" decoding="async" loading="eager" width="1672" height="940"/>
     <a class="aml-event-horizon" href="/secret-garden/#rift" aria-label="調查紫色黑洞，進入曦兒的祕密基地" title="偵測到時空異常……"><span class="aml-sr-only">曦兒的祕密基地</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--read" href="/articles.html" aria-label="我想探索知識館藏，前往主題館藏"><span class="aml-sr-only">閱讀文章</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--learn" href="/reading-paths.html" aria-label="我有一個問題或主題想找方向，前往閱讀路徑"><span class="aml-sr-only">閱讀路徑</span></a>
     <a class="aml-map-hotspot aml-map-hotspot--play" href="/tools.html" aria-label="前往互動實驗室，探索體驗與智能支援"><span class="aml-sr-only">互動實驗室</span></a>
-    <a class="aml-map-hotspot aml-map-hotspot--about" href="/about.html" aria-label="我想進一步了解 AML，前往 About"><span class="aml-sr-only">了解 AML</span></a><button class="aml-xier-hotspot" id="amlXierOpen" type="button" aria-label="需要一點方向嗎？開啟曦兒 AML 導航" aria-haspopup="dialog"><span class="aml-sr-only">開啟曦兒 AML 導航</span></button>
+    <a class="aml-map-hotspot aml-map-hotspot--about" href="/about.html" aria-label="我想進一步了解 AML，前往 About"><span class="aml-sr-only">了解 AML</span></a>
+    <a class="aml-map-hotspot aml-map-hotspot--lounge" href="/starlight-lounge/" aria-label="Allen Mind Lab 主館，進入星空會客廳" title="進入星空會客廳"><span class="lounge-map-label" aria-hidden="true">✦ 星空會客廳</span></a>
+    <button class="aml-xier-hotspot" id="amlXierOpen" type="button" aria-label="需要一點方向嗎？開啟曦兒 AML 導航" aria-haspopup="dialog"><span class="aml-sr-only">開啟曦兒 AML 導航</span></button>
   </div>
-  <nav class="aml-home-shortcuts" aria-label="館藏、搜尋與會客廳">
+  <nav class="aml-home-shortcuts" aria-label="館藏與搜尋">
     <div class="aml-home-library-shortcut"><a href="/library.html"><span class="aml-wide-label">瀏覽</span>完整<span class="aml-wide-label">文章</span>館藏<span class="aml-wide-label" aria-hidden="true"> →</span></a></div>
     <div class="aml-search-entry"><a href="/search.html"><span aria-hidden="true">🔎</span> 搜尋 AML <small>文章・學習・工具・資源</small></a></div>
-    <div class="aml-home-lounge-shortcut"><a href="/starlight-lounge/"><span aria-hidden="true">✦</span> 星空會客廳 <small>喝杯茶，留下星光</small></a></div>
   </nav>
   <div class="aml-route-cards" aria-label="手機版 AML 分館入口">
     <a href="/articles.html"><div><strong>📖 我想探索知識館藏</strong><span>從主題館藏開始</span></div><b>→</b></a>
