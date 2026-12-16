@@ -12,8 +12,17 @@ main{display:grid;min-height:100svh;place-items:center;background:radial-gradien
 .room{position:relative;width:min(100%,calc(100svh * 1672 / 941));aspect-ratio:1672/941}
 img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s ease,filter 1.2s ease}
 .dim #read{filter:brightness(.54) saturate(.82)}
-#sleep{opacity:0}
-.asleep #sleep{opacity:1}
+img:not(#read){opacity:0}
+img:not(#read).visible{opacity:1}
+.dim #visit,.dim #share{filter:brightness(.54) saturate(.82)}
+#cup{left:84.8%;top:72.5%;width:7%;height:10%}
+#sera{left:29%;top:38%;width:16%;height:58%}
+[data-scene="share"] #sera{left:44%;top:41%;width:18%;height:50%}
+#steam{position:absolute;bottom:30%;left:84.7%;height:10%;width:2%;pointer-events:none;opacity:0;border-left:3px solid #fff;border-radius:50%;filter:blur(2px)}
+#steam:after{content:"";position:absolute;inset:12% 0 0 18%;border-right:3px solid white;border-radius:50%}
+#steam.rise{animation:rise 2.5s ease-out}
+@keyframes rise{0%{opacity:0;transform:scale(.4)}25%{opacity:.85}100%{opacity:0;transform:translate(-40%,-75%) scale(1.35)}}
+@media(prefers-reduced-motion:reduce){#steam.rise{animation:none}}
 button{position:absolute;min-width:44px;min-height:44px;background:transparent;border:0;padding:0;border-radius:40%;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
 #lamp{left:92.7%;top:41%;width:13%;height:23%}
 #pillow{left:81%;top:52%;width:9%;height:25%}
@@ -29,6 +38,12 @@ a:hover{background:#393047}
 <div class="room">
 <img id="read" width="1672" height="941" src="read.webp" alt="艦長穿著深藍色睡衣，倚在枕頭上讀平板。書櫃掛著鹿角蕨，窗外是銀河與地球。">
 <img id="sleep" width="1672" height="941" src="sleep.webp" fetchpriority="low" aria-hidden="true" alt="艦長已經睡著，眼鏡擱在茶杯旁，星光照亮床邊。">
+<img id="visit" src="visit.webp" fetchpriority="low" aria-hidden="true" alt="曦兒端著熱茶與馬卡龍來到床邊。">
+<img id="share" src="share.webp" fetchpriority="low" aria-hidden="true" alt="曦兒坐在床沿，與艦長一起閱讀平板。">
+<img id="goodnight" src="goodnight.webp" fetchpriority="low" aria-hidden="true" alt="曦兒在月光下替熟睡的艦長蓋好棉被。">
+<span id="steam" aria-hidden="true"></span>
+<button id="sera" hidden aria-label="曦兒，切換送茶與共讀"></button>
+<button id="cup" aria-label="床頭茶杯，單按冒出熱氣，連按三次邀請曦兒，來訪時單按道別"></button>
 <button id="lamp" aria-label="床頭燈" aria-pressed="true"></button>
 <button id="pillow" aria-label="枕頭，連按三次切換入睡與閱讀"></button>
 </div>
@@ -38,33 +53,53 @@ a:hover{background:#393047}
 <script>
 (()=>{
 const room=document.querySelector('.room'),get=id=>document.getElementById(id);
-let count=0,start=0,mode='read',version=0;
-async function show(next){
- const current=++version;
- count=0;
- if(next==='sleep'){
-  try{await get('sleep').decode()}catch{
-   if(current===version){get('state').textContent='夜景暫時無法載入。';get('state').classList.remove('sr')}
-   return;
-  }
- }
- if(current!==version)return;
- mode=next;
- const resting=mode==='sleep';
- room.classList.toggle('asleep',resting);
- room.classList.toggle('dim',mode!=='read');
- get('read').setAttribute('aria-hidden',String(resting));
- get('sleep').setAttribute('aria-hidden',String(!resting));
- get('lamp').setAttribute('aria-pressed',String(mode==='read'));
- get('state').classList.add('sr');
- get('state').textContent=resting?'晚安，艦長。':mode==='read'?'閱讀燈已亮起。':'燈光已調暗。';
-}
-get('lamp').addEventListener('click',()=>show(mode==='read'?'dim':'read'));
-get('pillow').addEventListener('click',()=>{
+const names={read:'星空夜讀',sleep:'晚安，艦長。',visit:'深夜送茶',share:'星夜陪伴',goodnight:'曦兒替艦長蓋好了棉被。'};
+let scene='read',dim=false,version=0,timer,key='',start=0,count=0;
+function triple(id){
  const now=performance.now();
- if(!count||now-start>3000){start=now;count=0}
- if(++count===3)show(mode==='sleep'?'read':'sleep');
+ if(key!==id||now-start>3000){key=id;start=now;count=0}
+ if(++count<3)return false;
+ key='';return true;
+}
+async function show(next){
+ const ticket=++version;
+ key='';
+ try{await get(next).decode()}catch{
+  if(ticket===version){get('state').textContent='場景載入失敗，請重新整理。';get('state').classList.remove('sr')}
+  return;
+ }
+ if(ticket!==version)return;
+ clearTimeout(timer);
+ scene=next;
+ const resting=scene==='sleep'||scene==='goodnight';
+ if(resting)dim=false;
+ room.dataset.scene=scene;
+ room.classList.toggle('dim',dim);
+ for(const id of Object.keys(names)){
+  get(id).setAttribute('aria-hidden',String(scene!==id));
+  if(id!=='read')get(id).classList.toggle('visible',id===scene);
+ }
+ get('sera').hidden=!['visit','share'].includes(scene);
+ get('lamp').setAttribute('aria-pressed',String(!resting&&!dim));
+ get('state').classList.add('sr');
+ get('state').textContent=names[scene]+(dim?'，燈光已調暗。':'');
+ if(scene==='goodnight')timer=setTimeout(()=>show('sleep'),10000);
+}
+get('lamp').addEventListener('click',()=>{
+ if(['sleep','goodnight'].includes(scene))return show('read');
+ dim=!dim;return show(scene);
 });
+get('pillow').addEventListener('click',()=>{
+ if(triple('pillow'))return show(['sleep','goodnight'].includes(scene)?'read':'sleep');
+});
+get('cup').addEventListener('click',()=>{
+ if(scene==='goodnight')return show('sleep');
+ if(scene==='visit'||scene==='share')return show('read');
+ const steam=get('steam');
+ steam.classList.remove('rise');void steam.offsetWidth;steam.classList.add('rise');
+ if(triple('cup'))return show(scene==='sleep'?'goodnight':'visit');
+});
+get('sera').addEventListener('click',()=>show(scene==='visit'?'share':'visit'));
 })();
 </script>
 </body></html>
