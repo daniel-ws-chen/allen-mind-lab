@@ -31,11 +31,19 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 .spa .scene{background:#100c09}.spa .scene img{object-fit:contain}.spa .shade{display:none}
 .spa main{justify-content:center}
 @media(max-width:700px) and (orientation:portrait){.spa .scene{order:0}}
+/* Bedroom interactions remain anchored to the displayed artwork. */
+#bedroom-entry,.bedroom-hotspot{position:absolute;z-index:2;min-width:0;min-height:0;padding:0;border:0;background:transparent!important;backdrop-filter:none;border-radius:8px;transform:translate(-50%,-50%);touch-action:manipulation}
+#bedroom-entry:focus-visible,.bedroom-hotspot:focus-visible{outline:2px solid #ffe49a}
+.bedroom .scene img{transition:filter .35s ease}
+.bedroom.dim .scene img{filter:brightness(.65)}
+.bedroom.night .scene img{filter:brightness(.34) saturate(.78)}
+@media(prefers-reduced-motion:reduce){.bedroom .scene img{transition:none}}
+#spa-status{max-width:min(90vw,440px);line-height:1.55;pointer-events:none}
 </style>
 </head>
 <body>
 <main>
-<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="曦兒流蘇，連按三次開啟星空泡泡浴"></button><button id="telescope-entry" type="button" aria-label="望遠鏡，連按三次開啟艦長留言審核室（新分頁）"></button></figure>
+<figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="曦兒流蘇，連按三次開啟星空泡泡浴"></button><button id="telescope-entry" type="button" aria-label="望遠鏡，連按三次開啟艦長留言審核室（新分頁）"></button><button id="bedroom-entry" type="button" aria-label="玫瑰花瓣，連按三次進入曦兒密寢" hidden></button><button id="bed-lamp" class="bedroom-hotspot" type="button" aria-label="床頭燈，切換明暗" aria-pressed="false" hidden></button><button id="bed-tablet" class="bedroom-hotspot" type="button" aria-label="平板，看盤彩蛋" hidden></button><button id="bed-sheep" class="bedroom-hotspot" type="button" aria-label="金羊布偶，吉祥話" hidden></button><button id="bed-curtain" class="bedroom-hotspot" type="button" aria-label="窗簾，夜間休息模式" aria-pressed="false" hidden></button></figure>
 <div class="shade" aria-hidden="true"></div>
 <header id="toolbar"><span class="brand">ALLEN MIND LAB ／ SECRET CHAMBER</span><a href="../#arrival">⚓ 返回祕密花園</a></header>
 <section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><p class="note">金羊迎春 · 休憩版</p></section>
@@ -52,9 +60,13 @@ q.addEventListener('click',()=>rest(true));r.addEventListener('click',()=>rest(f
 const portrait=document.getElementById('portrait'), entry=document.getElementById('spa-entry'), exit=document.getElementById('spa-exit'), status=document.getElementById('spa-status');
 const telescope=document.getElementById('telescope-entry');
 const loungeSrc=portrait.getAttribute('src'), loungeAlt=portrait.alt, spaSrc='./assets/sera-starlight-spa.webp';
+const bedroomEntry=document.getElementById('bedroom-entry'), lamp=document.getElementById('bed-lamp'), tablet=document.getElementById('bed-tablet'), sheep=document.getElementById('bed-sheep'), curtain=document.getElementById('bed-curtain');
+const bedroomSrc='./assets/sera-secret-bedroom.webp', spaAlt='星空泡泡浴，暖金浴缸、玫瑰花瓣與窗外星空';
+const bedroomControls=[lamp,tablet,sheep,curtain];
+let bedroom=false, petals=0, petalFirst=0, toastTimer, light='bright', lastSheep=-1;
 let spa=false, previousQuiet=false, loading=false, firstTap=0, tapCount=0, telescopeFirst=0, telescopeCount=0;
 function alignTassel(){
-  if(spa)return;
+  if(spa){alignPrivateScene();return;}
   const w=portrait.clientWidth,h=portrait.clientHeight;
   if(!w||!h)return;
   const fit=getComputedStyle(portrait).objectFit;
@@ -86,11 +98,63 @@ entry.addEventListener('click',()=>{
  if(++tapCount!==3)return;
  tapCount=0;loading=true;entry.disabled=true;status.hidden=true;
  const img=new Image();
- img.onload=()=>{loading=false;entry.disabled=false;previousQuiet=document.body.classList.contains('quiet');spa=true;document.body.classList.add('spa','quiet');toolbar.hidden=true;copy.hidden=true;r.hidden=true;entry.hidden=true;telescope.hidden=true;telescopeCount=0;portrait.width=1685;portrait.height=933;portrait.alt='星空泡泡浴，暖金浴缸、玫瑰花瓣與窗外星空';portrait.src=spaSrc;exit.hidden=false;exit.focus({preventScroll:true});};
+ img.onload=()=>{loading=false;entry.disabled=false;previousQuiet=document.body.classList.contains('quiet');spa=true;document.body.classList.add('spa','quiet');toolbar.hidden=true;copy.hidden=true;r.hidden=true;entry.hidden=true;telescope.hidden=true;telescopeCount=0;portrait.width=1685;portrait.height=933;portrait.alt=spaAlt;portrait.src=spaSrc;bedroomEntry.hidden=false;petals=0;exit.hidden=false;requestAnimationFrame(alignPrivateScene);exit.focus({preventScroll:true});};
  img.onerror=()=>{loading=false;entry.disabled=false;status.textContent='星空泡泡浴尚未開放，請稍後再試。';status.hidden=false;};
  img.src=spaSrc;
 });
-function leaveSpa(){if(!spa)return;spa=false;document.body.classList.remove('spa');portrait.width=1672;portrait.height=941;portrait.alt=loungeAlt;portrait.src=loungeSrc;exit.hidden=true;entry.hidden=false;telescope.hidden=false;rest(previousQuiet);requestAnimationFrame(()=>{alignTassel();entry.focus({preventScroll:true});});}
+function leaveSpa(){if(!spa||loading)return;if(bedroom){leaveBedroom();return;}spa=false;bedroomEntry.hidden=true;petals=0;clearToast();document.body.classList.remove('spa');portrait.width=1672;portrait.height=941;portrait.alt=loungeAlt;portrait.src=loungeSrc;exit.hidden=true;entry.hidden=false;telescope.hidden=false;rest(previousQuiet);requestAnimationFrame(()=>{alignTassel();entry.focus({preventScroll:true});});}
+function anchor(button,x,y,ww,hh,iw,ih,w,h){
+ const ox=portrait.offsetLeft+(w-iw)/2,oy=portrait.offsetTop+(h-ih)/2;
+ button.style.left=(ox+iw*x)+'px';button.style.top=(oy+ih*y)+'px';
+ button.style.width=Math.max(44,iw*ww)+'px';button.style.height=Math.max(44,ih*hh)+'px';
+}
+function alignPrivateScene(){
+ if(!spa)return;
+ const w=portrait.clientWidth,h=portrait.clientHeight;
+ if(!w||!h)return;
+ const sw=bedroom?1672:1685,sh=bedroom?941:933;
+ const scale=Math.min(w/sw,h/sh),iw=sw*scale,ih=sh*scale;
+ if(!bedroom){anchor(bedroomEntry,.505,.69,.055,.065,iw,ih,w,h);return;}
+ anchor(lamp,.055,.28,.105,.20,iw,ih,w,h);
+ anchor(tablet,.70,.60,.137,.19,iw,ih,w,h);
+ anchor(sheep,.80,.61,.085,.17,iw,ih,w,h);
+ anchor(curtain,.648,.20,.08,.21,iw,ih,w,h);
+}
+function clearToast(){clearTimeout(toastTimer);status.hidden=true;}
+function toast(message){clearToast();status.textContent=message;status.hidden=false;toastTimer=setTimeout(()=>{status.hidden=true;},4800);}
+function applyLight(mode){
+ light=mode;document.body.classList.toggle('dim',mode==='dim');document.body.classList.toggle('night',mode==='night');
+ lamp.setAttribute('aria-pressed',String(mode!=='bright'));curtain.setAttribute('aria-pressed',String(mode==='night'));
+}
+bedroomEntry.addEventListener('click',()=>{
+ if(!spa||bedroom||loading)return;
+ const now=performance.now();
+ if(!petals||now-petalFirst>3000){petalFirst=now;petals=0;}
+ if(++petals!==3)return;
+ petals=0;loading=true;bedroomEntry.disabled=true;exit.disabled=true;clearToast();
+ const img=new Image();
+ img.onload=()=>{
+  loading=false;bedroomEntry.disabled=false;exit.disabled=false;bedroom=true;
+  document.body.classList.add('bedroom');applyLight('bright');bedroomEntry.hidden=true;
+  bedroomControls.forEach(b=>b.hidden=false);
+  portrait.width=1672;portrait.height=941;portrait.alt='曦兒在星空密寢陪金羊布偶看盤，窗外是黑洞與花園';portrait.src=bedroomSrc;
+  exit.textContent='返回星空泡泡浴';requestAnimationFrame(alignPrivateScene);exit.focus({preventScroll:true});
+ };
+ img.onerror=()=>{loading=false;bedroomEntry.disabled=false;exit.disabled=false;toast('密寢海報載入失敗，請稍後再試。');};
+ img.src=bedroomSrc;
+});
+function leaveBedroom(){
+ if(!bedroom)return;
+ bedroom=false;clearToast();applyLight('bright');document.body.classList.remove('bedroom');
+ bedroomControls.forEach(b=>b.hidden=true);bedroomEntry.hidden=false;petals=0;
+ portrait.width=1685;portrait.height=933;portrait.alt=spaAlt;portrait.src=spaSrc;
+ exit.textContent='返回艦長室';requestAnimationFrame(()=>{alignPrivateScene();bedroomEntry.focus({preventScroll:true});});
+}
+lamp.addEventListener('click',()=>{if(!bedroom)return;applyLight(light==='bright'?'dim':'bright');toast(light==='dim'?'床頭燈已調暗。':'床頭燈已點亮。');});
+curtain.addEventListener('click',()=>{if(!bedroom)return;applyLight(light==='night'?'bright':'night');toast(light==='night'?'夜間休息模式。晚安，艦長。':'星光重新照亮密寢。');});
+tablet.addEventListener('click',()=>{if(bedroom)toast('艦長快看，紅棒又創新高啦！（虛構行情彩蛋）');});
+const wishes=['金羊報喜，平安順心！','紅棒長虹，好運滿艙！','羊羊得意，星光常伴！','今晚好好休息，明日再起航！'];
+sheep.addEventListener('click',()=>{if(!bedroom)return;let i=(lastSheep+1+Math.floor(Math.random()*(wishes.length-1)))%wishes.length;lastSheep=i;toast(wishes[i]);});
 exit.addEventListener('click',leaveSpa);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&spa)leaveSpa();});
 </script>
 </body></html>
