@@ -35,8 +35,10 @@ export async function authorized(request,env) {
       (claims.nbf!==undefined && (typeof claims.nbf!=="number" || claims.nbf>now))) return denied("token_time");
   if (typeof claims.email!=="string" || claims.email.toLowerCase()!==env.LOUNGE_ADMIN_EMAIL.trim().toLowerCase()) return denied("email_mismatch");
   stage="signing_keys_fetch";
-  const res=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"error"});
-  if(!res.ok)return denied(stage);
+  // Workers before the 2026-12-22 compatibility date do not support redirect:"error".
+  // Manual mode plus a successful-status check also rejects every redirect without following it.
+  const res=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"manual",headers:{Accept:"application/json"}});
+  if(!res.ok)return denied(stage+"_http_"+res.status);
   stage="signing_key_lookup";
   const jwks=await res.json();
   const jwk=jwks.keys?.find(k=>k.kid===header.kid && k.kty==="RSA" && (!k.alg || k.alg==="RS256"));
