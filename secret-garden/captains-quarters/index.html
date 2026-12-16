@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>艦長私邸｜Allen Mind Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070918;color:#ffebbc;font-family:system-ui,sans-serif}
+main{display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse,#27213e,transparent 75%)}
+.room{position:relative;width:min(100%,calc(100svh * 1672 / 941));aspect-ratio:1672/941}
+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s ease,filter 1.2s ease}
+.dim #read{filter:brightness(.54) saturate(.82)}
+#sleep{opacity:0}
+.asleep #sleep{opacity:1}
+button{position:absolute;min-width:44px;min-height:44px;background:transparent;border:0;padding:0;border-radius:40%;cursor:pointer;touch-action:manipulation;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+#lamp{left:92.7%;top:41%;width:13%;height:23%}
+#pillow{left:81%;top:52%;width:9%;height:25%}
+a{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;padding:8px 16px;background:#0c1026cc;border:1px solid #c5a476;border-radius:30px;font-size:.9rem;color:inherit;text-decoration:none}
+a:hover{background:#393047}
+:focus-visible{outline:3px solid #ffea99;outline-offset:2px;box-shadow:0 0 0 5px #191427}
+.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+</head>
+<body>
+<main aria-label="艦長私邸">
+<div class="room">
+<img id="read" width="1672" height="941" src="read.webp" alt="艦長穿著深藍色睡衣，倚在枕頭上讀平板。書櫃掛著鹿角蕨，窗外是銀河與地球。">
+<img id="sleep" width="1672" height="941" src="sleep.webp" fetchpriority="low" aria-hidden="true" alt="艦長已經睡著，眼鏡擱在茶杯旁，星光照亮床邊。">
+<button id="lamp" aria-label="床頭燈" aria-pressed="true"></button>
+<button id="pillow" aria-label="枕頭，連按三次切換入睡與閱讀"></button>
+</div>
+<p class="sr" role="status" id="state"></p>
+<a href="../#arrival">← 返回祕密花園</a>
+</main>
+<script>
+(()=>{
+const room=document.querySelector('.room'),get=id=>document.getElementById(id);
+let count=0,start=0,mode='read',version=0;
+async function show(next){
+ const current=++version;
+ count=0;
+ if(next==='sleep'){
+  try{await get('sleep').decode()}catch{
+   if(current===version){get('state').textContent='夜景暫時無法載入。';get('state').classList.remove('sr')}
+   return;
+  }
+ }
+ if(current!==version)return;
+ mode=next;
+ const resting=mode==='sleep';
+ room.classList.toggle('asleep',resting);
+ room.classList.toggle('dim',mode!=='read');
+ get('read').setAttribute('aria-hidden',String(resting));
+ get('sleep').setAttribute('aria-hidden',String(!resting));
+ get('lamp').setAttribute('aria-pressed',String(mode==='read'));
+ get('state').classList.add('sr');
+ get('state').textContent=resting?'晚安，艦長。':mode==='read'?'閱讀燈已亮起。':'燈光已調暗。';
+}
+get('lamp').addEventListener('click',()=>show(mode==='read'?'dim':'read'));
+get('pillow').addEventListener('click',()=>{
+ const now=performance.now();
+ if(!count||now-start>3000){start=now;count=0}
+ if(++count===3)show(mode==='sleep'?'read':'sleep');
+});
+})();
+</script>
+</body></html>
