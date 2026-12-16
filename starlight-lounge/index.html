@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="歡迎來到 Allen Mind Lab 星空會客廳，與艦長 Allen 和曦兒相遇，留下星光，再帶著祝福啟航。">
+<link rel="canonical" href="https://allenmindlab.com/starlight-lounge/">
+<title>星空會客廳｜Allen Mind Lab</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#100d16;color:#fff1d9;font-family:system-ui,"Noto Sans TC",sans-serif}
+main{position:relative;min-height:100svh;display:grid;place-items:center}
+.scene{display:block;width:100%;height:100svh;object-fit:contain}
+.exit{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border:1px solid #eed3a480;border-radius:99px;background:#1c1410d9;color:#fff1d9;text-decoration:none;font-size:.9rem}
+.exit:hover{background:#523b27}.exit:focus-visible{outline:3px solid #ffe49a;outline-offset:4px}
+
+.scene-wrap{position:relative;width:min(100vw,calc(100svh * 1672 / 941));aspect-ratio:1672/941}
+.scene-wrap .scene{width:100%;height:100%}
+.hotspot{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.hotspot:focus-visible{outline:3px solid #ffe49a}
+#notes-entry{left:49.5%;top:69%;width:13%;height:25%}
+dialog{width:min(680px,calc(100% - 24px));max-height:90svh;overflow:auto;border:1px solid #9e885e;border-radius:18px;background:#172039;color:#fff1d9;padding:clamp(16px,4vw,32px)}
+dialog::backdrop{background:#080c18d9}dialog h2{margin:0 0 10px;font-family:Georgia,serif}dialog p{line-height:1.65}dialog button,dialog input,dialog textarea,dialog select{font:inherit}dialog button{min-height:44px;border:1px solid #bda479;border-radius:9px;background:#4c3b32;color:#fff1d9;padding:8px 14px;cursor:pointer}dialog button:disabled{opacity:.55;cursor:not-allowed}dialog button:focus-visible,dialog input:focus-visible,dialog textarea:focus-visible,dialog select:focus-visible{outline:2px solid #ffe49a;outline-offset:3px}.close{float:right}form{display:grid;gap:10px;margin-top:20px}label{display:grid;gap:5px}input,textarea,select{width:100%;padding:10px;border:1px solid #b5a5b9;border-radius:6px;background:#242e46;color:#fff;min-height:44px}textarea{resize:vertical}.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.note{padding:14px;border-radius:5px;color:#302c29;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}.note small{display:block;text-align:right;margin-top:12px}.gold{background:#efdfae}.purple{background:#dbcaeb}.green{background:#c6dfd2}.pink{background:#edcabc}.blue{background:#c8d9ed}.hp{position:absolute;left:-10000px}.tools{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 160px)}.tools button{background:#1c1410d9;color:#fff1d9;border:1px solid #eed3a480;border-radius:99px;padding:8px 12px;min-height:44px;cursor:pointer;font:inherit;font-size:.8rem}.tools button:focus-visible{outline:2px solid #ffe49a}
+
+/* Keep the room identity visible after the welcome message fades. */
+main{background:radial-gradient(ellipse at 50% 45%,#302744 0%,#141a30 57%,#090d1b 100%)}
+main::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 8% 13%,#d6c9f0 0 1px,transparent 1.8px),radial-gradient(circle at 67% 38%,#e8d2a0 0 .8px,transparent 1.7px),radial-gradient(circle at 24% 77%,#8d9acb 0 1px,transparent 1.8px);background-size:131px 167px,197px 149px,233px 193px;opacity:.55}
+.welcome{position:fixed;z-index:2;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;color:#f8e4b7;text-shadow:0 2px 7px #080b16;pointer-events:none}
+.room-name,.welcome-message{background:linear-gradient(180deg,#10182de8,#10182dbb);border:1px solid #d2b88765;border-radius:14px;padding:8px clamp(16px,2vw,30px)}
+.welcome h1{font-family:Georgia,"Noto Serif TC",serif;font-weight:500;font-size:clamp(1.15rem,2vw,1.8rem);letter-spacing:.12em;margin:2px 0}
+.welcome .eyebrow,.welcome .english{font-size:clamp(.58rem,.8vw,.72rem);letter-spacing:.12em;margin:0;color:#e4c996}
+.welcome-message{margin-top:6px;padding:8px 14px}
+.welcome .greeting{font-size:clamp(.8rem,1.2vw,1rem);margin:0 0 4px;line-height:1.5}
+.welcome .hosts{font-size:.72rem;margin:0;color:#e4c996}
+.welcome-message.is-timed{animation:lounge-welcome-in .6s ease-out both,lounge-welcome-out 1.1s ease-in 6s forwards}
+@keyframes lounge-welcome-in{from{opacity:0}to{opacity:1}}
+@keyframes lounge-welcome-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.welcome-message.is-timed{animation:none}}
+@media(max-width:700px) and (orientation:portrait){.welcome{top:max(16px,env(safe-area-inset-top))}.room-name{padding:10px 18px}.welcome-message{max-width:100%}}
+
+#notes-dialog{width:min(820px,calc(100% - 24px))}
+.board{border:8px solid #795339;border-radius:9px;padding:clamp(12px,3vw,26px);background-color:#b18b66;background-image:radial-gradient(#8f6c4e 0.7px,transparent 1px),radial-gradient(#d1ae86 .8px,transparent 1.2px);background-size:9px 11px,13px 17px;box-shadow:inset 0 2px 12px #35241880,0 4px 12px #080b1680}
+.board .notes{gap:18px}.hosts-notes{margin-bottom:18px}.board .note{position:relative;padding:24px 15px 14px;border-radius:2px;box-shadow:2px 4px 7px #3d2a2260;line-height:1.6;transform:rotate(-1deg)}
+.board .note:nth-child(even){transform:rotate(1deg)}.board .note::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff3bc,#9c5139 55%,#583327);box-shadow:1px 2px 3px #4c302680}
+.board-section{margin:16px 0 9px;font-size:.95rem;color:#2e2119;text-shadow:0 1px #dbc4a0}.board-section[hidden],.board [hidden],#notes-pager[hidden]{display:none!important}.feature-note{outline:2px solid #eed8a0;outline-offset:2px}.notes-pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:16px}.notes-pager p{margin:0;color:#fff1d9;font-size:.85rem}.pin-label{display:block;font-size:.72rem;font-weight:700;margin-bottom:6px;color:#654b39}
+@media(max-width:480px){.board .note{transform:none!important}.board{border-width:5px}}
+
+/* The departure deck is a visible, accessible route for every guest. */
+.tools .departure-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #ffe8a6;border-radius:99px;background:linear-gradient(120deg,#f8e4b2,#d5ab63);color:#17243b;font-size:.9rem;font-weight:700;text-decoration:none;box-shadow:0 3px 16px #090d1b85}
+.tools .departure-link:hover{background:#fff1cc}
+.tools .departure-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:620px){.tools{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);left:max(16px,env(safe-area-inset-left));max-width:calc(100% - 32px)}}
+#photo-frame{left:83.5%;top:37.5%;width:14%;height:19%;border-radius:6px}
+</style>
+</head>
+<body>
+<main aria-label="星空會客廳">
+<header class="welcome" id="lounge-welcome" aria-labelledby="welcome-title">
+<div class="room-name"><p class="eyebrow">✦ ALLEN MIND LAB ✦</p>
+<h1 id="welcome-title">星空會客廳</h1>
+<p class="english" lang="en">STARLIGHT LOUNGE</p></div>
+<div class="welcome-message" id="lounge-message">
+<p class="greeting">宇宙如此遼闊，很高興在這裡與您相遇。</p>
+<p class="hosts">艦長 Allen × 參謀長曦兒</p></div>
+</header>
+<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="開啟星空便利貼"></button><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button></div>
+<a class="exit" href="/#aml-map">← 返回 AML 首頁</a>
+</main>
+<div class="tools"><button type="button" data-open="notes">✧ 留言板</button><a class="departure-link" href="./departure/">✦ 星海啟航臺｜帶著祝福啟航</a></div>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><button class="close" type="button" data-close>關閉</button><h2 id="notes-title">來自宇宙各處的便利貼</h2><p>每一次相遇，都值得留下一點星光。</p><div class="board"><div class="notes hosts-notes" aria-label="主人迎賓留言"><article class="note gold"><span class="pin-label">主人留言</span>歡迎來到我們的小小宇宙，願每一次探索都能為生命增添美好。<small>— 艦長 Allen</small></article><article class="note purple"><span class="pin-label">主人留言</span>宇宙如此遼闊，很高興在這裡與您相遇。<small>— 曦兒</small></article></div><section id="featured-section" hidden aria-labelledby="featured-title"><h3 id="featured-title" class="board-section">✦ 精選星光</h3><div id="featured-list" class="notes"></div></section><h3 id="notes-section-title" class="board-section" hidden>最新星光</h3><div id="notes-list" class="notes" aria-labelledby="notes-section-title"></div></div><div id="notes-pager" class="notes-pager" hidden><button id="notes-home" type="button" hidden>返回最新</button><button id="notes-prev" type="button" hidden>上一頁</button><button id="notes-next" type="button" hidden>更多星光</button><p id="notes-page" aria-live="polite"></p></div><p id="notes-load" role="status"></p><form id="notes-form"><label>暱稱（選填）<input name="nickname" maxlength="24" autocomplete="off"></label><label>留言（100字以內）<textarea name="message" maxlength="100" rows="3" required></textarea></label><label>來自哪顆星球？（選填，趣味設定）<select name="planet"><option value="">不指定</option><option value="earth">地球</option><option value="mars">火星</option><option value="moon">月球</option><option value="other">其他星系</option></select></label><label>便利貼色彩<select name="color"><option value="gold">暖金</option><option value="purple">淡紫</option><option value="green">青綠</option><option value="pink">玫瑰</option><option value="blue">星藍</option></select></label><label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label><p>請勿填寫真實姓名、聯絡資料或他人個資。暱稱、留言、顏色及自選星球經審核通過後才會公開；未通過的內容不公開。</p><button type="submit" disabled>留下星光</button><p role="status" class="form-status"></p></form></dialog>
+<script src="./lounge.js?v=20261216-featured" defer></script>
+<script>(()=>{const panel=document.getElementById('lounge-message');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.classList.add('is-timed');})();</script>
+<script>(()=>{const frame=document.getElementById("photo-frame");let first=0,count=0;frame.addEventListener("click",()=>{const now=performance.now();if(!count||now-first>3000){first=now;count=0}if(++count===3){count=0;location.assign("/secret-garden/starlight-lounge/private/")}})})();</script>
+</body>
+</html>
