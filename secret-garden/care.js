@@ -37,3 +37,17 @@ export function elapsed(seed,h,items,now){
  const credit=Math.max(h.credit,Math.min(2,age*.1,light))
  return {credit,days:Math.max(h.floor,age+credit+Math.min(age/8,care))}
 }
+
+export function firstBloom(h){
+ return h.bloom ? h.bloomAt ?? h.events.find(e=>e.text==='第一次在培育艙看見初綻。')?.now : undefined
+}
+export function gifts(seed,h,now){
+ const at=firstBloom(h)
+ const renewal=at==null?null:at+7*day
+ const dates=[at,...(seed.album||[]).map(s=>s.bloomAt),seed.partner?firstBloom(historyFor(seed.partner)):null].filter(Number.isSafeInteger)
+ const addition=dates.length?Math.min(...dates)+14*day:null
+ const when=(t,n)=>t==null?'初綻滿 '+n+' 天開放':now>=t?'已開放':new Date(t).toLocaleString('zh-TW')+' 開放'
+ return {renew:renewal!==null&&now>=renewal,add:!seed.partner&&addition!==null&&now>=addition,
+  renewal:when(renewal,7),addition:seed.partner?'兩株星種已相伴':when(addition,14),
+  note:h.bloomEstimated?'舊手記缺少初綻日期，從再次探望時起算。':h.bloom&&!at?'回培育艙記下起算日。':''}
+}
