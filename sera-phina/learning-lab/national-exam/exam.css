@@ -36,3 +36,11 @@ main :is(button,a):focus-visible{outline:3px solid #694787;outline-offset:3px}
   user-select:text;
 }
 .exam-card .chip:hover{transform:none;box-shadow:none}
+
+/* Make the available practice action obvious before the planned year modes. */
+.exam-hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0 18px}
+.exam-hero-actions .exam-btn{min-height:48px;align-items:center;justify-content:center;font-size:16px;padding:12px 20px}
+.exam-upcoming-label{margin:12px 0 8px!important;font-size:14px!important;color:#67596d!important;font-weight:700}
+.exam-hero .years{margin-top:8px}
+.exam-hero .year{cursor:default;opacity:.72;border-style:dashed}
+@media(max-width:600px){.exam-hero-actions .exam-btn{width:100%}}
