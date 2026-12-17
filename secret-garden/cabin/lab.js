@@ -1,5 +1,5 @@
 import {describe} from './species.js'
-import {names,phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js'
+import {firstBloom,gifts,names,phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js?v=20261217-garden2'
 import {TAU,sin,cos,PI,pow,stops,oval,glow,line,jewel,plant,lunar} from './plant.js'
 import {read,key} from '../record.js'
 import {loadCatalog} from '../catalog.js'
@@ -196,10 +196,21 @@ function refresh(action){
   seed=demo?{id:'0'+previewTone+'1234567890abcdef1234567890abcd',name:'展示星種',bornAt:now-[0,2,9,60][previewStage]*day}:read()
  }catch{seed=null}
  if(!seed){cancelAnimationFrame(frame);location.replace('/secret-garden/#seed');return}
+ if(previous&&previous!==seed.id&&Number.isInteger(action)){
+  flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()
+  refresh()
+  show('另一個分頁切換了星種，請確認後再照顧。')
+  return
+ }
  updateWhisper(now)
  if(previous && previous!==seed.id){flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()}
  if(!demo)try{record=historyFor(seed)}catch{safe=false;if(previous!==seed.id)record=blank()}
  const old=JSON.stringify(record)
+ if(record.bloom&&record.bloomAt==null){
+  const original=firstBloom(record)
+  record.bloomAt=original??now
+  if(original==null)record.bloomEstimated=true
+ }
  const lastPhase=record.phase,lastRoots=record.roots
  let items=[],source=catalog?.domains?catalog:null
  try{items=source?.collection.list()||[]}catch{source=null}
@@ -231,7 +242,7 @@ function refresh(action){
  label=seed.name||'我的星種'
  const bloomStarted=stage===3&&!record.bloom&&(demo||catalog||!safe)
  if(bloomStarted){
-  record.bloom=true
+  record.bloom=true;record.bloomAt=now
   remember(record,'第一次在培育艙看見初綻。',now)
   flight=paused?null:performance.now()
   if(paused)bless()
@@ -253,7 +264,7 @@ function refresh(action){
   journey.id='life-journey'
   journey.setAttribute('aria-labelledby','journey-title')
   journey.style.cssText='border-top:1px solid #c8a56555;margin-top:20px;padding-top:14px'
-  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><ol id="journey-stage" class="journey-steps" aria-label="星種生命階段"></ol><p id="journey-next"></p><div class="milestone-list"><div class="milestone bloom"><strong>✦ 寄一縷星光</strong><p id="journey-card"></p></div><div class="milestone renewal"><strong>◇ 轉緣之禮 <small>規劃中</small></strong><p>初綻後滿 7 天，可重新結緣。</p></div><div class="milestone addition"><strong>◇ 續緣之禮 <small>規劃中</small></strong><p>初綻後滿 14 天，可迎接第二株星種。</p></div></div><p class="journal-blessing">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
+  journey.innerHTML='<h3 id="journey-title">✧ 生命航程</h3><ol id="journey-stage" class="journey-steps" aria-label="星種生命階段"></ol><p id="journey-next"></p><div class="milestone-list"><div class="milestone bloom"><strong>✦ 寄一縷星光</strong><p id="journey-card"></p></div><div class="milestone renewal"><strong>◇ 轉緣之禮</strong><p id="renew-date"></p></div><div class="milestone addition"><strong>◇ 續緣之禮</strong><p id="add-date"></p></div></div><a href="/secret-garden/#seed" style="color:#bcece4">回星種室探望我的花園 →</a><p class="journal-blessing">曦兒：不必急著抵達下一站，每一段生命時光，都值得好好珍惜。</p>'
   const identity=document.createElement('section')
   identity.style.cssText='border:1px solid #c8a56555;border-radius:14px;padding:12px 16px;background:#102735;margin:18px 0'
   identity.innerHTML='<small>✧ 結緣紀念</small><p id="seed-days" style="font-size:22px;color:#ecd4a7;margin:6px 0"></p><p id="seed-birthday" style="margin:4px 0"></p><p id="seed-story" style="color:#bcece4;margin:8px 0"></p>'
@@ -268,7 +279,7 @@ function refresh(action){
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：您曾珍藏的知識，正在以另一種形式，成為生命的一部分。</p>';$('current').after(spectrum)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
-  const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
+  const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，請在星種室下載備份，初綻後也能製作祝福小卡。'
   $('events').after(journey)
   const reading=document.createElement('section')
   reading.className='journal-guide'
@@ -281,6 +292,13 @@ function refresh(action){
  $('seed-story').textContent=traits.tone+'星種｜'+['溫暖與希望 · 凝聚晨光而生，將微小的暖意慢慢化為生命的光芒。','生機與韌性 · 誕生於寧靜的綠意之中，在日常陪伴裡舒展生命。','沉靜與自在 · 承載星海的清澈，在自己的節奏中緩緩生長。','探索與智慧 · 來自幽深的星空，將未知與好奇孕育成獨特的花朵。','溫柔與祝福 · 由細碎的柔光凝聚而成，等待一段溫暖的陪伴。'][tone]
  $('journey-next').textContent='下一份期待：'+['等待新葉舒展，迎接萌芽。','靜候枝頭孕育第一顆花苞。','等待第一朵花綻放，揭曉花語。','欣賞初綻後持續演化的花語與生命樣貌。'][stage]
  renderJourney(stage)
+ try{
+  const gift=gifts(seed,record,now)
+  $('renew-date').textContent=gift.renewal+'。'+gift.note
+  $('add-date').textContent=gift.addition+'。'
+ }catch{
+  $('renew-date').textContent=$('add-date').textContent='暫時讀不到花園紀錄。'
+ }
  renderSpectrum(view.colors)
  renderCare(now,safe,source?items:null)
  $('journey-card').textContent=mature()&&flight===null?'已初綻，可於培育艙開啟祝福小卡。':'首次綻放後，解鎖花語及祝福小卡。'
