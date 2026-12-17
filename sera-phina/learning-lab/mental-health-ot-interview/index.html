@@ -86,7 +86,7 @@ body{background:#fbf9fc}.lab-shell{max-width:1120px;margin:0 auto;padding:50px 2
 
 /* Completion self-check v4 */
 .completion-check{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fbfafc}.completion-check label{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.6}.completion-check input{margin-top:3px}.completion-status{margin-top:8px;color:#6f6474;font-size:11px}.complete-badge{display:none;margin-top:12px;padding:13px 15px;border-radius:14px;background:#f3f7f5;border:1px solid #d7e5dc;color:#536b5e;font-size:12px;font-weight:800}.complete-badge.show{display:block}
-</style>
+.sp-ux-unlock-hint{flex-basis:100%;width:100%;margin:6px 0 0;color:#63536d;font-size:14px;line-height:1.65}.actions:has(.sp-ux-unlock-hint){flex-wrap:wrap}</style>
 <link rel="stylesheet" href="../learning-lab-common.css?v=20261217-visual2"/>
 <style>#manualStartCopy[hidden],#manualEndCopy[hidden]{display:none!important}</style></head>
 <body data-lab-id="interview" data-lab-title="AI-MOTAE｜心理健康職能治療會談實務助教暨評測員" data-lab-path="./mental-health-ot-interview/index.html">
@@ -165,7 +165,7 @@ body{background:#fbf9fc}.lab-shell{max-width:1120px;margin:0 auto;padding:50px 2
 <article class="mode-card selected" data-mode="practice"><div class="eyebrow">Practice Mode</div><h3>🌱 專業會談技巧學習演練</h3><p>適合第一次學習或反覆練習。AI 扮演標準病人；需要時可以輸入「提示」，系統依最低適當提示原則提供方向。</p><div class="pill-row"><span class="pill">可提示</span><span class="pill">形成性回饋</span><span class="pill">可反覆練習</span></div><div class="mode-cta">選擇學習演練 →</div></article>
 <article class="mode-card" data-mode="assessment"><div class="eyebrow">Assessment Mode</div><h3>🎯 專業評估會談能力檢核</h3><p>模擬 OSCE。AI 在會談結束前只扮演標準病人，不提醒漏問內容、不提供提示，也不提前評價表現。</p><div class="pill-row"><span class="pill">無提示</span><span class="pill">OSCE</span><span class="pill">結束後評測</span></div><div class="mode-cta">選擇能力檢核 →</div></article>
 </div>
-<div class="actions"><button class="btn primary" id="toStep2" disabled>下一步：設定任務</button></div>
+<div class="actions"><button class="btn primary" id="toStep2" disabled aria-describedby="step1UnlockHint">下一步：設定任務</button><p id="step1UnlockHint" class="sp-ux-unlock-hint">先選擇學習模式並勾選「我已了解流程」，即可進入下一步。</p></div>
 </section>
 <section class="panel hidden" id="step2">
 <div class="eyebrow">Step 2 · Scenario Setup</div><h2>設定這次會談任務</h2><p>網站只設定學習條件，不預先顯示「答案版」個案。標準病人的完整案例資料會由 AI 在對話開始後內部建立並保持隱藏。</p>
@@ -240,7 +240,7 @@ body{background:#fbf9fc}.lab-shell{max-width:1120px;margin:0 auto;padding:50px 2
   <div class="command-box" id="endCommand"></div>
 </details>
 
-<label class="completion-check"><input type="checkbox" id="reportsReady" disabled/><span>我已在原本的 ChatGPT 對話完成評測，並確認四份成果皆已產生。</span></label><div class="actions final-gate"><button class="btn ghost" id="back3">回到啟動步驟</button><button class="btn primary" id="toSubmit" disabled>四份成果完成，前往下載與繳交</button></div>
+<label class="completion-check"><input type="checkbox" id="reportsReady" disabled/><span>我已在原本的 ChatGPT 對話完成評測，並確認四份成果皆已產生。</span></label><div class="actions final-gate"><button class="btn ghost" id="back3">回到啟動步驟</button><button class="btn primary" id="toSubmit" disabled aria-describedby="step4UnlockHint">四份成果完成，前往下載與繳交</button><p id="step4UnlockHint" class="sp-ux-unlock-hint">先複製評測指令並完成評測，再勾選上方成果確認框，才能繼續。</p></div>
 </section>
 <section class="panel hidden" id="step5">
 <div class="eyebrow">Step 5 · Download & Submit</div><h2>下載四份成果，前三份寄給老師</h2>
