@@ -1327,3 +1327,15 @@ main{overflow:hidden}
     bottom:10px;
   }
 }
+
+/* Sera.Phina home: a calm, recognizable berth within the AML knowledge fleet. */
+.sp-fleet-bridge{padding-top:26px;padding-bottom:26px;background:#faf7fb}
+.sp-fleet-bridge-inner{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:start;gap:22px;max-width:1120px;margin:0 auto;padding:26px 30px;border:1px solid rgba(111,79,134,.2);border-radius:24px;background:linear-gradient(115deg,#f3edf7,#fff);box-shadow:0 10px 30px rgba(85,65,98,.06)}
+.sp-fleet-mark{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#e9ddf0;color:#64477b;font-size:28px}
+.sp-fleet-copy h2{font-size:clamp(22px,2.6vw,32px);line-height:1.35;margin:8px 0 10px;color:#403149}
+.sp-fleet-copy p{max-width:850px;margin:0;color:#594e61;font-size:15px;line-height:1.75}
+.sp-fleet-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:17px}
+.sp-fleet-links a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:14px;font-weight:800;color:#614378;text-decoration:underline;text-underline-offset:4px}
+.sp-fleet-links a:focus-visible{outline:3px solid #72518a;outline-offset:3px}
+@media(max-width:640px){.sp-fleet-bridge{padding:16px}.sp-fleet-bridge-inner{grid-template-columns:1fr;gap:12px;padding:22px 18px}.sp-fleet-mark{width:46px;height:46px;font-size:23px}.sp-fleet-copy p{font-size:14px}.sp-fleet-links{gap:4px 18px}}
+@media(prefers-reduced-motion:reduce){.sp-fleet-bridge *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
