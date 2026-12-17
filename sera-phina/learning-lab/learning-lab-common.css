@@ -166,3 +166,10 @@ main.shell :is(p,li,.hint,.small),main.lab-shell :is(p,li,.hint,.small),
   main.shell :is(p,li,.hint,.small),main.lab-shell :is(p,li,.hint,.small){font-size:clamp(14px,3.8vw,16px)}
   main.shell :is(button,.btn),main.lab-shell :is(button,.btn){min-height:48px}
 }
+
+/* Progressive disclosure for secondary learning-tool feature labels. */
+main.shell .hero .sp-ux-extra{margin-top:12px;border-top:1px solid rgba(100,78,112,.16);padding-top:10px}
+main.shell .hero .sp-ux-extra summary{display:list-item;cursor:pointer;width:fit-content;min-height:44px;padding:10px 4px;color:#574166;font-size:15px;font-weight:750;line-height:1.5}
+main.shell .hero .sp-ux-extra .tags{margin-top:8px;margin-bottom:6px}
+main.shell .hero .sp-ux-extra summary:focus-visible{outline:3px solid #72518a;outline-offset:3px}
+main.shell .hero .sp-ux-extra:not([open])+.notice{margin-top:12px}
