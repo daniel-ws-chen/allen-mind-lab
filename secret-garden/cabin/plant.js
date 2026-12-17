@@ -70,8 +70,8 @@ function vessel(c,t,stage,feed,water,spec){
   const root=u=>[dx*pow(u,.8)+sin(i+u*(6+spec.curl*.55)+t*.3)*u*spec.curl,4+len*u]
   const pts=Array.from({length:36},(_,j)=>root(j/35))
   line(c,pts,'#61f2d744',4);line(c,pts,i%3?'#a1fff2c9':'#ffdeb4ce',1.1)
-  for(let j=2;j<8;j++){
-   const [X,Y]=root(j/10)
+  for(let j=2;j<8+(spec.rootBranches??0);j++){
+   const [X,Y]=root(j/(10+(spec.rootBranches??0)))
    line(c,[[X,Y],[X+sin(i+j)*9,Y+7],[X+cos(j)*11,Y+17]],'#c4fff498',.65)
   }
   const [X,Y]=root((i*.61+t*(.13+feed*.6))%1)
@@ -94,7 +94,7 @@ function vessel(c,t,stage,feed,water,spec){
 export const lunar={stem:181,leaf:[[-1,17,1.18,138,27,19],[1,18,1.22,137,28,20],[1,53,.98,121,25,24],[-1,47,.96,122,26,29],[-1,95,.67,87,18,19],[1,104,.79,85,15,17]]}
 function plant(c,t,stage,water=0,feed=0,sun=0,spec=lunar){
  const breath=.5+.5*sin(t*1.6),sway=sin(t*.94)*4+sun*8
- const height=[0,75,160,spec.stem][stage]
+ const height=[0,75*(spec.stemScale??1),160*(spec.stemScale??1),spec.stem][stage]
  const stem=u=>[sin(u*TAU)*spec.arc+u*(sway+spec.lean),-height*u]
  glow(c,0,-70,195,'#18d2bf',.12+.06*breath+feed*.2)
  vessel(c,t,stage,feed,water,spec)
@@ -122,7 +122,7 @@ function plant(c,t,stage,water=0,feed=0,sun=0,spec=lunar){
    const angle=spread*(1.05-.21*layer)*(1-open)+open*((i>n/2?i-n:i)*TAU/n+layer*.39+spec.twist)
    let len=(1-open)*(41+10*spec.detail-layer*5)+open*(71-15*layer+sin(i*15)*4)
    if(bloom)len*=1-.27*pow(sin(angle),2)-.43*Math.max(0,-cos(angle))
-   blade(c,0,0,angle+.03*sin(i+t),len*(1+.027*breath),11+(spec.width-layer-11)*open,6*sin(i*7),true,0,i,layer===1&&spec.accent?{...spec,tip:spec.accent+"bc"}:spec)
+   blade(c,0,0,angle+.03*sin(i+t),len*(1+.027*breath),11+(spec.width-layer-11)*open,6*sin(i*7),true,0,i,layer===1&&spec.accent?{...spec,tip:spec.accent+Math.round(60+125*(spec.accentStrength??0)).toString(16).padStart(2,"0")}:spec)
   }
  }
  if(open>.4){
