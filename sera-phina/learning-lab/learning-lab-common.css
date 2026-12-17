@@ -135,3 +135,34 @@ main.lab-shell :is(input,select,textarea){
     animation:none;
   }
 }
+
+/* Learning Lab UX pass: readable body text, honest control states, touch targets. */
+main.shell :is(p,li,.hint,.small),main.lab-shell :is(p,li,.hint,.small){
+  line-height:1.7;
+}
+main.shell :is(button,.btn),main.lab-shell :is(button,.btn),
+.sp-lab-hub-main :is(button,.sp-hub-secondary){
+  min-height:44px;
+}
+main.shell :is(button,.btn):disabled,main.lab-shell :is(button,.btn):disabled,
+.sp-lab-hub-main button:disabled{
+  cursor:not-allowed!important;
+  opacity:.58;
+  filter:saturate(.55);
+  box-shadow:none!important;
+  transform:none!important;
+}
+main.shell :is(button,.btn):not(:disabled):active,
+main.lab-shell :is(button,.btn):not(:disabled):active{
+  transform:translateY(1px);
+}
+main.shell :is(input,select,textarea),main.lab-shell :is(input,select,textarea){
+  font-size:max(16px,1em);
+  line-height:1.5;
+}
+main.shell :is(p,li,.hint,.small),main.lab-shell :is(p,li,.hint,.small),
+.sp-lab-hub-main :is(p,li){overflow-wrap:break-word}
+@media(max-width:600px){
+  main.shell :is(p,li,.hint,.small),main.lab-shell :is(p,li,.hint,.small){font-size:clamp(14px,3.8vw,16px)}
+  main.shell :is(button,.btn),main.lab-shell :is(button,.btn){min-height:48px}
+}
