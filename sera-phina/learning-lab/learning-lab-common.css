@@ -198,3 +198,12 @@ main.shell .sp-ux-prompt-details summary:focus-visible{outline:3px solid #72518a
 main.shell .sp-ux-prompt-details .prompt{font-size:13px;line-height:1.7;max-height:420px;margin-top:12px;overflow:auto;overflow-wrap:anywhere}
 main.shell .sp-ux-prompt-details .btn{margin-top:2px}
 @media(max-width:600px){main.shell .sp-ux-actions .btn{flex:1 1 100%;width:100%}main.shell .sp-ux-prompt-details{padding:0 12px 12px}}
+
+/* Advanced labs: keep instructions available without duplicating the first screen. */
+main.lab-shell .sp-quick-flow-fold{margin:12px 0;padding:0 15px;border:1px solid #ddd4e5;border-radius:14px;background:#fff}
+main.lab-shell .sp-quick-flow-fold summary,main.lab-shell .sp-command-preview summary{min-height:48px;cursor:pointer;padding:13px 2px;color:#574366;font-size:15px;line-height:1.5;font-weight:750}
+main.lab-shell .sp-quick-flow-fold summary:focus-visible,main.lab-shell .sp-command-preview summary:focus-visible{outline:3px solid #72518a;outline-offset:2px}
+main.lab-shell .sp-quick-flow-fold .quick-flow{margin:8px 0 16px}
+main.lab-shell .sp-command-preview{margin:12px 0 18px;padding:0 14px 14px;border:1px solid #ddd4e5;border-radius:14px;background:#fbfafc}
+main.lab-shell .sp-command-preview .command-box{margin:6px 0 0;max-height:420px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:600px){main.lab-shell .sp-command-preview,main.lab-shell .sp-quick-flow-fold{padding-left:12px;padding-right:12px}}
