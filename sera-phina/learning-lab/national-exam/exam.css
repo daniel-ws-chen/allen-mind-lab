@@ -20,3 +20,19 @@ main .option.wrong{border-color:#a86960;background:#fbefec}
 main .answer-panel p,main .answer-panel li{font-size:16px;color:#4d4054}
 main :is(button,a):focus-visible{outline:3px solid #694787;outline-offset:3px}
 @media(max-width:600px){main .exam-card,main .question-card{padding:16px}main .exam-hero h1{font-size:28px}main .q-stem{font-size:18px}main .practice-actions .exam-btn{width:100%}main .stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}main .stat{padding:8px}main .stat span{font-size:13px}}
+
+/* Informational chips must not look or behave like interactive buttons. */
+.exam-card .chips{gap:8px;margin:14px 0 18px}
+.exam-card .chip{
+  border:1px solid #ded5e4;
+  border-radius:6px;
+  background:#f8f5fa;
+  color:#65596d;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.5;
+  padding:4px 9px;
+  cursor:default;
+  user-select:text;
+}
+.exam-card .chip:hover{transform:none;box-shadow:none}
