@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-17T02:10:45.487Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,9 +14,9 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 119,
+    "total": 120,
     "ot": 40,
-    "mind": 18,
+    "mind": 19,
     "pbs": 30,
     "education": 29,
     "management": 53,
@@ -117,6 +117,46 @@
   },
   "articles": [
     {
+      "slug": "inner-garden-harmony",
+      "title": "花園之外，亦有花香",
+      "summary": "從與 AI 共同打造數位花園的創作經驗出發，探索創作、自我覺察與內在滋養的關係，並反思如何將外在獲得的美好內化為自身力量，讓內在世界與真實生活相互滋養，逐漸走向圓融。",
+      "date": "2026-12-17",
+      "domains": [
+        "mind"
+      ],
+      "primaryDomain": "mind",
+      "crossDomains": [],
+      "tag": "Mind & Well-being",
+      "cardMeta": "2026.12.17 · Mind & Well-being",
+      "keywords": [
+        "第120篇",
+        "內外圓融",
+        "自我探索",
+        "內在滋養",
+        "AI 共創",
+        "生命哲學",
+        "有意義的活動",
+        "自主性"
+      ],
+      "articlePath": "/articles/inner-garden-harmony.html",
+      "order": -120,
+      "canonical": "https://allenmindlab.com/articles/inner-garden-harmony",
+      "hero": "/images/articles/inner-garden-harmony-hero.webp",
+      "ogImage": "/images/articles/inner-garden-harmony-hero.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 人人皆大師，誰還是顧客？",
+          "href": "/articles/ai-production-demand-restructuring.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "ai-production-demand-restructuring",
       "title": "人人皆大師，誰還是顧客？",
       "summary": "當 AI 降低生產成本，消費者也逐漸具備自產自用的能力，既有市場交易與企業獲利模式可能面臨重構。本文從管理經濟學角度，探討生產過剩、自主學習、經濟利益分配及未來產業的人力需求。",
@@ -157,6 +197,11 @@
           "kind": "previous",
           "label": "上一篇 ← 當知識花園開始被世界看見",
           "href": "/articles/captains-log-001.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 花園之外，亦有花香",
+          "href": "/articles/inner-garden-harmony.html"
         }
       ],
       "readingPaths": [],
