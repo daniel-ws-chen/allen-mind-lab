@@ -222,3 +222,23 @@ main.shell .state,main.lab-shell :is(.copy-state,.status-note,.validation-box){f
  main.lab-shell .actions :is(button,.btn){max-width:100%;white-space:normal;text-align:center}
  main.lab-shell :is(.handoff,.handoff-primary){min-width:0;overflow-wrap:anywhere}
 }
+
+/* UX6: final legibility and responsive interaction safeguards. */
+main.shell .field label,main.lab-shell .field label{font-size:14px;line-height:1.5;color:#4c4055}
+main.shell .field .help,main.shell .field small,main.lab-shell .field small,main.lab-shell .field-help{font-size:13px;line-height:1.6;color:#62576a}
+main.shell .notice,main.lab-shell .privacy,main.lab-shell .integrity{font-size:14px;line-height:1.7}
+main.shell .mode[aria-pressed="true"]{border-width:2px;border-color:#755b8a}
+main.shell .mode[aria-pressed="false"]{border-width:1px}
+main.shell .sp-ux-prompt-details[open] summary,main.lab-shell .sp-command-preview[open] summary,main.lab-shell .sp-quick-flow-fold[open] summary{color:#473057}
+main.shell :is(.sp-ux-prompt-details,.sp-ux-extra) summary,main.lab-shell :is(.sp-command-preview,.sp-quick-flow-fold) summary{touch-action:manipulation}
+main.shell .sp-ux-prompt-details .prompt,main.lab-shell .sp-command-preview .command-box{overscroll-behavior:contain}
+@media(max-width:600px){
+ main.shell .form,main.lab-shell .form-grid{min-width:0}
+ main.shell .field,main.lab-shell .field{min-width:0}
+ main.shell :is(.notice,.rule),main.lab-shell :is(.privacy,.integrity,.quality-box){overflow-wrap:anywhere}
+ main.shell .sp-ux-actions{width:100%}
+ main.lab-shell .handoff :is(button,a),main.lab-shell .handoff-primary :is(button,a){white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ main.shell *,main.lab-shell *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
