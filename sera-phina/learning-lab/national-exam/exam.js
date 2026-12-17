@@ -1,6 +1,23 @@
 (function(){
 const KEY='seraNationalExamV1';
-const qs=window.SERA_EXAM_QUESTIONS||[];
+// Validate imported question data before rendering or recording answers.
+const sourceQuestions=Array.isArray(window.SERA_EXAM_QUESTIONS)?window.SERA_EXAM_QUESTIONS:[];
+const validText=value=>typeof value==='string'&&value.trim().length>0;
+const seenIds=new Set();
+const qs=sourceQuestions.filter(q=>{
+  if(!q||typeof q!=='object'||!validText(q.id)||seenIds.has(q.id)||
+    !validText(q.year)||!validText(q.topic)||!validText(q.stem)||
+    !Array.isArray(q.options)||q.options.length<2||q.options.length>26||
+    !q.options.every(validText)||!Number.isInteger(q.answer)||
+    q.answer<0||q.answer>=q.options.length||!validText(q.explanation)||
+    !Array.isArray(q.differences)||!q.differences.every(validText)||
+    !validText(q.memoryTip)||!validText(q.trap))return false;
+  seenIds.add(q.id);
+  return true;
+});
+if(qs.length!==sourceQuestions.length){
+  console.warn('Sera.Phina 國考題庫：已略過格式不完整或 ID 重複的題目。');
+}
 let memory={answers:{},wrong:[]},storageAvailable=true;
 function storageNotice(){storageAvailable=false;const el=document.getElementById('examStorageNotice');if(el){el.hidden=false;el.textContent='瀏覽器無法保存學習紀錄，本次練習仍可進行，但離開或重新整理頁面後紀錄可能遺失。'}}
 function read(){if(!storageAvailable)return memory;try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'&&!Array.isArray(v)){const answers=v.answers&&typeof v.answers==='object'&&!Array.isArray(v.answers)?v.answers:{};memory={answers:Object.fromEntries(Object.entries(answers).filter(([id,a])=>a&&typeof a==='object'&&qs.some(q=>q.id===id||String(q.id)===id))),wrong:Array.isArray(v.wrong)?v.wrong.filter(id=>qs.some(q=>q.id===id)):[]}}return memory}catch(e){storageNotice();return memory}}
