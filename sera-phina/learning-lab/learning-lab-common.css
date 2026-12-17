@@ -26,3 +26,77 @@
 .sp-history-panel[hidden],.sp-lab-search [hidden],.sp-lab-hub-main .sp-tool-category[hidden],.sp-lab-hub-main .lab-card[hidden]{display:none!important}
 .sp-history-panel,.sp-lab-search{max-width:1120px;margin:0 auto 24px;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .sp-lab-search{margin-top:28px}.sp-history-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}.sp-history-head h2,.sp-lab-search h2{margin:0 0 8px;font-size:20px;color:#4c4052}.sp-history-head p,.sp-lab-search p{margin:6px 0;color:#615769;font-size:14px;line-height:1.6}.sp-history-panel .sp-history-list{margin:14px 0 0}.sp-search-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.sp-search-label{grid-column:1/-1;font-size:14px;font-weight:700;color:#564b5b}.sp-search-controls input{width:100%;min-height:44px;border:1px solid #a99caf;border-radius:10px;padding:10px 12px;background:#fff;color:#342c3a;font:inherit}.sp-hub-secondary{min-height:44px;border:1px solid #a99caf;border-radius:10px;padding:10px 14px;background:#f4eef7;color:#513663;font:inherit;font-weight:700;cursor:pointer}.sp-hub-secondary:focus-visible,.sp-search-controls input:focus-visible{outline:3px solid #72518a;outline-offset:2px}.sp-history-item:focus-visible{outline:3px solid #72518a;outline-offset:2px}@media(max-width:600px){.sp-history-head{flex-direction:column}.sp-search-controls{grid-template-columns:1fr}.sp-search-label{grid-column:auto}.sp-hub-secondary{width:100%}}
+
+/* 2026-12-17: readable, compact Lab workspaces; scoped to Learning Lab main regions. */
+main.shell,main.lab-shell{font-size:16px;line-height:1.7;color:#352e3c;padding:24px 24px 52px!important;max-width:1080px!important}
+main.shell .crumbs,main.lab-shell .crumbs{font-size:14px;color:#605568;margin-bottom:12px}
+main.shell .hero,main.lab-shell .hero{display:block!important;padding:20px 24px!important;box-shadow:none!important;border-radius:18px}
+main.shell .hero h1,main.lab-shell .hero h1{font-family:inherit;font-size:clamp(25px,3.5vw,38px)!important;line-height:1.3!important;letter-spacing:-.015em;font-weight:750;margin:4px 0 8px!important;overflow-wrap:anywhere}
+main.shell .hero .en,main.lab-shell .hero .en{font-family:inherit;font-size:14px;color:#5e5266;line-height:1.5}
+main.shell .hero p,main.lab-shell .hero p{font-size:16px!important;line-height:1.7!important;color:#55495c;margin:8px 0!important;font-weight:400;max-width:78ch}
+main.shell .eyebrow,main.lab-shell .eyebrow{font-size:12px;letter-spacing:.08em;color:#654879}
+main.shell .tags,main.lab-shell .hero-flow,main.lab-shell .principles{margin-top:10px;gap:6px}
+main.shell .tags span,main.lab-shell .principles span,main.lab-shell .hero-flow span{font-size:13px;line-height:1.45;color:#594a61;padding:5px 9px}
+main.shell .workflow,main.lab-shell .stagebar{gap:8px;margin:16px 0!important}
+main.shell .workflow .mode{padding:12px 10px;min-width:0;border:1px solid #c9bdcf;border-radius:12px;box-shadow:none}
+main.shell .workflow .mode b{margin-bottom:5px;font-size:14px}
+main.shell .workflow .mode strong{font-size:16px;line-height:1.4;color:#45354e;overflow-wrap:anywhere}
+main.shell .workflow .mode span{font-size:14px;color:#625568;line-height:1.45}
+main.shell .workflow .mode.active{border:2px solid #6f4f86;background:#f0e8f5;padding:11px 9px}
+main.lab-shell .stage{font-size:14px;color:#625568;line-height:1.4;border-color:#c9bdcf}
+main.lab-shell .stage.active{color:#503361;background:#f0e8f5;border:2px solid #6f4f86}
+main.lab-shell .stage.done{color:#345f48;background:#eef6f0}
+main.shell .panel,main.lab-shell .panel{padding:22px!important;border-radius:18px;box-shadow:none!important}
+main.shell .panel h2,main.lab-shell .panel h2{font-size:clamp(22px,2.5vw,28px)!important;line-height:1.35;letter-spacing:0}
+main.shell .panel>p,main.lab-shell .panel>p{font-size:16px;color:#55495c;line-height:1.7}
+main.shell .field label,main.lab-shell .field label{font-size:15px!important;line-height:1.5;color:#473b50;font-weight:750}
+main.shell .field :is(input,select,textarea),main.lab-shell .field :is(input,select,textarea){font-family:inherit!important;font-size:16px!important;line-height:1.55!important;color:#352e3c!important;border:1px solid #a89aad!important;background:#fff!important;min-width:0;max-width:100%;min-height:44px}
+main.shell .field :is(input,textarea)::placeholder,main.lab-shell .field :is(input,textarea)::placeholder{color:#6b6072;opacity:1}
+main.shell .field :is(.help,small),main.lab-shell .field :is(.help,small,.field-help),main.lab-shell .hint{font-size:14px!important;color:#60546a;line-height:1.6}
+main.shell .btn,main.lab-shell .btn{font-family:inherit!important;font-size:16px!important;font-weight:700;line-height:1.35;min-height:44px;padding:10px 16px;border-radius:12px;text-align:center;white-space:normal}
+main.shell .btn.primary,main.lab-shell .btn.primary{background:#65457a;color:#fff}
+main.shell .btn.secondary,main.lab-shell .btn.secondary{background:#eee7f3;color:#50355f}
+main.shell .btn:disabled,main.lab-shell .btn:disabled{opacity:.58;cursor:not-allowed}
+main.shell :is(.notice,.privacy,.rule,.criterion),main.lab-shell :is(.notice,.privacy,.teacher-note,.quality-box,.note,.integrity,.status-note,.guide-rule){font-size:14px!important;line-height:1.65;color:#55475f}
+main.shell .notice,main.shell .privacy,main.lab-shell .privacy,main.lab-shell .teacher-note{color:#654a23!important;background:#fff8e9;border-color:#e1c796}
+main.shell :is(.prompt,.state),main.lab-shell :is(.command-box,.prompt-box,.preview,.copy-state,.status){font-size:14px!important;line-height:1.7;color:#4c4053}
+main.shell .prompt,main.lab-shell :is(.command-box,.prompt-box,.preview){font-family:inherit!important;overflow-wrap:anywhere;max-height:360px;white-space:pre-wrap}
+main.lab-shell .student-guide{padding:16px 20px!important;border-radius:16px}
+main.lab-shell .student-guide h2{font-size:21px!important;line-height:1.4}
+main.lab-shell .student-guide p,main.lab-shell .quick-flow span,main.lab-shell .guide-step p,main.lab-shell .task-card p,main.lab-shell .mode-card p,main.lab-shell .handoff span{font-size:15px!important;line-height:1.65;color:#55495c}
+main.lab-shell :is(.mode-card,.task-card){min-height:0}
+main.lab-shell .guide-details summary,main.lab-shell .checkline,main.lab-shell .discussion-list label,main.lab-shell .preflight label,main.lab-shell .check-grid label{font-size:15px;line-height:1.6;color:#493d52}
+main.lab-shell input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#65457a}
+main.shell :is(button,a,input,select,textarea,summary):focus-visible,main.lab-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #694787!important;outline-offset:3px}
+main.shell .sp-lab-fold,main.lab-shell .sp-lab-fold{margin:14px 0;border:1px solid #c9bdcf;border-radius:12px;background:#faf7fc;overflow:hidden}
+main.shell .sp-lab-fold>summary,main.lab-shell .sp-lab-fold>summary{min-height:44px;padding:10px 14px;cursor:pointer;color:#523864;font-size:15px;font-weight:750;line-height:1.5}
+main.shell .sp-lab-fold[open]>summary,main.lab-shell .sp-lab-fold[open]>summary{border-bottom:1px solid #ded4e5}
+main.shell .sp-lab-fold>:is(.rules,.rubric),main.lab-shell .sp-lab-fold>.task-grid{margin:0!important;padding:12px}
+main.lab-shell details.form-section{padding:0!important;margin:10px 0!important}
+main.lab-shell details.form-section>.sp-fold-content{padding:12px 14px}
+main.lab-shell details.form-section>.sp-fold-content>.hint{margin:0 0 10px}
+.sp-learning-loop p,.sp-history-item strong,.sp-history-item small{font-size:14px;line-height:1.65;color:#564b5f}
+.sp-loop-actions a,.sp-loop-actions button{min-height:44px;font-size:15px;padding:9px 14px}
+.sp-loop-steps span{font-size:13px;color:#584366}
+.sp-lab-hub-main .sp-tree-name{font-size:17px!important}
+.sp-lab-hub-main .sp-tree-link h3{font-size:16px!important}
+.sp-lab-hub-main .sp-tree-link p{font-size:14px!important;color:#55495e!important}
+.sp-lab-hub-main .sp-tree-count,.sp-lab-hub-main #spSearchResult{font-size:14px!important}
+.sp-lab-hub-main .sp-search-controls input{font-size:16px!important}
+@media(max-width:760px){
+main.shell,main.lab-shell{padding:16px 14px 40px!important}
+main.shell .hero,main.lab-shell .hero,main.shell .panel,main.lab-shell .panel{padding:16px!important}
+main.shell .hero h1,main.lab-shell .hero h1{font-size:26px!important}
+main.shell .workflow{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+main.shell .workflow .mode{padding:10px 8px;min-height:88px}
+main.shell .workflow .mode.active{padding:9px 7px}
+main.shell .workflow .mode strong{font-size:15px}
+main.shell .workflow .mode span{font-size:13px}
+main.shell .form,main.lab-shell .form-grid{grid-template-columns:minmax(0,1fr)!important}
+main.shell .field.full,main.lab-shell .field.full{grid-column:auto}
+main.lab-shell .stagebar{grid-template-columns:repeat(5,minmax(112px,1fr))!important;overflow-x:auto;scrollbar-width:auto;top:auto}
+main.lab-shell .stage{white-space:normal;text-align:center}
+main.shell .btn,main.lab-shell .btn{width:100%;min-height:48px}
+main.shell .actions,main.lab-shell .actions{display:flex;flex-direction:column;align-items:stretch}
+.sp-lab-hub-main .sp-tree-link p{font-size:14px!important}
+}

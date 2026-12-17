@@ -72,7 +72,7 @@ body{background:#fbf9fc}
 @media(max-width:860px){.stagebar{grid-template-columns:1fr}.three-path,.form-grid,.output-grid,.reference-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(max-width:600px){.lab-shell{padding:34px 18px 70px}.panel,.hero{padding:22px}.check-grid{grid-template-columns:1fr}.site-header{position:static}}
 </style>
-<link rel="stylesheet" href="../learning-lab-common.css"/>
+<link rel="stylesheet" href="../learning-lab-common.css?v=20261217-visual2"/>
 </head>
 <body data-lab-id="clinical-reasoning" data-lab-title="精神健康診斷與 OT 臨床推理實驗室" data-lab-path="./clinical-reasoning/index.html">
 <a class="skip-link" href="#main">跳至主要內容</a>
@@ -144,27 +144,24 @@ body{background:#fbf9fc}
   <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><div class="progress-label" id="progressLabel">0% 完成</div></div>
 
   <form id="reasoningForm" autocomplete="off">
-    <div class="form-section">
-      <h3>A. 個案與主要問題</h3><p class="hint">先描述，再解讀。避免把「每天待在房間」直接寫成「沒有動機」。</p>
+    <details class="form-section sp-lab-fold" open><summary>A. 個案與主要問題</summary><div class="sp-fold-content"><p class="hint">先描述，再解讀。避免把「每天待在房間」直接寫成「沒有動機」。</p>
       <div class="form-grid">
         <div class="field full"><label for="presenting">Presenting problems</label><textarea id="presenting" name="presenting" placeholder="目前主要困擾、轉介原因、重要背景"></textarea></div>
         <div class="field"><label for="symptoms">Symptoms / signs</label><textarea id="symptoms" name="symptoms" placeholder="可觀察、可描述的症狀或現象"></textarea></div>
         <div class="field"><label for="facts">Known facts</label><textarea id="facts" name="facts" placeholder="目前真正已知的事實"></textarea></div>
       </div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>B. 診斷與鑑別假設</h3><p class="hint">目標是建立可檢驗的假設，不是搶先猜出唯一答案。</p>
+    <details class="form-section sp-lab-fold"><summary>B. 診斷與鑑別假設</summary><div class="sp-fold-content"><p class="hint">目標是建立可檢驗的假設，不是搶先猜出唯一答案。</p>
       <div class="form-grid">
         <div class="field"><label for="hypotheses">Diagnostic hypotheses</label><textarea id="hypotheses" name="hypotheses" placeholder="可列 1–3 個目前考慮的可能性"></textarea></div>
         <div class="field"><label for="differential">Differential diagnoses / alternatives</label><textarea id="differential" name="differential" placeholder="還有哪些可能解釋？"></textarea></div>
         <div class="field"><label for="supporting">Evidence supporting</label><textarea id="supporting" name="supporting" placeholder="哪些資料支持目前假設？"></textarea></div>
         <div class="field"><label for="against">Evidence against / inconsistent</label><textarea id="against" name="against" placeholder="反證、不一致或無法解釋的資料"></textarea></div>
       </div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>C. Missing Information</h3><p class="hint">好的臨床推理常常不是「我知道答案」，而是「我知道下一步要找什麼資料」。</p>
+    <details class="form-section sp-lab-fold"><summary>C. Missing Information</summary><div class="sp-fold-content"><p class="hint">好的臨床推理常常不是「我知道答案」，而是「我知道下一步要找什麼資料」。</p>
       <div class="check-grid">
         <label class="check"><input type="checkbox" name="missing_duration"> 症狀開始時間與持續多久</label>
         <label class="check"><input type="checkbox" name="missing_pattern"> 持續存在或 episodic</label>
@@ -176,10 +173,9 @@ body{background:#fbf9fc}
         <label class="check"><input type="checkbox" name="missing_priority"> 個案自己的目標與優先順序</label>
       </div>
       <div class="field full" style="margin-top:12px"><label for="missing_other">Other missing information</label><textarea id="missing_other" name="missing_other" placeholder="還需要補問什麼？"></textarea></div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>D. Diagnosis → Occupation</h3><p class="hint">診斷不是 OT 的終點。思考症狀如何影響這一個人的生活、角色與參與。</p>
+    <details class="form-section sp-lab-fold"><summary>D. Diagnosis → Occupation</summary><div class="sp-fold-content"><p class="hint">診斷不是 OT 的終點。思考症狀如何影響這一個人的生活、角色與參與。</p>
       <div class="check-grid">
         <label class="check"><input type="checkbox" name="occ_adl"> ADL</label>
         <label class="check"><input type="checkbox" name="occ_iadl"> IADL</label>
@@ -194,20 +190,18 @@ body{background:#fbf9fc}
         <div class="field"><label for="occupational">Occupational problems</label><textarea id="occupational" name="occupational" placeholder="實際活動與參與受到什麼影響？"></textarea></div>
         <div class="field"><label for="strengths">Strengths / resources</label><textarea id="strengths" name="strengths" placeholder="能力、支持、興趣、角色、資源"></textarea></div>
       </div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>E. MOHO 視角</h3><p class="hint">不是每一格都一定要有問題；也可以記錄優勢與保護因子。</p>
+    <details class="form-section sp-lab-fold"><summary>E. MOHO 視角</summary><div class="sp-fold-content"><p class="hint">不是每一格都一定要有問題；也可以記錄優勢與保護因子。</p>
       <div class="form-grid">
         <div class="field"><label for="volition">Volition</label><textarea id="volition" name="volition" placeholder="價值、興趣、自我效能、想不想做／覺得自己能不能做"></textarea></div>
         <div class="field"><label for="habituation">Habituation</label><textarea id="habituation" name="habituation" placeholder="角色、習慣、routine、近期生活型態變化"></textarea></div>
         <div class="field"><label for="performance">Performance capacity</label><textarea id="performance" name="performance" placeholder="認知、情緒、動作、溝通、人際、活動執行能力"></textarea></div>
         <div class="field"><label for="environment">Environment</label><textarea id="environment" name="environment" placeholder="家庭、學校、工作、居住、交通、經濟、社會支持與結構性限制"></textarea></div>
       </div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>F. Assessment / FOR / Intervention</h3><p class="hint">Assessment follows the clinical question；不要只依診斷名稱自動配對工具或理論。</p>
+    <details class="form-section sp-lab-fold"><summary>F. Assessment / FOR / Intervention</summary><div class="sp-fold-content"><p class="hint">Assessment follows the clinical question；不要只依診斷名稱自動配對工具或理論。</p>
       <div class="form-grid">
         <div class="field full"><label for="clinical_question">Clinical question</label><textarea id="clinical_question" name="clinical_question" placeholder="你現在最想回答的臨床問題是什麼？"></textarea></div>
         <div class="field"><label for="assessments">Possible assessments</label><textarea id="assessments" name="assessments" placeholder="例如 OQ、Interest Checklist、OT Priority Checklist…以及選擇理由"></textarea></div>
@@ -215,16 +209,15 @@ body{background:#fbf9fc}
         <div class="field"><label for="interventions">Intervention hypotheses</label><textarea id="interventions" name="interventions" placeholder="目前可能的介入方向與理由"></textarea></div>
         <div class="field"><label for="outcomes">Outcome indicators</label><textarea id="outcomes" name="outcomes" placeholder="如何知道介入有沒有幫助？"></textarea></div>
       </div>
-    </div>
+    </div></details>
 
-    <div class="form-section">
-      <h3>G. Client priorities & Reflection</h3><p class="hint">最後仍要回到個案本人，以及你真正不確定、值得討論的地方。</p>
+    <details class="form-section sp-lab-fold"><summary>G. Client priorities & Reflection</summary><div class="sp-fold-content"><p class="hint">最後仍要回到個案本人，以及你真正不確定、值得討論的地方。</p>
       <div class="form-grid">
         <div class="field"><label for="client_priority">Client priorities</label><textarea id="client_priority" name="client_priority" placeholder="個案最想先處理什麼？尚未確認也可以寫『尚待確認』"></textarea></div>
         <div class="field"><label for="uncertainty">My biggest uncertainty</label><textarea id="uncertainty" name="uncertainty" placeholder="目前我最不確定的是…"></textarea></div>
         <div class="field full"><label for="teacher_questions">Questions for teacher</label><textarea id="teacher_questions" name="teacher_questions" placeholder="列出最想和老師／臨床教師討論的 1–3 個問題"></textarea></div>
       </div>
-    </div>
+    </div></details>
   </form>
 
   <div class="actions"><button class="btn ghost" type="button" id="clearAll">清空</button><button class="btn secondary" type="button" id="saveLocal">儲存到此裝置</button></div>

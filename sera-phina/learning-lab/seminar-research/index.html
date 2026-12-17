@@ -16,7 +16,7 @@ body{background:#fbf9fc}.lab-shell{max-width:1120px;margin:0 auto;padding:50px 2
 @media(max-width:920px){.quick-flow{grid-template-columns:1fr}.stagebar{top:8px;grid-template-columns:repeat(5,minmax(124px,1fr));overflow-x:auto;scrollbar-width:none}.stagebar::-webkit-scrollbar{display:none}.stage{white-space:nowrap}.dual-tab-guide{grid-template-columns:1fr}.tab-arrow{text-align:center;transform:rotate(90deg)}}
 @media(max-width:700px){.student-guide{padding:18px;border-radius:20px}.student-guide h2{font-size:22px;line-height:1.4}.stagebar{margin:16px -4px;padding:6px}.btn{width:100%;min-height:46px}.actions{display:grid;grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="../learning-lab-common.css"/>
+<link rel="stylesheet" href="../learning-lab-common.css?v=20261217-visual2"/>
 <link rel="canonical" href="https://allenmindlab.com/sera-phina/learning-lab/seminar-research/">
 </head>
 <body data-lab-id="seminar-research" data-lab-title="Seminar－專題討論課程 AI 助教" data-lab-path="./seminar-research/index.html">
@@ -55,7 +55,7 @@ body{background:#fbf9fc}.lab-shell{max-width:1120px;margin:0 auto;padding:50px 2
 <div class="stagebar" aria-label="學習流程"><div class="stage active"><b>1</b>任務設定</div><div class="stage"><b>2</b>啟動 GPT</div><div class="stage"><b>3</b>研究討論</div><div class="stage"><b>4</b>整體評測</div><div class="stage"><b>5</b>下載與繳交</div></div>
 
 <section class="panel" id="step1"><div class="eyebrow">Step 1 · Research Starting Point</div><h2>先把你的研究起點說清楚。</h2><p>不用先想出漂亮題目。你只需要提供目前最真實的興趣、觀察或困惑，後續讓 AI 用提問協助你逐步聚焦。</p>
-<div class="task-grid"><div class="task-card"><strong>你要做的</strong><p>提出自己的想法、回應問題、比較選項、做判斷，並說明為什麼。</p></div><div class="task-card"><strong>AI 要做的</strong><p>提供研究鷹架、追問、方法與檢索方向，但不能替你做最終研究決策。</p></div><div class="task-card"><strong>研究尺度</strong><p>以職能治療大四學生在臨床實習期間能完成的小型專題為原則。</p></div><div class="task-card"><strong>學術倫理</strong><p>不得捏造文獻、DOI、資料、研究參與者資訊或研究結果。</p></div></div>
+<details class="sp-lab-fold"><summary>查看研究學習重點</summary><div class="task-grid"><div class="task-card"><strong>你要做的</strong><p>提出自己的想法、回應問題、比較選項、做判斷，並說明為什麼。</p></div><div class="task-card"><strong>AI 要做的</strong><p>提供研究鷹架、追問、方法與檢索方向，但不能替你做最終研究決策。</p></div><div class="task-card"><strong>研究尺度</strong><p>以職能治療大四學生在臨床實習期間能完成的小型專題為原則。</p></div><div class="task-card"><strong>學術倫理</strong><p>不得捏造文獻、DOI、資料、研究參與者資訊或研究結果。</p></div></div></details>
 <div class="form-grid"><div class="field"><label for="studentName">學生姓名 <span class="required-mark">＊</span></label><input id="studentName" autocomplete="name" placeholder="請填寫姓名"/></div><div class="field"><label for="studentId">學號 <span class="required-mark">＊</span></label><input id="studentId" placeholder="請填寫學號"/></div><div class="field"><label for="researchIdea">目前最想研究／最常想到的問題 <span class="required-mark">＊</span></label><textarea id="researchIdea" placeholder="例如：最近在日間病房實習時，我注意到……我想知道……"></textarea><small class="field-help">不用先想好題目；請先寫出你真正觀察到或困惑的事情。</small></div><div class="field"><label for="context">目前實習場域或研究情境（可簡述）</label><textarea id="context" placeholder="請勿輸入真實病人姓名、病歷號或可識別個資。"></textarea></div></div>
 <div class="validation-box" id="step1Validation" role="alert"></div><div class="privacy"><strong>隱私：</strong>請勿輸入真實個案姓名、病歷號、電話、地址或其他可識別資訊。臨床觀察請去識別化。</div><label class="checkline"><input type="checkbox" id="flowConfirm"/><span>我了解：這是研究思考與自主學習訓練；AI 可以協助，但研究判斷、學術責任與最後決策仍由我與指導教師共同確認。</span></label><div class="actions"><span></span><button class="btn primary" id="toStep2" disabled>建立我的啟動指令 →</button></div></section>
 
