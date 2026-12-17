@@ -173,3 +173,16 @@ main.shell .hero .sp-ux-extra summary{display:list-item;cursor:pointer;width:fit
 main.shell .hero .sp-ux-extra .tags{margin-top:8px;margin-bottom:6px}
 main.shell .hero .sp-ux-extra summary:focus-visible{outline:3px solid #72518a;outline-offset:3px}
 main.shell .hero .sp-ux-extra:not([open])+.notice{margin-top:12px}
+
+/* Compact entry: jump straight to modes without removing important safety notes. */
+main.shell .hero .sp-ux-start{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:9px 16px;border:1px solid #9b83a9;border-radius:999px;background:#f4edf8;color:#513663;font-size:15px;font-weight:800;text-decoration:none}
+main.shell .hero .sp-ux-start:hover{background:#eae0f1}
+main.shell .hero .sp-ux-start:focus-visible{outline:3px solid #72518a;outline-offset:3px}
+main.shell .workflow#lab-workflow{scroll-margin-top:92px;margin-top:16px;margin-bottom:16px;gap:9px}
+main.shell .workflow#lab-workflow .mode{padding:12px 13px}
+main.shell .workflow#lab-workflow .mode b{margin-bottom:5px}
+main.shell .workflow#lab-workflow .mode strong{font-size:15px;line-height:1.4}
+main.shell .workflow#lab-workflow .mode span{font-size:13px;line-height:1.5}
+main.shell .workflow#lab-workflow .mode:focus-visible{outline:3px solid #72518a;outline-offset:2px}
+@media(max-width:700px){main.shell .workflow#lab-workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;scroll-margin-top:18px}main.shell .workflow#lab-workflow .mode{padding:12px 10px}main.shell .workflow#lab-workflow .mode strong{font-size:14px}main.shell .workflow#lab-workflow .mode span{font-size:12px}}
+@media(max-width:390px){main.shell .workflow#lab-workflow{grid-template-columns:1fr}}
