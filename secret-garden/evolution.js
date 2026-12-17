@@ -13,8 +13,8 @@ export function evolution(seed, catalog, now=Date.now(), effective) {
   const themes=new Map();
   if (catalog) {
     for (const item of catalog.collection.list()) {
-      const domains=catalog.domains.get(item.slug);
-      const duration=days(now,item.savedAt);
+      const domains=catalog.domains.get(item.slug)?.filter(key=>Object.hasOwn(palette,key))||[];
+      const duration=days(now,Math.max(seed.bornAt,item.savedAt));
       const maturity=duration/(duration+14);
       for (const domain of domains) {
         const share=1/domains.length;

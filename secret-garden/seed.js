@@ -1,4 +1,4 @@
-import {evolution,fronds} from './evolution.js';
+import {evolution,fronds} from './evolution.js?v=20261217-growth3';
 import {loadCatalog} from './catalog.js';
 import {read,key} from './record.js';
 import {firstBloom,gifts,phase,phases,careKey,historyFor,day} from './care.js?v=20261217-garden2';
