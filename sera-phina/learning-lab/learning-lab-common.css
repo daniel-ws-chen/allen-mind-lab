@@ -207,3 +207,18 @@ main.lab-shell .sp-quick-flow-fold .quick-flow{margin:8px 0 16px}
 main.lab-shell .sp-command-preview{margin:12px 0 18px;padding:0 14px 14px;border:1px solid #ddd4e5;border-radius:14px;background:#fbfafc}
 main.lab-shell .sp-command-preview .command-box{margin:6px 0 0;max-height:420px;overflow:auto;overflow-wrap:anywhere}
 @media(max-width:600px){main.lab-shell .sp-command-preview,main.lab-shell .sp-quick-flow-fold{padding-left:12px;padding-right:12px}}
+
+/* UX5: consistent keyboard navigation, readable controls, and mobile overflow safety. */
+main.shell :is(a,button,input,select,textarea,summary):focus-visible,
+main.lab-shell :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #72518a;outline-offset:3px}
+main.shell :is(.panel,.hero,.form,.field),main.lab-shell :is(.panel,.hero,.form-grid,.field){min-width:0}
+main.shell :is(input,select,textarea),main.lab-shell :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+main.shell :is(.prompt,.sp-ux-prompt-details),main.lab-shell :is(.command-box,.prompt-box,.sp-command-preview){max-width:100%;overflow-wrap:anywhere}
+main.shell .state,main.lab-shell :is(.copy-state,.status-note,.validation-box){font-size:14px;line-height:1.6}
+@media(max-width:600px){
+ main.shell,main.lab-shell{padding-left:16px!important;padding-right:16px!important}
+ main.shell :is(.panel,.hero),main.lab-shell :is(.panel,.hero){padding-left:16px!important;padding-right:16px!important}
+ main.lab-shell .actions{flex-wrap:wrap}
+ main.lab-shell .actions :is(button,.btn){max-width:100%;white-space:normal;text-align:center}
+ main.lab-shell :is(.handoff,.handoff-primary){min-width:0;overflow-wrap:anywhere}
+}
