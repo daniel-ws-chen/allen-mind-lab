@@ -44,3 +44,29 @@ main :is(button,a):focus-visible{outline:3px solid #694787;outline-offset:3px}
 .exam-hero .years{margin-top:8px}
 .exam-hero .year{cursor:default;opacity:.72;border-style:dashed}
 @media(max-width:600px){.exam-hero-actions .exam-btn{width:100%}}
+
+/* National exam minimal landing: one decision, then progress, details on demand. */
+.exam-hero{padding-top:36px;padding-bottom:26px}
+.exam-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.2;letter-spacing:-.025em}
+.exam-hero p{font-size:16px;line-height:1.65;margin-bottom:0}
+.exam-main{padding-top:24px}
+.exam-simple-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.exam-simple-action{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:116px;padding:22px 24px;border-radius:20px;border:1px solid #d8c9e2;background:#fff;color:#51365f;text-decoration:none;box-shadow:0 8px 22px rgba(80,61,91,.05)}
+.exam-simple-action strong{font-size:22px;line-height:1.3}
+.exam-simple-action span{font-size:15px;line-height:1.5}
+.exam-simple-action.primary{background:#69477f;color:#fff;border-color:#69477f}
+.exam-simple-action:hover{border-color:#84619b;box-shadow:0 10px 25px rgba(80,61,91,.12)}
+.exam-simple-action:focus-visible,.exam-simple-details summary:focus-visible{outline:3px solid #72518a;outline-offset:3px}
+.exam-simple-progress{margin-top:20px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.exam-simple-progress h2{font-size:19px;margin:0;color:var(--ink)}
+.exam-simple-progress .stat-row{margin-top:14px}
+.exam-simple-progress .stat{padding:14px 18px}
+.exam-simple-progress .stat span{font-size:14px}
+.exam-progress-hint{font-size:14px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+.exam-simple-details{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.exam-simple-details summary{padding:16px 20px;min-height:50px;cursor:pointer;font-weight:750;font-size:15px;color:#51365f}
+.exam-simple-details[open] summary{border-bottom:1px solid var(--line)}
+.exam-simple-details .dashboard,.exam-details-body{padding:16px 20px}
+.exam-details-body p{margin:0 0 12px;line-height:1.75;font-size:15px;color:#55495d}
+.exam-details-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.exam-hero{padding:24px 18px 20px}.exam-main{padding:20px 18px 55px}.exam-simple-actions{grid-template-columns:1fr}.exam-simple-action{min-height:96px;padding:18px 20px}.exam-simple-progress{padding:16px}.exam-simple-progress .stat{padding:12px 10px}.exam-simple-progress .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
