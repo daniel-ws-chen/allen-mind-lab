@@ -1,7 +1,7 @@
 import {evolution,fronds} from './evolution.js';
 import {loadCatalog} from './catalog.js';
 import {read,key} from './record.js';
-import {careKey,historyFor,day} from './care.js';
+import {firstBloom,gifts,phase,phases,careKey,historyFor,day} from './care.js?v=20261217-garden2';
 export {read};
 const get=id=>document.getElementById(id);
 const portrait=get('portrait'), status=get('seed-status');
@@ -85,6 +85,9 @@ function refresh() {
   }
   portrait.classList.remove('born');
   currentSeed=seed;
+  cancelGift();
+  get('garden-status').textContent='';
+  renderGarden(seed);
   get('seed-export').hidden=!seed;
   get('seed-import').hidden=!!seed;
   get('transfer-note').textContent=seed?'下載後請自行保管。移植時，請在尚未認領星種的瀏覽器開啟星種室。':'若已有備份，請先移植，再開始培育。';
@@ -131,11 +134,8 @@ async function save(birth) {
   function commit() {
     const seed=read();
     if (birth && seed) return false;
-    if (!birth && !seed) throw Error('Missing seed');
-    const next=birth?{
-      id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),
-      bornAt:Date.now(),name:''
-    }:{...seed,name};
+    if (!birth && (!seed||seed.id!==currentSeed?.id)) throw Error('Missing seed');
+    const next=birth?newSeed():{...seed,name};
     localStorage.setItem(key,JSON.stringify(next));
     return true;
   }
@@ -152,6 +152,7 @@ async function save(birth) {
 get('birth').onclick=()=>save(true);
 get('naming').onsubmit=e=>{e.preventDefault();save(false);};
 window.addEventListener('storage',e=>{
+  if(currentSeed&&e.key===careKey(currentSeed))renderGarden(currentSeed);
   if (!get('seed').hidden && (e.key===key || e.key===null)) visitSeed();
 });
 window.addEventListener('pageshow',e=>{if(e.persisted && !get('seed').hidden) visitSeed();});
@@ -160,7 +161,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted && !get('seed').hidden) vi
 // Transfer only this seed and its care history. Never replace existing records.
 const panel=document.createElement('details');
 panel.innerHTML=`<summary>✧ 星種備份與移植</summary>
-<p>備份包含名字、誕生日、成長與陪伴手記。文章珍藏留在原瀏覽器，移植後葉色與花語可能改變。兩地紀錄不會自動同步。</p>
+<p>備份包含花園中所有星種與紀念冊，保留名字、誕生日、成長與陪伴手記。文章珍藏留在原瀏覽器，移植後葉色與花語可能改變。兩地紀錄不會自動同步。</p>
 <p id="transfer-note"></p>
 <button type="button" id="seed-export" hidden>下載星種備份</button>
 <div id="seed-import" hidden>
@@ -199,12 +200,24 @@ function validateBackup(data){
     if(!Number.isSafeInteger(h[k])||h[k]<0||h[k]>(k==='lastSaved'?savedAt:3))throw Error();
     history[k]=h[k];
   }
+  if(h.bloomAt!=null){
+    if(!h.bloom||!validTime(h.bloomAt))throw Error();
+    history.bloomAt=h.bloomAt;
+    history.bloomEstimated=!!h.bloomEstimated;
+  }
   return {format,savedAt,seed:{id:seed.id,name:seed.name,bornAt:seed.bornAt},history};
 }
 get('seed-export').onclick=()=>{
   try{
     const seed=read();
-    const data=validateBackup({format:'AML-starseed-v1',seed,history:historyFor(seed),savedAt:Date.now()});
+    const pack=s=>validateBackup({format:'AML-starseed-v1',seed:s,history:historyFor(s),savedAt:Date.now()});
+    const data=pack(seed);
+    if(seed.partner||seed.album?.length){
+      data.format='AML-garden-v2';
+      if(seed.partner)data.partner=pack(seed.partner);
+      data.album=(seed.album||[]).map(a=>({...pack(a),retiredAt:a.retiredAt,bloomAt:a.bloomAt}));
+    }
+    if(new Blob([JSON.stringify(data)]).size>4194304)throw Error();
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
     a.download='AML-starseed-'+data.savedAt+'.json';
@@ -221,11 +234,29 @@ picker.onchange=async()=>{
   const file=picker.files[0];
   if(!file)return;
   try{
-    if(file.size>65536)throw Error();
-    const data=validateBackup(JSON.parse(await file.text()));
+    if(file.size>4194304)throw Error();
+    const input=JSON.parse(await file.text());
+    const multi=input.format==='AML-garden-v2';
+    const data=validateBackup(multi?{...input,format:'AML-starseed-v1'}:input);
+    data.entries=[{seed:data.seed,history:data.history}];
+    if(multi){
+      if(input.partner){
+        const partner=validateBackup(input.partner);
+        data.entries.push(partner);
+        data.seed.partner=partner.seed;
+      }
+      data.seed.album=input.album.map(a=>{
+        const entry=validateBackup(a);
+        if(!Number.isSafeInteger(a.retiredAt)||!Number.isSafeInteger(a.bloomAt)||
+           a.bloomAt<entry.seed.bornAt||a.bloomAt>a.retiredAt||a.retiredAt>entry.savedAt)throw Error();
+        data.entries.push(entry);
+        return {...entry.seed,bloomAt:a.bloomAt,retiredAt:a.retiredAt};
+      });
+      if(new Set(data.entries.map(e=>e.seed.id)).size!==data.entries.length)throw Error();
+    }
     if(file!==picker.files[0])return;
     pendingSeed=data;
-    get('transfer-preview').textContent=(data.seed.name||'未命名星種')+' · 誕生於 '+
+    get('transfer-preview').textContent=(data.seed.name||'未命名星種')+(multi?' · 培育中 '+(data.seed.partner?2:1)+' 株，紀念冊 '+data.seed.album.length+' 株':'')+' · 誕生於 '+
       new Date(data.seed.bornAt).toLocaleDateString('zh-TW')+' · 陪伴 '+
       data.history.counts.reduce((a,b)=>a+b,0)+' 次 · 備份於 '+new Date(data.savedAt).toLocaleString('zh-TW');
     confirmSeed.hidden=false;
@@ -233,13 +264,18 @@ picker.onchange=async()=>{
 };
 confirmSeed.onclick=async()=>{
   if(!pendingSeed)return;
-  const {seed,history}=pendingSeed;
+  const {seed,entries}=pendingSeed;
   function restore(){
-    const k=careKey(seed);
-    if(localStorage.getItem(key)!==null||localStorage.getItem(k)!==null)return false;
-    localStorage.setItem(k,JSON.stringify(history));
-    try{localStorage.setItem(key,JSON.stringify(seed));}
-    catch(error){localStorage.removeItem(k);throw error;}
+    if(localStorage.getItem(key)!==null||entries.some(e=>localStorage.getItem(careKey(e.seed))!==null))return false;
+    const written=[];
+    try{
+      for(const e of entries){
+        const k=careKey(e.seed);
+        localStorage.setItem(k,JSON.stringify(e.history));
+        written.push(k);
+      }
+      localStorage.setItem(key,JSON.stringify(seed));
+    }catch(error){for(const k of written)localStorage.removeItem(k);throw error;}
     return true;
   }
   confirmSeed.disabled=true;
@@ -252,3 +288,95 @@ confirmSeed.onclick=async()=>{
   }catch{message.textContent='移植失敗，請檢查瀏覽器儲存空間。';}
   finally{confirmSeed.disabled=false;}
 };
+
+function newSeed(){return {
+      id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),
+      bornAt:Date.now(),name:''
+    }}
+
+const garden=document.createElement('div');
+garden.style.cssText='border:1px solid #e6c18e55;border-radius:18px;padding:14px 18px;margin:16px 0;background:#10273599;overflow-wrap:anywhere';
+garden.innerHTML=`<strong style="color:#ffe1a3">✧ 我的星種花園</strong>
+<p id="garden-current"></p><button id="switch-plant" hidden></button>
+<details id="gifts"><summary>轉緣與續緣</summary>
+<p id="gift-note"></p>
+<p id="renew-info"></p><button id="renew-plant" hidden>轉緣之禮</button>
+<p id="add-info"></p><button id="add-plant" hidden>續緣之禮</button>
+<div id="decision" hidden><p id="question"></p><button id="accept-gift">確認結緣</button> <button id="cancel-gift">取消</button></div>
+</details><details id="album" hidden><summary>花園紀念冊</summary><ol id="memories"></ol></details>
+<p role="status" id="garden-status"></p>`;
+for(const button of garden.querySelectorAll('button')){
+  button.style.cssText='max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:center';
+}
+get('season').after(garden);
+const simple=({id,name,bornAt})=>({id,name,bornAt});
+const title=s=>(s.name||'未命名')+' · '+tones[parseInt(s.id.slice(0,2),16)%5];
+let request;
+function cancelGift(){
+  request=null;
+  get('decision').hidden=true;
+}
+function renderGarden(s){
+  if(!s)return;
+  const other=get('switch-plant');
+  try{
+    const h=historyFor(s),gift=gifts(s,h,Date.now());
+    get('garden-current').textContent='正在探望 '+title(s)+'　·　'+phases[phase(evolution(s,null).growth)];
+    other.hidden=!s.partner;
+    if(s.partner)other.textContent='探望 '+title(s.partner);
+    get('gift-note').textContent=gift.note;
+    get('renew-info').textContent='轉緣｜'+gift.renewal+'。將這株收入紀念冊，重新培育一株。';
+    get('add-info').textContent='續緣｜'+gift.addition+(s.partner?'。':'。保留原株，一起培育第二株。');
+    get('renew-plant').hidden=!gift.renew;
+    get('add-plant').hidden=!gift.add;
+    get('album').hidden=!s.album?.length;
+    get('memories').replaceChildren(...(s.album||[]).map(a=>{
+      const li=document.createElement('li');
+      const h=historyFor(a);
+      li.textContent=title(a)+' · '+new Date(a.bornAt).toLocaleDateString('zh-TW')+' 結緣，'+
+        new Date(a.retiredAt).toLocaleDateString('zh-TW')+' 轉緣。陪伴 '+h.counts.reduce((x,y)=>x+y,0)+' 次。';
+      return li;
+    }));
+  }catch{
+    for(const id of ['renew-plant','add-plant','switch-plant'])get(id).hidden=true;
+    get('garden-status').textContent='花園紀錄讀取失敗，暫停切換與結緣。';
+  }
+}
+function ask(kind){
+  request={kind,id:currentSeed.id};
+  get('question').textContent=kind==='renew'?'將「'+title(currentSeed)+'」收入紀念冊後，這株會停止培育，無法直接切回。建議先下載備份。確定迎接新星種嗎？':'原株會保留，兩株各有自己的名字與陪伴手記。確定迎接第二株嗎？';
+  get('decision').hidden=false;
+  get('cancel-gift').focus();
+}
+async function changePlant({kind,id}){
+  function commit(){
+    const s=read();
+    if(!s||s.id!==id||get('nickname').value.trim()!==s.name)throw Error();
+    const h=historyFor(s),now=Date.now(),gift=gifts(s,h,now);
+    if(kind==='switch'?!s.partner:!gift[kind])throw Error();
+    const next=kind==='switch'?simple(s.partner):newSeed();
+    if(kind!=='switch'&&localStorage.getItem(careKey(next))!==null)throw Error();
+    if(kind==='renew'){
+      next.album=[{...simple(s),bloomAt:firstBloom(h),retiredAt:now},...(s.album||[])];
+      if(s.partner)next.partner=s.partner;
+    }else{
+      next.partner=simple(s);
+      if(s.album)next.album=s.album;
+    }
+    localStorage.setItem(key,JSON.stringify(next));
+  }
+  try{
+    if(navigator.locks)await navigator.locks.request(key,commit);else commit();
+    refresh();
+    get('gifts').open=false;
+    status.textContent=kind==='switch'?'已切換星種。':'新的星種誕生了，為它取個名字吧！';
+    get('nickname').focus();
+  }catch{get('garden-status').textContent='未變更花園。請先儲存名字，或重新確認星種與儲存空間。';}
+  cancelGift();
+}
+get('switch-plant').onclick=()=>changePlant({kind:'switch',id:currentSeed.id});
+get('renew-plant').onclick=()=>ask('renew');
+get('add-plant').onclick=()=>ask('add');
+get('cancel-gift').onclick=cancelGift;
+get('accept-gift').onclick=()=>request&&changePlant(request);
+setInterval(()=>{if(!document.hidden&&!get('seed').hidden)renderGarden(currentSeed);},60000);
