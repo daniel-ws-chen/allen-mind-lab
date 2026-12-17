@@ -13,7 +13,7 @@ main .exam-btn.secondary{background:#eee7f3;color:#50355f!important}
 main .notice{font-size:14px;color:#654a23;line-height:1.65}
 main :is(.chip,.stat span,.small){font-size:14px;color:#55495c}
 main .q-stem{font-size:20px;line-height:1.65;color:#352e3c}
-main .option{font-size:16px;min-height:48px;border-color:#a89aad;overflow-wrap:anywhere}
+main .option{font-size:16px;min-height:48px;border-color:#8f8097;overflow-wrap:anywhere}
 main .option.selected{outline:2px solid #65457a;background:#f1e8f5}
 main .option.correct{border-color:#527c60;background:#edf6ef}
 main .option.wrong{border-color:#a86960;background:#fbefec}

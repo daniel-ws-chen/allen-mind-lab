@@ -50,7 +50,7 @@ main.shell .panel,main.lab-shell .panel{padding:22px!important;border-radius:18p
 main.shell .panel h2,main.lab-shell .panel h2{font-size:clamp(22px,2.5vw,28px)!important;line-height:1.35;letter-spacing:0}
 main.shell .panel>p,main.lab-shell .panel>p{font-size:16px;color:#55495c;line-height:1.7}
 main.shell .field label,main.lab-shell .field label{font-size:15px!important;line-height:1.5;color:#473b50;font-weight:750}
-main.shell .field :is(input,select,textarea),main.lab-shell .field :is(input,select,textarea){font-family:inherit!important;font-size:16px!important;line-height:1.55!important;color:#352e3c!important;border:1px solid #a89aad!important;background:#fff!important;min-width:0;max-width:100%;min-height:44px}
+main.shell .field :is(input,select,textarea),main.lab-shell .field :is(input,select,textarea){font-family:inherit!important;font-size:16px!important;line-height:1.55!important;color:#352e3c!important;border:1px solid #8f8097!important;background:#fff!important;min-width:0;max-width:100%;min-height:44px}
 main.shell .field :is(input,textarea)::placeholder,main.lab-shell .field :is(input,textarea)::placeholder{color:#6b6072;opacity:1}
 main.shell .field :is(.help,small),main.lab-shell .field :is(.help,small,.field-help),main.lab-shell .hint{font-size:14px!important;color:#60546a;line-height:1.6}
 main.shell .btn,main.lab-shell .btn{font-family:inherit!important;font-size:16px!important;font-weight:700;line-height:1.35;min-height:44px;padding:10px 16px;border-radius:12px;text-align:center;white-space:normal}
