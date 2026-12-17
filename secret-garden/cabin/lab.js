@@ -1,9 +1,9 @@
-import {describe} from './species.js'
+import {describe} from './species.js?v=20261217-growth3'
 import {firstBloom,gifts,names,phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js?v=20261217-garden2'
-import {TAU,sin,cos,PI,pow,stops,oval,glow,line,jewel,plant,lunar} from './plant.js'
+import {TAU,sin,cos,PI,pow,stops,oval,glow,line,jewel,plant,lunar} from './plant.js?v=20261217-growth3'
 import {read,key} from '../record.js'
 import {loadCatalog} from '../catalog.js'
-import {evolution} from '../evolution.js'
+import {evolution} from '../evolution.js?v=20261217-growth3'
 const $=id=>document.getElementById(id), room=$('room'), c=room.getContext('2d')
 const actions=[...document.querySelectorAll('.care button')]
 const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -235,9 +235,9 @@ function refresh(action){
  if(stage!==lastPhase||age.days-record.floor>=1/24||extra>lastRoots)record.floor=age.days
  const genes=seed.id.match(/../g).map(x=>parseInt(x,16))
  const tone=genes[0]%5,hue=[37,164,204,266,337][tone]+genes[1]%19-9
- const traits=describe(tone,genes,view.colors,record)
- spec={...lunar,...traits,extra,detail:Math.floor(detail*100)/100,open:1,veins:7+stage*2+extra,colors:view.colors,base:'hsla('+hue+',85%,67%,.9)',tip:'hsla('+(hue+24)+',92%,84%,.8)',
-  leaf:lunar.leaf.map(([side,h,a,l,b,d],i)=>[side,h,a+(genes[3]%37-18)/200,l,b*(.76+genes[2]%50/100),d*(.7+genes[6+i]%60/100)])}
+ const traits=describe(tone,genes,view.colors,record,now)
+ spec={...lunar,...traits,stem:lunar.stem*traits.stemScale,extra,detail:Math.floor(detail*100)/100,open:1,veins:7+stage*2+extra,colors:view.colors,base:'hsla('+hue+',85%,67%,.9)',tip:'hsla('+(hue+24)+',92%,84%,.8)',
+  leaf:lunar.leaf.map(([side,h,a,l,b,d],i)=>[side,h,a+(genes[3]%37-18)/200,l*traits.leafLength,b*(.76+genes[2]%50/100)*traits.leafScale,d*(.7+genes[6+i]%60/100)])}
  meaning=traits.meaning
  label=seed.name||'我的星種'
  const bloomStarted=stage===3&&!record.bloom&&(demo||catalog||!safe)
@@ -254,7 +254,8 @@ function refresh(action){
  room.setAttribute('aria-label',label+' · '+stages[stage]+'，玻璃培育艙')
  $('current').textContent=(safe?'':'無法保存培育手記，原紀錄未覆寫。')+label+' · '+traits.tone+' · '+stages[stage]+'。'+
  ['種核旁有兩片小葉，接下來會長出嫩莖。','新葉正沿著嫩莖伸展，接下來會孕育花苞。','枝頭已有花苞，初綻時會揭曉花語。',meaning][stage]+
- (view.colors.length?' 葉脈映著'+view.colors.map(x=>x.label).join('、')+'的光。':'')
+ (view.colors.length?' 葉脈映著'+view.colors.map(x=>x.label).join('、')+'的光。':'')+
+ (source?' '+traits.observation:' 暫時無法讀取珍藏，知識塑形會在資料恢復後重新呈現。')
  $('events').replaceChildren(...record.events.map(e=>{const li=document.createElement('li');li.textContent=new Date(e.now).toLocaleString('zh-TW')+'　'+e.text;return li}))
  if(!record.events.length){const li=document.createElement('li');li.textContent='手記才剛翻開第一頁，期待與您一起記下新的生命時光。';$('events').append(li)}
  // Read-only journey preview: no changes to seed or care storage.
@@ -277,7 +278,7 @@ function refresh(action){
   careNote.id='care-summary'
   identity.append(careNote)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
-  const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：您曾珍藏的知識，正在以另一種形式，成為生命的一部分。</p>';$('current').after(spectrum)
+  const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：星種保有原本的品種，珍藏經過時間沉澱，會漸漸改變葉片、根系、花瓣與姿態；不同主題混合後會形成不同樣貌。</p>';$('current').after(spectrum)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
   const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，請在星種室下載備份，初綻後也能製作祝福小卡。'
   $('events').after(journey)
