@@ -1,5 +1,5 @@
 import {describe} from './species.js'
-import {phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js'
+import {names,phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js'
 import {TAU,sin,cos,PI,pow,stops,oval,glow,line,jewel,plant,lunar} from './plant.js'
 import {read,key} from '../record.js'
 import {loadCatalog} from '../catalog.js'
@@ -102,7 +102,7 @@ actions.forEach((b,i)=>b.onclick=()=>{
  effect=i;start=performance.now();clearTimeout(timer)
  actions.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
  const observation=['星泉落下，小葉輕輕舒展。','星露化為微光，沿著根系慢慢沉澱。','曦光灑落，枝葉迎向溫暖。'][i]
- const feedback=!result.safe?'這次陪伴暫時無法保存。':result.credited?'這次照顧已記入手記，養分會慢慢沉澱。':'這個照顧週期已記錄過這項滋養，不過，陪伴仍然很美好。'
+ const feedback=!result.safe?'這次陪伴暫時無法保存。':result.credited?'這次照顧已記入手記，養分會慢慢沉澱。':'這一輪已經吸收過了。想再陪它一會兒，隨時都可以。'
  $('status').textContent=observation+' '+feedback
  if(!result.bloomStarted&&flight===null)show('曦兒 ✦ '+observation+'\n'+feedback)
  paint()
@@ -158,6 +158,36 @@ function updateWhisper(now){
  }
  if($('whisper-phrase').textContent!==phrase)$('whisper-phrase').textContent=phrase
 }
+const careLabels=actions.map(button=>button.querySelector('small').textContent)
+const localTime=new Intl.DateTimeFormat('zh-TW',{
+ month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+})
+function renderCare(now,safe,items){
+ // The same birth-relative day used by touch(), independent of local midnight.
+ const cycle=Math.floor((now-seed.bornAt)/day)
+ const startAt=seed.bornAt+cycle*day
+ const done=[]
+ actions.forEach((button,i)=>{
+  const absorbed=record.visits[i].at(-1)>=startAt
+  if(absorbed)done.push(names[i])
+  const caption=button.querySelector('small')
+  caption.textContent=!safe?'待確認':absorbed?'✓ 已記錄':careLabels[i]
+ })
+ const next=localTime.format(Math.ceil((startAt+day)/1000)*1000)
+ $('care-summary').textContent=!safe?'暫時無法確認陪伴紀錄。':
+  (done.length?'這一輪已記錄'+done.join('、')+'。':'這一輪還沒接受照顧。')+
+  '下一輪從 '+next+' 開始。即使沒空回來，星種也會自然生長。'
+ const link=$('reread-link')
+ link.hidden=!items?.length
+ if(items?.length){
+  const article=items[Math.max(0,cycle)%items.length]
+  link.href=article.articlePath
+  link.textContent='重讀〈'+article.title+'〉'
+  $('reread-note').textContent='當初讓您想留下這篇文章的，是哪一句話？'
+ }else{
+  $('reread-note').textContent=items===null?'暫時讀不到珍藏。':'遇到想再讀的文章，按下「☆ 珍藏文章」，下次就能在這裡重逢。'
+ }
+}
 function refresh(action){
  const previous=seed?.id
  const now=Date.now()
@@ -171,9 +201,9 @@ function refresh(action){
  if(!demo)try{record=historyFor(seed)}catch{safe=false;if(previous!==seed.id)record=blank()}
  const old=JSON.stringify(record)
  const lastPhase=record.phase,lastRoots=record.roots
- let items=[],source=catalog
+ let items=[],source=catalog?.domains?catalog:null
  try{items=source?.collection.list()||[]}catch{source=null}
- const credited=Number.isInteger(action)?touch(record,seed,action,now):false
+ const credited=safe&&Number.isInteger(action)?touch(record,seed,action,now):false
  const age=elapsed(seed,record,items,now)
  const view=evolution(seed,source,now,age.days)
  stage=demo?previewStage:phase(view.growth)
@@ -232,11 +262,18 @@ function refresh(action){
   greeting.style.cssText='margin:16px 0;padding:10px 14px;border-left:2px solid #c8a565;color:#e2d1b4;font-size:14px;line-height:1.85;white-space:pre-line'
   greeting.textContent='園丁種下知識，而我守候生命。\n我會陪您留意那些微小的變化，見證每一次萌芽與綻放。\n您不必每天回來，也不必急著讓它長大。\n偶爾想起這裡時，就來看看它吧。\n星空依舊，花園也在。\n—— 曦兒'
   identity.before(greeting)
+  const careNote=document.createElement('p')
+  careNote.id='care-summary'
+  identity.append(careNote)
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：您曾珍藏的知識，正在以另一種形式，成為生命的一部分。</p>';$('current').after(spectrum)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
   const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄，初綻後可下載祝福小卡留念。'
   $('events').after(journey)
+  const reading=document.createElement('section')
+  reading.className='journal-guide'
+  reading.innerHTML='<h3>✧ 與珍藏重逢</h3><a id="reread-link" style="color:#bcece4;text-decoration:underline;overflow-wrap:anywhere"></a><p id="reread-note"></p>'
+  spectrum.after(reading)
   journey.after(privacy)
  }
  $('seed-birthday').textContent='星種誕生日：'+new Date(seed.bornAt).toLocaleDateString('zh-TW')
@@ -245,6 +282,7 @@ function refresh(action){
  $('journey-next').textContent='下一份期待：'+['等待新葉舒展，迎接萌芽。','靜候枝頭孕育第一顆花苞。','等待第一朵花綻放，揭曉花語。','欣賞初綻後持續演化的花語與生命樣貌。'][stage]
  renderJourney(stage)
  renderSpectrum(view.colors)
+ renderCare(now,safe,source?items:null)
  $('journey-card').textContent=mature()&&flight===null?'已初綻，可於培育艙開啟祝福小卡。':'首次綻放後，解鎖花語及祝福小卡。'
 
  $('meaning').textContent=mature()?meaning:'花語會在星種自然初綻時揭曉。'
