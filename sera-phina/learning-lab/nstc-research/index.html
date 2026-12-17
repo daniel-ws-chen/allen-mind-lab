@@ -46,11 +46,11 @@ body{background:#fbfbfd}.shell{max-width:1120px;margin:0 auto;padding:48px 24px 
 <section class="hero"><div class="eyebrow">NSTC · Research Proposal · Reviewer Lens</div><h1>學術輔助AI</h1><div class="en">NSTC Proposal, Review & Research Support</div><p>從申請前的研究構想到執行、成果報告與國際投稿，提供連續性的研究協作。工具的原則是「協助研究者判斷，不代替研究者決策」；遇到年度規定、期限、表單、補助項目或行政程序，先回到官方資料查核。</p><div class="tags"><span>計畫申請</span><span>模擬審查</span><span>執行支援</span><span>成果報告</span><span>SCI / SSCI 投稿</span><span>研究倫理</span></div><div class="official"><strong>官方查核入口：</strong> <a href="https://www.nstc.gov.tw/" target="_blank" rel="noopener">國家科學及技術委員會</a> · <a href="https://arspb.nstc.gov.tw/" target="_blank" rel="noopener">學術研發服務網</a> · <a href="https://www.nstc.gov.tw/folksonomy/qaList/60b9df2d-3ba9-4e33-919e-4327c63ad411?l=ch" target="_blank" rel="noopener">專題研究計畫申請常見問題</a></div></section>
 
 <section class="workflow" aria-label="研究支援階段">
-<button class="mode active" data-mode="proposal"><b>1</b><strong>計畫申請</strong><span>研究問題、創新性、方法、可行性與申請書修訂</span></button>
-<button class="mode" data-mode="review"><b>2</b><strong>模擬審查</strong><span>以審查者視角找出可能質疑與補強點</span></button>
-<button class="mode" data-mode="execution"><b>3</b><strong>計畫執行</strong><span>倫理、收案、資料、進度與方法變更問題</span></button>
-<button class="mode" data-mode="report"><b>4</b><strong>成果／結案</strong><span>成果整理、差異說明、效益與後續研究</span></button>
-<button class="mode" data-mode="publication"><b>5</b><strong>SCI／SSCI 投稿</strong><span>論文結構、選刊策略、投稿與審稿回覆</span></button>
+<button class="mode active" data-mode="proposal" aria-pressed="true"><b>1</b><strong>計畫申請</strong><span>研究問題、創新性、方法、可行性與申請書修訂</span></button>
+<button class="mode" data-mode="review" aria-pressed="false"><b>2</b><strong>模擬審查</strong><span>以審查者視角找出可能質疑與補強點</span></button>
+<button class="mode" data-mode="execution" aria-pressed="false"><b>3</b><strong>計畫執行</strong><span>倫理、收案、資料、進度與方法變更問題</span></button>
+<button class="mode" data-mode="report" aria-pressed="false"><b>4</b><strong>成果／結案</strong><span>成果整理、差異說明、效益與後續研究</span></button>
+<button class="mode" data-mode="publication" aria-pressed="false"><b>5</b><strong>SCI／SSCI 投稿</strong><span>論文結構、選刊策略、投稿與審稿回覆</span></button>
 </section>
 
 <section class="panel"><div class="eyebrow">Research Workspace</div><h2 id="modeTitle">計畫申請協作</h2><p id="modeDesc">從研究構想與現有計畫內容出發，協助辨識論證缺口、方法風險與可補強之處。</p>
@@ -85,7 +85,7 @@ report:{title:'成果／結案報告協作',desc:'把原計畫、實際執行與
 publication:{title:'SCI／SSCI 投稿協作',desc:'將計畫成果轉換成可投稿的論文敘事，並協助選刊、投稿文件與 reviewer response。',task:'協助我把研究成果發展成 SCI／SSCI 論文。請先依研究問題與實際結果判斷合適的論文主軸，再協助規劃 Title、Abstract、Introduction、Methods、Results、Discussion、Limitations 與 Conclusion。選刊時只提供可查證資訊並提醒我查最新 aims & scope、author guidelines、APC 與索引狀態；不得虛構 impact factor、接受率或期刊規則。若處理 reviewer comments，請逐點辨識意見、需要修改的內容、回覆策略與證據。'}
 };
 let current='proposal'; const $=id=>document.getElementById(id);
-function select(mode){current=mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('modeTitle').textContent=modes[mode].title;$('modeDesc').textContent=modes[mode].desc;}
+function select(mode){current=mode;document.querySelectorAll('.mode').forEach(b=>(b.classList.toggle('active',b.dataset.mode===mode),b.setAttribute('aria-pressed',String(b.dataset.mode===mode))));$('modeTitle').textContent=modes[mode].title;$('modeDesc').textContent=modes[mode].desc;}
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>select(b.dataset.mode)));
 function build(){const role=$('role').value,field=$('field').value.trim()||'未提供',topic=$('topic').value.trim()||'尚未定題',context=$('context').value.trim()||'目前尚未提供具體內容，請先透過提問協助我整理',year=$('year').value.trim()||'未提供',scheme=$('scheme').value.trim()||'未提供';return `你現在是「學術輔助AI」，協助臺灣研究人員進行研究計畫申請、模擬審查、執行問題處理、成果報告與 SCI／SSCI 投稿。你的工作是支持研究者形成更好的學術判斷，不是替研究者做最終決策。\n\n【本次模式】\n${modes[current].title}\n\n【研究者與計畫情境】\n角色：${role}\n研究領域：${field}\n計畫／研究主題：${topic}\n申請／執行年度：${year}\n計畫類型：${scheme}\n\n【目前內容或問題】\n${context}\n\n【本次任務】\n${modes[current].task}\n\n【共同工作規則】\n1. 涉及國科會最新規定、年度徵件、期限、資格、表單、頁數、經費、成果繳交或行政程序時，先連網查核國科會官方網站或學術研發服務網；回覆中附上來源名稱、網址／可辨識連結資訊與查核日期。若查不到，明確寫「尚待官方確認」，不要猜測。\n2. 不得捏造文獻、DOI、作者、期刊、研究結果、量表、統計結果、國科會規定或審查標準。未確認內容必須標示待查證。\n3. 若我上傳或貼入原計畫內容，後續建議須延續該計畫的研究問題、族群、方法、場域與已做決策；若出現矛盾，先指出再繼續。\n4. 先說明問題、證據與風險，再提出 2–3 個可選方向及各自取捨，不要直接替我決定。\n5. 模擬審查時，請把「可能的審查疑問」和「你的修改建議」分開，不要假裝知道真正審查委員會如何評分。\n6. 涉及研究倫理、IRB、個資、資料安全與作者資格時，以學術倫理與所屬機構正式規範為準；不得協助偽造資料、受試者資訊、審查紀錄或作者貢獻。\n7. 文字修改可以協助提升清楚度與論證，但請保留研究者原意；如有大幅改寫，先說明改動理由。\n\n現在請先用 3–6 點整理你對我的研究情境的理解，指出最需要先確認的 1–3 個問題，再開始本階段協作。`;}
 $('generate').onclick=()=>{$('prompt').textContent=build();$('state').textContent='✓ 已產生本階段指令。可複製到 ChatGPT 或其他具連網能力的 AI 工作區。';};
