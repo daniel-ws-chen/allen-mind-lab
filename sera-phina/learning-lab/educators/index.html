@@ -80,7 +80,7 @@ body{background:#fbf9fc}
 @media(max-width:900px){.edu-four-steps{grid-template-columns:1fr 1fr}.supervisor-labs,.prompt-mini-grid{grid-template-columns:1fr}.training-compact{display:block}.training-compact .btn{margin-top:14px}}
 @media(max-width:620px){.edu-four-steps{grid-template-columns:1fr}.edu-compact-hero{padding:22px}}
 </style>
-</head>
+<style>.edu-task-label{display:block;font-weight:700;margin:12px 0 8px;color:#4c4052}#eduTaskText{display:block;width:100%;min-height:220px;resize:vertical;padding:14px;border:1px solid #a99caf;border-radius:12px;background:#fff;color:#342c3a;font:inherit;line-height:1.65;box-sizing:border-box}#eduTaskText:focus-visible{outline:3px solid #72518a;outline-offset:2px}#copyStatus{min-height:1.6em;color:#4c4052}.supervisor-lab a:focus-visible{outline:3px solid #72518a;outline-offset:3px}</style></head>
 <body>
 <a class="skip-link" href="#main">跳至主要內容</a>
 <header class="site-header sp-v2-header">
@@ -166,7 +166,7 @@ body{background:#fbf9fc}
       <span>專題／研究</span><h3>Seminar－專題討論課程 AI 助教</h3>
       <p>適合實習期間的小型研究、文獻、方法與成果整理。</p>
       <strong>督導可看：</strong><small>題目是否聚焦、證據是否足夠、AI 有沒有取代學生判斷。</small>
-      <a href="../seminar-research/index.html">進入 Lab →</a>
+      <a href="../seminar-research/index.html">進入 Lab →</a><a href="../seminar-research/teacher-report.html">查看研究評量規準 →</a>
     </article>
   </div>
 </section>
@@ -184,7 +184,15 @@ body{background:#fbf9fc}
   </div>
 </section>
 
-<section class="panel compact-guard" id="ai-guidance">
+<section class="panel" id="task-template" aria-labelledby="eduTaskTitle"><div class="eyebrow">Teaching Assignment</div><h2 id="eduTaskTitle">可直接交給學生的學習任務</h2><p>依課程或實習目標選定 Lab，並在發布前填入任務名稱、繳交方式與日期。這份任務單適用於形成性學習回饋，不等同正式評分規準。</p><label for="eduTaskText" class="edu-task-label">任務單（可自行修改）</label><textarea id="eduTaskText" rows="10">本次指定 Lab：＿＿＿＿
+學習目標：＿＿＿＿
+1. 使用 AI 前，先留下自己的觀察、初步假設及理由。
+2. 進行 Lab 任務，保留自己的提問、選擇與修正紀錄。
+3. 整理一項 AI 建議：說明你接受、修正或拒絕它的理由，以及需要查證的資料。
+4. 帶著一個尚未解決的問題回課堂或督導討論。
+5. 依討論修正原本的推理或作品，清楚標出前後差異。
+繳交方式與期限：＿＿＿＿
+請勿附上可識別個案的資料、私人資訊或未取得授權的紀錄。</textarea><div class="actions"><button type="button" class="btn primary" data-copy="eduTaskText">複製學習任務單</button></div><p id="copyStatus" role="status" aria-live="polite"></p></section><section class="panel compact-guard" id="ai-guidance">
   <div class="eyebrow">AI & Privacy</div>
   <h2>兩個使用底線</h2>
   <div class="guardrails">
@@ -213,13 +221,13 @@ body{background:#fbf9fc}
 document.querySelectorAll('[data-copy]').forEach(btn=>{
   btn.addEventListener('click',async()=>{
     const target=document.getElementById(btn.dataset.copy);
-    const text=target?target.innerText:'';
+    const text=target?('value' in target?target.value:target.innerText):'';
     const status=document.getElementById('copyStatus');
     try{
       await navigator.clipboard.writeText(text);
-      status.textContent='已複製回饋提示。';
+      if(status)status.textContent='已複製學習任務單。';
     }catch(e){
-      status.textContent='無法自動複製，請手動選取文字。';
+      if(target&&target.tagName==='TEXTAREA'){target.focus();target.select()}if(status)status.textContent='無法自動複製，請手動選取文字。';
     }
   });
 });
