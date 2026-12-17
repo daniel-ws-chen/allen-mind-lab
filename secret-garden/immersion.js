@@ -1,5 +1,5 @@
 // α0.7 index.html and secret.js — keep animation state separate from garden records.
-import {read as readSeed} from './seed.js';
+import {read as readSeed} from './record.js';
 
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
