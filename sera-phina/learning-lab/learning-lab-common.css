@@ -100,3 +100,38 @@ main.shell .btn,main.lab-shell .btn{width:100%;min-height:48px}
 main.shell .actions,main.lab-shell .actions{display:flex;flex-direction:column;align-items:stretch}
 .sp-lab-hub-main .sp-tree-link p{font-size:14px!important}
 }
+
+/* Sera.Phina readability baseline (2026-12-18): scoped to Learning Lab. */
+.sp-lab-hub-main :is(.sp-tree-summary,.sp-tree-link,.sp-hub-secondary,.sp-search-controls input),
+main.shell :is(button,input,select,textarea,summary,a),
+main.lab-shell :is(button,input,select,textarea,summary,a){
+  -webkit-tap-highlight-color:transparent;
+}
+.sp-lab-hub-main :is(.sp-tree-summary,.sp-tree-link,.sp-hub-secondary,.sp-search-controls input):focus-visible,
+main.shell :is(button,input,select,textarea,summary,a):focus-visible,
+main.lab-shell :is(button,input,select,textarea,summary,a):focus-visible{
+  outline:3px solid #72518a;
+  outline-offset:3px;
+}
+main.shell :is(input,select,textarea),
+main.lab-shell :is(input,select,textarea){
+  max-width:100%;
+}
+.sp-lab-hub-main .sp-tree-link,
+.sp-lab-hub-main .sp-tree-summary{
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .sp-lab-hub-main .sp-tree-link{min-height:48px}
+  .sp-lab-hub-main .sp-tree-link h3{line-height:1.5}
+  .sp-lab-hub-main .sp-tree-link p{line-height:1.65}
+}
+@media(prefers-reduced-motion:reduce){
+  .sp-lab-hub-main :is(.sp-tree-link,.sp-tree-chevron),
+  main.shell :is(button,a),
+  main.lab-shell :is(button,a){
+    scroll-behavior:auto;
+    transition:none;
+    animation:none;
+  }
+}
