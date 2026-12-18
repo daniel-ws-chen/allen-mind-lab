@@ -46,11 +46,11 @@ nav a:hover,nav button:hover{background:#393047}
 <body>
 <main aria-labelledby="room-title">
 <div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換值勤燈光" type="button" aria-label="左側檯燈：切換值勤燈光" aria-pressed="false"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
-<nav aria-label="艦橋導覽"><a href="../">← 返回艦長私邸</a><button type="button" id="motion" hidden aria-pressed="false">暫停星海</button></nav>
+<nav aria-label="艦橋導覽"><a href="../">← 返回艦長私邸</a></nav>
 </main>
 <script>
 (()=>{
- const canvas=document.querySelector('.sky'),ctx=canvas.getContext('2d'),toggle=document.getElementById('motion');
+ const canvas=document.querySelector('.sky'),ctx=canvas.getContext('2d');
  const windowButton=document.getElementById('window-control'),consoleButton=document.getElementById('console-control'),lampButton=document.getElementById('lamp-control'),panel=document.getElementById('console-panel'),scene=document.querySelector('.scene');
  if(!ctx)return;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,8 +71,7 @@ nav a:hover,nav button:hover{background:#393047}
   }
   ctx.restore();frame=requestAnimationFrame(draw);
  }
- function sync(){cancelAnimationFrame(frame);frame=0;last=0;ctx.clearRect(0,0,W,H);toggle.hidden=media.matches;toggle.setAttribute('aria-pressed',String(!running));toggle.textContent=running?'暫停星海':'繼續巡航';windowButton.setAttribute('aria-pressed',String(!running));document.getElementById('console-motion').textContent='星海動態：'+(running?'巡航中':'已暫停');if(running&&!document.hidden)frame=requestAnimationFrame(draw)}
- toggle.addEventListener('click',()=>{running=!running;sync()});
+ function sync(){cancelAnimationFrame(frame);frame=0;last=0;ctx.clearRect(0,0,W,H);windowButton.setAttribute('aria-pressed',String(!running));document.getElementById('console-motion').textContent='星海動態：'+(running?'巡航中':'已暫停');if(running&&!document.hidden)frame=requestAnimationFrame(draw)}
  windowButton.addEventListener('click',()=>{if(media.matches)return;running=!running;sync()});
  if(media.matches){windowButton.disabled=true;windowButton.setAttribute('aria-label','星海動畫已依系統減少動態設定停用')}
  lampButton.addEventListener('click',()=>{const night=scene.classList.toggle('night');lampButton.setAttribute('aria-pressed',String(night));document.getElementById('console-light').textContent='艦橋燈光：'+(night?'夜間值勤':'日常巡航')});
