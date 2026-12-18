@@ -66,6 +66,13 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 @media(max-height:500px) and (orientation:landscape){.music-door span{top:48%;left:0;transform:translate(-100%,-45%)}.music-door:is(:hover,:focus-visible) span{transform:translate(-100%,-50%)}}
 @media(max-height:440px) and (orientation:landscape){.tools{bottom:6px;left:6px;gap:4px;max-width:calc(100% - 142px)}.exit{bottom:6px;right:6px}.tools .departure-link{padding:6px 10px;font-size:13px}.welcome-message{display:none}}
 
+/* The existing crystal candle lamp on the table opens the music hall. */
+.music-lamp{left:66.3%;top:79%;width:5.4%;height:9.2%;border-radius:16px;text-decoration:none}
+.music-lamp span{position:absolute;bottom:110%;left:50%;transform:translate(-50%,5px);padding:6px 12px;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;white-space:nowrap;font:600 clamp(13px,1vw,17px)/1.4 system-ui,sans-serif;box-shadow:0 2px 10px #160a0a99;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.music-lamp:is(:hover,:focus-visible){box-shadow:0 0 18px #ffd68c99}
+.music-lamp:is(:hover,:focus-visible) span{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(hover:none){.music-lamp span{display:none}}
+@media(prefers-reduced-motion:reduce){.music-lamp span{transition:none}}
 /* Panoramic planet acts as the departure deck entry, without altering the poster. */
 .departure-planet{left:80.2%;top:9.2%;width:8.5%;height:12%;border-radius:50%;text-decoration:none}
 .departure-planet span{position:absolute;top:105%;left:50%;transform:translate(-50%,5px);padding:6px 12px;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;white-space:nowrap;font:600 clamp(13px,1vw,17px)/1.4 system-ui,sans-serif;box-shadow:0 2px 10px #160a0a99;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
@@ -119,7 +126,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 <p class="greeting">宇宙如此遼闊，很高興在這裡與您相遇。</p>
 <p class="hosts">艦長 Allen × 參謀長曦兒</p></div>
 </header>
-<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><a class="hotspot music-door" href="/secret-garden/#seed" aria-label="點擊星種進入星種培育"><span>✦ 星種培育</span></a><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="牆上 AML 標誌，開啟留言板" title="留言板"></button><a class="hotspot departure-planet" href="./departure/" aria-label="點擊窗外星球進入星海啟航臺"><span>✦ 星海啟航臺</span></a><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button></div>
+<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><a class="hotspot music-door" href="/secret-garden/#seed" aria-label="點擊星種進入星種培育"><span>✦ 星種培育</span></a><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="牆上 AML 標誌，開啟留言板" title="留言板"></button><a class="hotspot music-lamp" href="./music-hall/" aria-label="點擊金色水晶燈進入星海音樂廳"><span>♪ 星海音樂廳</span></a><a class="hotspot departure-planet" href="./departure/" aria-label="點擊窗外星球進入星海啟航臺"><span>✦ 星海啟航臺</span></a><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button></div>
 <a class="exit" href="/#aml-map">← 返回 AML 首頁</a>
 </main>
 
