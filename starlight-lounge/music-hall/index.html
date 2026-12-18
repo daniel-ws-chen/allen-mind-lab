@@ -18,21 +18,15 @@ button,a{color:inherit;font:inherit;font-size:14px;cursor:pointer}button,header 
 button:hover,header a:hover{background:#382e39}:focus-visible{outline:3px solid #ffe8a9;outline-offset:3px}
 section{width:min(420px,100%);min-width:0}iframe{display:block;width:100%;height:152px;border:0;border-radius:16px;background:#0b0b17;box-shadow:0 4px 24px #0006}
 .autoplay-hint{margin:7px 0 0;color:#f2e3c8;font-size:12px;line-height:1.45;text-shadow:0 1px 5px #000}
-.quiet .autoplay-hint{opacity:0;pointer-events:none}
 nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}nav a{padding:10px 6px;text-shadow:0 1px 4px #000;text-underline-offset:4px}
 dialog{background:#111429f7;color:inherit;border:1px solid #a58e64;border-radius:20px;max-width:94vw;padding:26px}dialog::backdrop{background:#04061aba}h2{margin:0;font:24px serif}p{line-height:2}
-.quiet header,.quiet iframe,.quiet nav>:not(#view){opacity:0;pointer-events:none}
 header,iframe,nav a{transition:opacity .6s ease}
-.quiet main:after{opacity:0}.quiet #view{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));opacity:.62}.quiet #view:is(:hover,:focus-visible){opacity:1}
-@media(orientation:portrait){main{gap:55vw}img{object-position:center 40%}section{align-self:center}nav{justify-content:center}nav a,nav button{font-size:13px;padding-inline:9px}.quiet img{object-position:center}}
-@media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
+@media(orientation:portrait){main{gap:55vw}img{object-position:center 40%}section{align-self:center}nav{justify-content:center}nav a,nav button{font-size:13px;padding-inline:9px}@media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
 
 /* Light overlay sits above artwork, below controls, and never blocks interaction. */
 .ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:2}
 .return-lounge{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:99px;border:1px solid #f1cd878c;background:#080c20e8;color:#fff6e1;text-decoration:none;font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 3px 14px #0008}
 .return-lounge:hover{background:#382e39}
-.quiet .return-lounge{opacity:.45;transition:opacity .5s ease,background .2s ease}
-.quiet .return-lounge:is(:hover,:focus-visible){opacity:1}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
 .beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
@@ -63,18 +57,9 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="autoplay-hint">若音樂未自動開始，請點擊播放器的播放鍵。</p>
-<nav><button id="view" aria-pressed="false">欣賞全景</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
+<nav><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
 </section></main>
 <script>
-const view=document.querySelector('#view');
 const lights=document.querySelector('#lights');
 lights.onclick=()=>{const stage=document.body.classList.toggle('stage');lights.setAttribute('aria-pressed',String(stage));lights.setAttribute('aria-label',stage?'點擊右側水晶燈切回靜謐星空':'點擊右側水晶燈切換星海舞臺燈光');};
-function panorama(active){
- document.body.classList.toggle('quiet',active);
- document.querySelectorAll('header,iframe,nav a,.autoplay-hint').forEach(el=>el.inert=active);
- view.textContent=active?'顯示播放器':'欣賞全景';
- view.setAttribute('aria-pressed',String(active));
-}
-view.onclick=()=>panorama(!document.body.classList.contains('quiet'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')panorama(false)});
 </script></body></html>
