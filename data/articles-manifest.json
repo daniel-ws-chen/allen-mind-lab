@@ -194,6 +194,11 @@
           "kind": "previous",
           "label": "上一篇 ← 人人皆大師，誰還是顧客？",
           "href": "/articles/ai-production-demand-restructuring.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 當我們還在討論要不要改變時，世界已經改變了",
+          "href": "/articles/ai-demographics-change-management.html"
         }
       ],
       "readingPaths": [],
