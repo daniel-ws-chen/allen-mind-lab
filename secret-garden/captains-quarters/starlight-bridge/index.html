@@ -51,11 +51,25 @@ nav a,nav button{display:flex;align-items:center;min-height:44px;padding:8px 16p
 nav a:hover,nav button:hover{background:#393047}
 :focus-visible{outline:3px solid #ffea99;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.sky{display:none}.bridge-credo span{animation:none;opacity:1}}
+
+/* SOS simulation: subtle beacon, no rapid flashing, and accessible recovery controls. */
+#sos-trigger{position:absolute;z-index:7;left:16.4%;top:5.2%;width:3%;height:5%;min-width:24px;min-height:24px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+#sos-trigger::before{content:"";width:clamp(7px,1vw,14px);height:clamp(7px,1vw,14px);border-radius:50%;background:#fa3446;box-shadow:0 0 8px 3px #ff263a,0 0 19px #e9243c;animation:sos-beacon 3s ease-in-out infinite}
+#sos-trigger:hover::before,#sos-trigger:focus-visible::before{background:#ff8791;box-shadow:0 0 14px 5px #ff344c}
+@keyframes sos-beacon{50%{opacity:.38;box-shadow:0 0 4px 1px #e9243c}}
+.sos-overlay{position:absolute;z-index:5;inset:0;pointer-events:none;background:rgba(175,0,20,.15);box-shadow:inset 0 0 120px #ff122666;opacity:0;transition:opacity .3s}
+.scene.sos-active .sos-overlay{opacity:1;animation:sos-pulse 2.4s ease-in-out infinite}
+@keyframes sos-pulse{50%{opacity:.35}}
+.sos-panel{position:absolute;z-index:9;left:50%;top:53%;transform:translate(-50%,-50%);width:min(88%,500px);max-height:85%;overflow:auto;padding:clamp(12px,2vw,24px);border:2px solid #ff5266;border-radius:14px;background:#200c19f2;color:#fff4e7;text-align:center;box-shadow:0 0 40px #f2264b88;font-size:clamp(12px,1.3vw,17px)}
+.sos-panel[hidden]{display:none}.sos-panel h2{margin:0 0 8px;color:#ff9eaa;font-size:clamp(17px,2vw,26px)}.sos-panel p{margin:8px 0;line-height:1.6}.sos-panel button{min-height:44px;padding:8px 16px;border:1px solid #ffb6bf;border-radius:24px;background:#49212d;color:white;font:inherit;cursor:pointer}
+.scene.sos-active #window-control,.scene.sos-active #lamp-control,.scene.sos-active #console-control{z-index:8}
+.scene.sos-active .hotspot:not(#sos-trigger)::after{display:none}
+@media(prefers-reduced-motion:reduce){#sos-trigger::before,.scene.sos-active .sos-overlay{animation:none}.scene.sos-active .sos-overlay{opacity:.24}}
 </style>
 </head>
 <body>
 <main aria-labelledby="room-title">
-<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換艦橋燈光" type="button" aria-label="左側檯燈：切換艦橋燈光，目前日常巡航"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><div class="light-toast" id="light-toast" role="status" aria-live="polite"></div><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
+<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換艦橋燈光" type="button" aria-label="左側檯燈：切換艦橋燈光，目前日常巡航"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><div class="sos-overlay" aria-hidden="true"></div><button id="sos-trigger" type="button" aria-label="啟動星際亂流緊急應變演練" title=""></button><section class="sos-panel" id="sos-panel" role="alertdialog" aria-modal="false" aria-labelledby="sos-title" hidden><h2 id="sos-title">🚨 SOS · 星際亂流警報</h2><p id="sos-instruction" role="status" aria-live="polite">艦長！偵測到不明星際亂流！請立即執行緊急應變程序！</p><p id="sos-progress">第一步：點擊全景觀景窗，確認亂流。</p><button id="sos-abort" type="button">中止演練</button></section><div class="light-toast" id="light-toast" role="status" aria-live="polite"></div><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
 <nav aria-label="艦橋導覽"><a href="../">← 返回艦長私邸</a></nav>
 </main>
 <script>
@@ -64,6 +78,14 @@ nav a:hover,nav button:hover{background:#393047}
  const windowButton=document.getElementById('window-control'),consoleButton=document.getElementById('console-control'),lampButton=document.getElementById('lamp-control'),panel=document.getElementById('console-panel'),scene=document.querySelector('.scene');
  if(!ctx)return;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const sosTrigger=document.getElementById('sos-trigger'),sosPanel=document.getElementById('sos-panel'),sosProgress=document.getElementById('sos-progress'),sosInstruction=document.getElementById('sos-instruction');
+ let sosStep=-1,sosPreviousFocus=null;
+ const sosSteps=['第一步：點擊全景觀景窗，確認亂流。','第二步：點擊左側檯燈，啟動備援電源。','第三步：點擊全息星球，重新校準航道。'];
+ function endSos(completed){sosStep=-1;scene.classList.remove('sos-active');sosPanel.hidden=true;sosTrigger.disabled=false;if(completed){const toast=document.getElementById('light-toast');toast.textContent='✧ 危機排除成功，恢復正常巡航';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000)}(sosPreviousFocus?.isConnected?sosPreviousFocus:sosTrigger).focus()}
+ sosTrigger.addEventListener('click',()=>{if(sosStep!==-1)return;sosPreviousFocus=document.activeElement;sosStep=0;sosTrigger.disabled=true;scene.classList.add('sos-active');if(!panel.hidden){panel.hidden=true;consoleButton.setAttribute('aria-expanded','false')}sosInstruction.textContent='汐靈：艦長！偵測到不明星際亂流！請立即執行緊急應變程序！';sosProgress.textContent=sosSteps[0];sosPanel.hidden=false;document.getElementById('sos-abort').focus()});
+ function advanceSos(target){if(sosStep<0)return false;if(['window-control','lamp-control','console-control'][sosStep]!==target)return true;sosStep++;if(sosStep===3){endSos(true)}else{sosInstruction.textContent='汐靈：操作成功，請繼續下一項排除程序。';sosProgress.textContent=sosSteps[sosStep]}return true}
+ document.getElementById('sos-abort').addEventListener('click',()=>endSos(false));
+
  let running=!media.matches,frame=0,last=0,particles=[];
  const W=1672,H=941,cx=820,cy=420;
  function fresh(){return{angle:Math.random()*Math.PI*2,d:20+Math.random()*780,s:.65+Math.random()*1.3,alpha:.35+Math.random()*.48}}
@@ -82,12 +104,12 @@ nav a:hover,nav button:hover{background:#393047}
   ctx.restore();frame=requestAnimationFrame(draw);
  }
  function sync(){cancelAnimationFrame(frame);frame=0;last=0;ctx.clearRect(0,0,W,H);windowButton.setAttribute('aria-pressed',String(!running));document.getElementById('console-motion').textContent='星海動態：'+(running?'巡航中':'已暫停');if(running&&!document.hidden)frame=requestAnimationFrame(draw)}
- windowButton.addEventListener('click',()=>{if(media.matches)return;running=!running;sync()});
- if(media.matches){windowButton.disabled=true;windowButton.setAttribute('aria-label','星海動畫已依系統減少動態設定停用')}
+ windowButton.addEventListener('click',()=>{if(advanceSos('window-control'))return;if(media.matches)return;running=!running;sync()});
+ if(media.matches){windowButton.disabled=false;windowButton.setAttribute('aria-label','星海動畫已依系統減少動態設定停用')}
  const lights=[['day','日常巡航'],['night','星夜值勤'],['gold','暖金休憩'],['nebula','星雲夢境'],['deep','深空靜謐']];
  let lightIndex=0,toastTimer;
  scene.dataset.light=lights[0][0];
- lampButton.addEventListener('click',()=>{
+ lampButton.addEventListener('click',()=>{if(advanceSos('lamp-control'))return;
   lightIndex=(lightIndex+1)%lights.length;
   const [key,name]=lights[lightIndex];scene.dataset.light=key;
   lampButton.setAttribute('aria-label','左側檯燈：切換艦橋燈光，目前'+name);
@@ -96,7 +118,7 @@ nav a:hover,nav button:hover{background:#393047}
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);
  });
  function setPanel(open){panel.hidden=!open;consoleButton.setAttribute('aria-expanded',String(open));if(open)document.getElementById('console-close').focus();else consoleButton.focus()}
- consoleButton.addEventListener('click',()=>setPanel(panel.hidden));document.getElementById('console-close').addEventListener('click',()=>setPanel(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setPanel(false)});media.addEventListener('change',()=>{running=!media.matches;sync()});document.addEventListener('visibilitychange',sync);sync();
+ consoleButton.addEventListener('click',()=>{if(advanceSos('console-control'))return;setPanel(panel.hidden)});document.getElementById('console-close').addEventListener('click',()=>setPanel(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setPanel(false)});media.addEventListener('change',()=>{running=!media.matches;sync()});document.addEventListener('visibilitychange',sync);sync();
 })();
 </script>
 </body></html>
