@@ -13,7 +13,10 @@ function sync(){
 function cardFor(n,featured=false){
  const card=node("article","");card.className="note "+(colors.includes(n.color)?n.color:"gold")+(featured?" feature-note":"");
  if(featured){const label=node("span","✦ 精選留言");label.className="pin-label";card.append(label)}
- card.append(document.createTextNode(n.message),node("small","— "+n.nickname+(Object.hasOwn(planets,n.planet)?" · "+planets[n.planet]:"")));
+ const message=node("span",typeof n.message==="string"?n.message:"");message.className="note-message";
+ const author=typeof n.nickname==="string"&&n.nickname.trim()?n.nickname.trim():"匿名旅人";
+ const meta=node("span","— "+author+(Object.hasOwn(planets,n.planet)?" · "+planets[n.planet]:""));meta.className="note-meta";
+ card.append(message,meta);
  return card;
 }
 async function load(target=0){
