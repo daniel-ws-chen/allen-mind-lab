@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-17T02:10:45.487Z",
+  "generatedAt": "2026-12-18T06:22:25.069Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,12 +14,12 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 120,
+    "total": 121,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
-    "management": 53,
+    "management": 54,
     "ai": 32,
     "notes": 19,
     "captains-log": 1
@@ -116,6 +116,49 @@
     }
   },
   "articles": [
+    {
+      "slug": "ai-demographics-change-management",
+      "title": "當我們還在討論要不要改變時，世界已經改變了",
+      "summary": "當人工智慧逐漸取代部分工作，少子化卻又帶來缺工危機，人都去哪了？從翻譯社、國道收費員到政府治理，探討個人、組織與制度如何在持續變動的環境中，培養變革與轉型的能力。",
+      "date": "2026-12-18",
+      "domains": [
+        "management"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [],
+      "tag": "Management & Leadership",
+      "cardMeta": "2026.12.18 · Management & Leadership",
+      "keywords": [
+        "第121篇",
+        "組織變革",
+        "策略管理",
+        "人工智慧",
+        "少子化",
+        "人才發展",
+        "公共治理",
+        "職能治療",
+        "結構性失業",
+        "AI",
+        "翻譯社"
+      ],
+      "articlePath": "/articles/ai-demographics-change-management.html",
+      "order": -121,
+      "canonical": "https://allenmindlab.com/articles/ai-demographics-change-management",
+      "hero": "/images/articles/ai-demographics-change-management-hero.webp",
+      "ogImage": "/images/articles/ai-demographics-change-management-hero.png",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 花園之外，亦有花香",
+          "href": "/articles/inner-garden-harmony.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
     {
       "slug": "inner-garden-harmony",
       "title": "花園之外，亦有花香",
