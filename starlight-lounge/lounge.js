@@ -35,12 +35,17 @@ async function load(target=0){
   loadStatus.textContent=ready?"暫時無法讀取更多星光，請稍後重試。":"星際通訊尚未啟用或暫時無法連線，現在不能送出留言。";
  }finally{loading=false;sync();}
 }
+const refresh=byId("notes-refresh");
+refresh.addEventListener("click",()=>load(0));
+const messageField=form.querySelector('textarea[name="message"]'),counter=byId("notes-counter");
+function updateCount(){counter.textContent=Array.from(messageField.value).length+" / 100 字";}
+messageField.addEventListener("input",updateCount);updateCount();
 home.addEventListener("click",()=>load(0));prev.addEventListener("click",()=>load(Math.max(0,offset-6)));next.addEventListener("click",()=>load(offset+6));
 document.querySelectorAll('[data-open="notes"]').forEach(btn=>btn.addEventListener("click",()=>{byId("notes-dialog").showModal();load(0);}));
 document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>btn.closest("dialog").close()));
 form.addEventListener("submit",async e=>{e.preventDefault();const status=form.querySelector(".form-status");if(submit.disabled)return;sending=true;sync();status.textContent="傳送中…";
 try{const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
-if(r.status===201){form.reset();status.textContent="已收到您的星光，待審核後公開。";}
+if(r.status===201){form.reset();updateCount();status.textContent="已收到您的星光，待審核後公開。";}
 else if(r.status===429)status.textContent="目前留言量較多，請稍後再試。";
 else if(r.status===503)status.textContent="星際通訊尚未啟用或暫時無法連線，未確認儲存成功。";
 else status.textContent="資料未送出，請確認內容格式。";
