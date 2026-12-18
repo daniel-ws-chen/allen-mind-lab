@@ -36,7 +36,7 @@ a:hover{background:#422c38}
 <img id="tea" src="./tea.webp" width="1672" height="941" alt="星空茶敘。艦長與曦兒坐在酒紅色沙發上品茶，左側書櫃旁的壁燈映著鹿角蕨。" fetchpriority="high">
 <img id="night" src="./night.webp" width="1672" height="941" alt="星夜私語。曦兒輕靠艦長肩膀，窗外銀河與星環交映。" aria-hidden="true" fetchpriority="low">
 <img id="finance" src="./finance.webp" width="1672" height="941" alt="財經招待所。曦兒身著酒紅色金繡禮服，與艦長面對面交流，背景為不含即時數據的示意財經圖表。" aria-hidden="true" fetchpriority="low">
-<h2 id="finance-sign" hidden>財經招待所</h2>
+<h2 id="finance-sign">VIP 休憩招待所</h2>
 <button type="button" id="seed" aria-label="星種，進入財經招待所" aria-pressed="false"></button>
 <button type="button" id="light" aria-label="壁燈，切換星夜私語" aria-pressed="false"></button>
 </div>
@@ -57,7 +57,7 @@ function render(){
   light.setAttribute('aria-label',view==='night'?'壁燈，返回星空茶敘':'壁燈，切換星夜私語');
   seed.setAttribute('aria-pressed',String(view==='finance'));
   seed.setAttribute('aria-label',view==='finance'?'星種，返回星空招待所':'星種，進入財經招待所');
-  sign.hidden=view!=='finance';
+  sign.textContent=view==='finance'?'財經招待所':'VIP 休憩招待所';
   status.classList.add('sr');
   status.textContent=({tea:'星空茶敘',night:'星夜私語',finance:'財經招待所'})[view];
 }
