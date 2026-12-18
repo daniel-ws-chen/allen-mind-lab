@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>星海音樂廳｜Allen Mind Lab</title>
-<meta name="description" content="在曦兒的星空鋼琴前聆聽 Allen Chen 的《讓光慢慢發生》，搶先讀《讓花開向星海》。">
+<meta name="description" content="在曦兒的星空鋼琴前聆聽 Allen Chen 的《讓光慢慢發生》。">
 <link rel="canonical" href="https://allenmindlab.com/starlight-lounge/music-hall/">
 <meta property="og:image" content="https://allenmindlab.com/starlight-lounge/music-hall/sera-piano.webp">
 <style>
@@ -50,20 +50,18 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 <header><h1>星海音樂廳</h1><a href="/starlight-lounge/">← 星空會客廳</a></header>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<nav><button id="view" aria-pressed="false">欣賞全景</button><button id="next" aria-haspopup="dialog">下一曲歌詞</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
+<nav><button id="view" aria-pressed="false">欣賞全景</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
 </section></main>
-<dialog aria-labelledby="title"><h2 id="title">讓花開向星海</h2><p>不必讓每朵花開得一樣，<br>也不必急著抵達遠方。<br>只要願意分享一點微光，<br>就能照亮彼此的航向。</p><form method="dialog"><button>關閉</button></form></dialog>
 <script>
 const view=document.querySelector('#view');
 const lights=document.querySelector('#lights');
 lights.onclick=()=>{const stage=document.body.classList.toggle('stage');lights.setAttribute('aria-pressed',String(stage));lights.setAttribute('aria-label',stage?'點擊右側水晶燈切回靜謐星空':'點擊右側水晶燈切換星海舞臺燈光');};
 function panorama(active){
  document.body.classList.toggle('quiet',active);
- document.querySelectorAll('header,iframe,#next,nav a').forEach(el=>el.inert=active);
+ document.querySelectorAll('header,iframe,nav a').forEach(el=>el.inert=active);
  view.textContent=active?'顯示播放器':'欣賞全景';
  view.setAttribute('aria-pressed',String(active));
 }
 view.onclick=()=>panorama(!document.body.classList.contains('quiet'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panorama(false)});
-document.querySelector('#next').onclick=()=>document.querySelector('dialog').showModal();
 </script></body></html>
