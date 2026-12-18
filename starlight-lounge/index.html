@@ -74,6 +74,25 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 #notes-form .form-status:not(:empty){padding:10px 12px;border-radius:8px;background:#243e4c;border:1px solid #9db8ad}
 #notes-form button[type=submit]{justify-self:start;padding-inline:24px;background:#70502c;border-color:#e3c28b}
 @media(max-width:480px){#notes-dialog{padding:14px;border-radius:12px}#notes-dialog .board{padding:10px}.board .notes{grid-template-columns:1fr}.board .note{min-height:0}.notes-actions{align-items:stretch}.notes-actions button{width:100%}#notes-form button[type=submit]{width:100%}}
+
+/* Starwall 2.0: warm paper, subtle starlight and restrained motion. */
+#notes-dialog{background:radial-gradient(ellipse at 50% 0%,#304267 0%,#172039 55%,#11192d 100%)}
+#notes-dialog .board{position:relative;isolation:isolate;background-image:radial-gradient(circle at 12% 15%,#f7e6b45c 0 1px,transparent 2px),radial-gradient(circle at 83% 69%,#fff1c45c 0 1px,transparent 2px),radial-gradient(#8f6c4e 0.7px,transparent 1px),radial-gradient(#d1ae86 .8px,transparent 1.2px);background-size:83px 97px,113px 109px,9px 11px,13px 17px}
+#notes-dialog .board .note{border:1px solid #59442a24;box-shadow:2px 4px 7px #3d2a2260,0 0 14px #fff1b124;line-height:1.72}
+#notes-dialog .board .note:focus-within{outline:2px solid #fbe4a6}
+#notes-dialog .board .feature-note{outline:2px solid #fff0b8;outline-offset:2px;box-shadow:0 0 20px #fff2a985,2px 4px 7px #3d2a2260}
+#notes-dialog .hosts-notes .note{box-shadow:2px 4px 7px #3d2a2260,0 0 12px #fff2a940}
+#notes-dialog .board-section{letter-spacing:.04em}
+#notes-dialog .note small{color:#564333;font-weight:600}
+#notes-dialog .note .pin-label{letter-spacing:.06em}
+#notes-dialog .note .note-message{display:block;white-space:pre-wrap}
+#notes-dialog .note .note-meta{display:block;text-align:right;margin-top:12px;font-size:.8rem;color:#584c3d}
+#notes-dialog .board .note{animation:starwall-appear .38s ease-out both}
+#notes-dialog .board .note:nth-child(2n){animation-delay:.06s}
+#notes-dialog .board .note:nth-child(3n){animation-delay:.12s}
+@keyframes starwall-appear{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#notes-dialog .board .note{animation:none;transition:none}}
+@media(max-width:480px){#notes-dialog .board .note{padding:22px 14px 14px}}
 </style>
 </head>
 <body>
@@ -91,7 +110,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 </main>
 <div class="tools"><button type="button" data-open="notes">✧ 留言板</button><a class="departure-link" href="./departure/">✦ 星海啟航臺｜帶著祝福啟航</a></div>
 <dialog id="notes-dialog" aria-labelledby="notes-title"><button class="close" type="button" data-close>關閉</button><h2 id="notes-title">來自宇宙各處的便利貼</h2><p>每一次相遇，都值得留下一點星光。</p><div class="board"><div class="notes hosts-notes" aria-label="主人迎賓留言"><article class="note gold"><span class="pin-label">主人留言</span>歡迎來到我們的小小宇宙，願每一次探索都能為生命增添美好。<small>— 艦長 Allen</small></article><article class="note purple"><span class="pin-label">主人留言</span>宇宙如此遼闊，很高興在這裡與您相遇。<small>— 曦兒</small></article></div><section id="featured-section" hidden aria-labelledby="featured-title"><h3 id="featured-title" class="board-section">✦ 精選星光</h3><div id="featured-list" class="notes"></div></section><h3 id="notes-section-title" class="board-section" hidden>最新星光</h3><div id="notes-list" class="notes" aria-labelledby="notes-section-title"></div></div><div id="notes-pager" class="notes-pager" hidden><button id="notes-home" type="button" hidden>返回最新</button><button id="notes-prev" type="button" hidden>上一頁</button><button id="notes-next" type="button" hidden>更多星光</button><p id="notes-page" aria-live="polite"></p></div><div class="notes-actions"><p id="notes-load" role="status"></p><button id="notes-refresh" type="button">↻ 更新星光</button></div><form id="notes-form"><h3>留下你的星光</h3><p class="form-hint">寫下一句祝福或旅途感想，經審核後就會成為這片星空的一部分。</p><label>暱稱（選填）<input name="nickname" maxlength="24" autocomplete="off"></label><label>留言（100字以內）<textarea name="message" maxlength="100" rows="3" required aria-describedby="notes-counter"></textarea><span class="counter" id="notes-counter" aria-live="off">0 / 100 字</span></label><label>來自哪顆星球？（選填，趣味設定）<select name="planet"><option value="">不指定</option><option value="earth">地球</option><option value="mars">火星</option><option value="moon">月球</option><option value="other">其他星系</option></select></label><label>便利貼色彩<select name="color"><option value="gold">暖金</option><option value="purple">淡紫</option><option value="green">青綠</option><option value="pink">玫瑰</option><option value="blue">星藍</option></select></label><label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label><p>請勿填寫真實姓名、聯絡資料或他人個資。暱稱、留言、顏色及自選星球經審核通過後才會公開；未通過的內容不公開。</p><button type="submit" disabled>留下星光</button><p role="status" class="form-status"></p></form></dialog>
-<script src="./lounge.js?v=20261218-ux" defer></script>
+<script src="./lounge.js?v=20261218-starwall2" defer></script>
 <script>(()=>{const panel=document.getElementById('lounge-message');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.classList.add('is-timed');})();</script>
 <script>(()=>{const frame=document.getElementById("photo-frame");let first=0,count=0;frame.addEventListener("click",()=>{const now=performance.now();if(!count||now-first>3000){first=now;count=0}if(++count===3){count=0;location.assign("/secret-garden/starlight-lounge/private/")}})})();</script>
 </body>
