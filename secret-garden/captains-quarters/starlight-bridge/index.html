@@ -22,6 +22,10 @@ main{min-height:100svh;display:grid;place-items:center;background:radial-gradien
 .scene.night>img{filter:brightness(.65) saturate(.85)}
 .hotspot{position:absolute;z-index:4;display:block;min-width:44px;min-height:44px;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hotspot:focus-visible{outline:2px solid #ffe49a;outline-offset:3px;border-radius:12px}
+.hotspot::after{content:attr(data-hint);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,6px);white-space:nowrap;padding:7px 12px;border:1px solid #e5c787b8;border-radius:9px;background:#101a30ef;color:#ffe9b5;font-size:clamp(12px,1vw,15px);font-weight:500;line-height:1.4;letter-spacing:.04em;box-shadow:0 5px 18px #0009;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:10}
+.hotspot:is(:hover,:focus-visible)::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(hover:none){.hotspot::after{display:none}}
+@media(prefers-reduced-motion:reduce){.hotspot::after{transition:none}}
 #window-control{left:41%;top:16%;width:15%;height:28%}
 #console-control{left:63.8%;top:43.7%;width:9%;height:16%;border-radius:50%}
 #lamp-control{left:2.8%;top:53.5%;width:6%;height:12%;border-radius:45%}
@@ -41,7 +45,7 @@ nav a:hover,nav button:hover{background:#393047}
 </head>
 <body>
 <main aria-labelledby="room-title">
-<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" type="button" aria-label="左側檯燈：切換值勤燈光" aria-pressed="false"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
+<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換值勤燈光" type="button" aria-label="左側檯燈：切換值勤燈光" aria-pressed="false"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
 <nav aria-label="艦橋導覽"><a href="../">← 返回艦長私邸</a><button type="button" id="motion" hidden aria-pressed="false">暫停星海</button></nav>
 </main>
 <script>
