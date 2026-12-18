@@ -27,11 +27,6 @@ button{position:absolute;min-width:44px;min-height:44px;background:transparent;b
 #lamp{left:92.7%;top:41%;width:13%;height:23%}
 #pillow{left:79%;top:52%;width:15%;height:29%;border-radius:28%}
 #curtain{left:66%;top:34%;width:12%;height:42%;border-radius:10%}
-#bridge-display{position:absolute;left:7.9%;top:38.7%;width:7.2%;height:8.8%;clip-path:polygon(0 0,91% 5%,100% 100%,8% 95%);background:radial-gradient(circle at 52% 50%,#88d7ff 0 1%,transparent 24%),radial-gradient(ellipse at 56% 50%,#3e64ad 0%,#161c4b 50%,#090f29 90%);pointer-events:none;z-index:2}
-#bridge-display:before{content:"";position:absolute;inset:21% 16%;border:1px solid #80cfff99;border-radius:50%;transform:rotate(-20deg);box-shadow:0 0 5px #69d8ff66}
-#bridge-display:after{content:"";position:absolute;left:12%;top:65%;width:80%;height:1px;background:#8edaff;transform:rotate(-29deg);box-shadow:0 0 3px #58c5ff}
-.dim #bridge-display{filter:brightness(.54) saturate(.82)}
-[data-scene]:not([data-scene="read"]) #bridge-display{display:none}
 #bridge-tablet{left:11.6%;top:43.2%;width:8.1%;height:10.4%;min-height:0;min-width:0;border-radius:6px}
 #bridge-tablet[hidden]{display:none}
 #drawer{left:9.5%;top:56%;width:11%;height:17%;border-radius:10%}
@@ -57,7 +52,6 @@ main > a:hover{background:#393047}
 <img id="goodnight" src="goodnight.webp" fetchpriority="low" aria-hidden="true" alt="曦兒在月光下替熟睡的艦長蓋好棉被。">
 <span id="steam" aria-hidden="true"></span>
 <span id="portal" aria-hidden="true"></span>
-<span id="bridge-display" aria-hidden="true"></span>
 <button id="bridge-tablet" aria-label="書桌中控平板，連按兩次前往星海艦橋"></button>
 <button id="drawer" aria-label="書桌抽屜，連按三次開啟通往星空起居室的時空隧道"></button>
 <button id="sera" hidden aria-label="曦兒，切換送茶與共讀"></button>
