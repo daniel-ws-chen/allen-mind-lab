@@ -13,13 +13,19 @@ main{min-height:100svh;display:grid;place-items:center;background:radial-gradien
 img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 #night{opacity:0;transition:opacity 1.5s ease-in-out}
 .room.dim #night{opacity:1}
-#light{position:absolute;left:25.5%;top:14.7%;width:5.5%;height:18%;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border:0;padding:0;border-radius:30%;background:transparent;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#light,#seed{position:absolute;left:25.5%;top:14.7%;width:5.5%;height:18%;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border:0;padding:0;border-radius:30%;background:transparent;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#seed{left:50%;top:78%;width:15%;height:26%;border-radius:50%}
+#finance{opacity:0;transition:opacity 1.5s ease-in-out}
+.room.finance #finance{opacity:1}
+.room.finance #seed{left:48%;top:70%;width:17%;height:34%}
+.room.finance #light{display:none}
+#finance-sign{position:absolute;left:50%;top:1.8%;transform:translateX(-50%);margin:0;z-index:1;max-width:90%;white-space:nowrap;padding:clamp(4px,.7vw,10px) clamp(15px,3vw,44px);border:1px solid #e0b96c;border-radius:7px;box-shadow:0 2px 12px #090714b0,inset 0 0 0 2px #382410;color:#ffe4a8;background:linear-gradient(180deg,#35210be8,#16101aeF);font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(.9rem,2.1vw,1.85rem);font-weight:700;line-height:1.3;letter-spacing:.22em;text-indent:.22em;pointer-events:none}
 nav{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
 a{pointer-events:auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px clamp(10px,1.5vw,20px);font-size:clamp(.8rem,1.2vw,1rem);color:#ffe6ba;background:#160f1ce0;border:1px solid #b89363;border-radius:30px;text-decoration:none;text-align:center}
 a:hover{background:#422c38}
 :focus-visible{outline:3px solid #ffe69d;outline-offset:3px;box-shadow:0 0 0 5px #261723}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){#night{transition:none}}
+@media(prefers-reduced-motion:reduce){#night,#finance{transition:none}}
 @media(max-height:230px){nav{position:static;padding:8px}}
 </style>
 </head>
@@ -29,6 +35,9 @@ a:hover{background:#422c38}
 <div class="room">
 <img id="tea" src="./tea.webp" width="1672" height="941" alt="星空茶敘。艦長與曦兒坐在酒紅色沙發上品茶，左側書櫃旁的壁燈映著鹿角蕨。" fetchpriority="high">
 <img id="night" src="./night.webp" width="1672" height="941" alt="星夜私語。曦兒輕靠艦長肩膀，窗外銀河與星環交映。" aria-hidden="true" fetchpriority="low">
+<img id="finance" src="./finance.webp" width="1672" height="941" alt="財經招待所。曦兒身著酒紅色金繡禮服，與艦長面對面交流，背景為不含即時數據的示意財經圖表。" aria-hidden="true" fetchpriority="low">
+<h2 id="finance-sign" hidden>財經招待所</h2>
+<button type="button" id="seed" aria-label="星種，進入財經招待所" aria-pressed="false"></button>
 <button type="button" id="light" aria-label="壁燈，切換星夜私語" aria-pressed="false"></button>
 </div>
 <p class="sr" role="status" id="status"></p>
@@ -36,26 +45,46 @@ a:hover{background:#422c38}
 <nav aria-label="離開招待所"><a href="/starlight-lounge/">← 返回公開會客廳</a><a href="/starlight-lounge/departure/">星海啟航臺 →</a></nav>
 <script>
 (()=>{
-const room=document.querySelector('.room'), light=document.getElementById('light');
-const tea=document.getElementById('tea'), night=document.getElementById('night'), status=document.getElementById('status');
-let requested=false;
-light.addEventListener('click',async()=>{
-  requested=!requested;
-  if(requested){
-    try{await night.decode()}catch{
-      requested=false;
-      status.textContent='夜景載入失敗，請重新整理。';
-      status.classList.remove('sr');
-      return;
-    }
-  }
-  room.classList.toggle('dim',requested);
-  light.setAttribute('aria-pressed',String(requested));
-  tea.setAttribute('aria-hidden',String(requested));
-  night.setAttribute('aria-hidden',String(!requested));
+const room=document.querySelector('.room'), light=document.getElementById('light'), seed=document.getElementById('seed');
+const tea=document.getElementById('tea'), night=document.getElementById('night'), finance=document.getElementById('finance'), sign=document.getElementById('finance-sign'), status=document.getElementById('status');
+const scenes={tea,night,finance};
+let view='tea', requested='tea', rest='tea', ticket=0;
+function render(){
+  room.classList.toggle('dim',view==='night'||(view==='finance'&&rest==='night'));
+  room.classList.toggle('finance',view==='finance');
+  for(const [key,img] of Object.entries(scenes))img.setAttribute('aria-hidden',String(key!==view));
+  light.setAttribute('aria-pressed',String(view==='night'));
+  light.setAttribute('aria-label',view==='night'?'壁燈，返回星空茶敘':'壁燈，切換星夜私語');
+  seed.setAttribute('aria-pressed',String(view==='finance'));
+  seed.setAttribute('aria-label',view==='finance'?'星種，返回星空招待所':'星種，進入財經招待所');
+  sign.hidden=view!=='finance';
   status.classList.add('sr');
-  status.textContent=requested?'星夜私語':'星空茶敘';
+  status.textContent=({tea:'星空茶敘',night:'星夜私語',finance:'財經招待所'})[view];
+}
+async function switchTo(next){
+  requested=next;
+  const id=++ticket;
+  try{await scenes[next].decode()}catch{
+    if(id!==ticket)return;
+    requested=view;
+    status.textContent='場景載入失敗，請稍後再試。';
+    status.classList.remove('sr');
+    return;
+  }
+  if(id!==ticket)return;
+  view=next;
+  render();
+}
+light.addEventListener('click',()=>{
+  if(requested==='finance'||view==='finance')return;
+  switchTo(requested==='night'?'tea':'night');
 });
+seed.addEventListener('click',()=>{
+  if(requested==='finance'){switchTo(rest);return;}
+  rest=view==='finance'?rest:view;
+  switchTo('finance');
+});
+render();
 })();
 </script>
 </body>
