@@ -28,7 +28,8 @@ button{position:absolute;min-width:44px;min-height:44px;background:transparent;b
 #pillow{left:79%;top:52%;width:15%;height:29%;border-radius:28%}
 #curtain{left:66%;top:34%;width:12%;height:42%;border-radius:10%}
 #bridge-tablet{left:11.6%;top:43.2%;width:8.1%;height:10.4%;min-height:0;min-width:0;border-radius:6px}
-#bridge-tablet[hidden]{display:none}
+#bridge-tablet[hidden],#chamber-fern[hidden]{display:none}
+#chamber-fern{left:7.8%;top:11.5%;width:14%;height:20%;border-radius:30%}
 #drawer{left:9.5%;top:56%;width:11%;height:17%;border-radius:10%}
 #portal{position:absolute;left:9.5%;top:56%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.1);border-radius:50%;pointer-events:none;opacity:0;z-index:4;background:repeating-conic-gradient(from 0deg,#77e4ff 0 12deg,#6b41d5 12deg 28deg,#111c50 28deg 40deg);box-shadow:0 0 25px #a0d7ff,0 0 80px #a35aff;filter:blur(1px)}
 #portal.open{animation:drawer-warp 1.25s ease-in forwards}
@@ -52,6 +53,7 @@ main > a:hover{background:#393047}
 <img id="goodnight" src="goodnight.webp" fetchpriority="low" aria-hidden="true" alt="曦兒在月光下替熟睡的艦長蓋好棉被。">
 <span id="steam" aria-hidden="true"></span>
 <span id="portal" aria-hidden="true"></span>
+<button id="chamber-fern" aria-label="書櫃上方鹿角蕨，連按三次進入艦長室"></button>
 <button id="bridge-tablet" aria-label="書桌中控平板，連按兩次前往星海艦橋"></button>
 <button id="drawer" aria-label="書桌抽屜，連按三次開啟通往星空起居室的時空隧道"></button>
 <button id="sera" hidden aria-label="曦兒，切換送茶與共讀"></button>
@@ -95,6 +97,7 @@ async function show(next){
   if(id!=='read')get(id).classList.toggle('visible',id===scene);
  }
  get('bridge-tablet').hidden=scene!=='read';
+ get('chamber-fern').hidden=scene!=='read';
  get('sera').hidden=!['visit','share'].includes(scene);
  get('lamp').setAttribute('aria-pressed',String(!resting&&!dim));
  get('state').classList.add('sr');
@@ -125,6 +128,11 @@ get('bridge-tablet').addEventListener('click',()=>{
  if(!bridgeTap||now-bridgeTap>2500){bridgeTap=now;return}
  traveling=true;get('state').textContent='星海艦橋，中控平台連線中。';
  location.assign('./starlight-bridge/');
+});
+get('chamber-fern').addEventListener('click',()=>{
+ if(traveling||scene!=='read'||!triple('chamber-fern'))return;
+ traveling=true;
+ location.assign('../captains-chamber/');
 });
 get('drawer').addEventListener('click',()=>{
  bridgeTap=0;
