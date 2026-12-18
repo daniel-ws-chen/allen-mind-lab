@@ -21,7 +21,8 @@ section{width:min(420px,100%);min-width:0}iframe{display:block;width:100%;height
 nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}nav a{padding:10px 6px;text-shadow:0 1px 4px #000;text-underline-offset:4px}
 dialog{background:#111429f7;color:inherit;border:1px solid #a58e64;border-radius:20px;max-width:94vw;padding:26px}dialog::backdrop{background:#04061aba}h2{margin:0;font:24px serif}p{line-height:2}
 header,iframe,nav a{transition:opacity .6s ease}
-@media(orientation:portrait){main{gap:55vw}img{object-position:center 40%}section{align-self:center}nav{justify-content:center}nav a,nav button{font-size:13px;padding-inline:9px}@media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
+@media(orientation:portrait){main{gap:55vw}img{object-position:center 40%}section{align-self:center}nav{justify-content:center}nav a,nav button{font-size:13px;padding-inline:9px}}
+@media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
 
 /* Light overlay sits above artwork, below controls, and never blocks interaction. */
 .ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:2}
@@ -34,7 +35,10 @@ body.stage .beams{opacity:.85}
 body.stage .stars{opacity:.95;animation-duration:4.5s}
 .stars{transition:opacity 1s ease}
 .ambient{transition:filter 1s ease}
-body.stage .ambient{filter:brightness(1.12)}
+body.stage .ambient{filter:brightness(1.65)}
+body.stage main:after{opacity:.28}
+body.stage img{filter:brightness(1.16) saturate(1.16)}
+img{transition:filter 1s ease}
 @keyframes twinkle{0%{opacity:.25;filter:brightness(.8)}50%{opacity:.85;filter:brightness(1.25)}100%{opacity:.42;filter:brightness(.9)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.stars,.beams{animation:none!important}.beams{opacity:0!important}body.stage .beams{opacity:.15!important}}
@@ -52,7 +56,7 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 @media(prefers-reduced-motion:reduce){.lamp-switch span,main:after,header,iframe,nav a,.return-lounge,.ambient,.stars{transition:none!important}}
 </style></head>
 <body><main><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
-<img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光" aria-pressed="false"><span>✧ 切換燈光</span></button></div></div>
+<img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光" aria-pressed="false"></button></div></div>
 <header><h1>星海音樂廳</h1></header><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
