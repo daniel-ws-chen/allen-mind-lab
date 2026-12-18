@@ -24,12 +24,12 @@ dialog{background:#111429f7;color:inherit;border:1px solid #a58e64;border-radius
 @media(orientation:portrait){main{gap:55vw}img{object-position:center 40%}section{align-self:center}nav{justify-content:center}nav a,nav button{font-size:13px;padding-inline:9px}.quiet img{object-position:center}}
 @media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
 
-/* Ambient lighting stays behind controls and never blocks interaction. */
-.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* Light overlay sits above artwork, below controls, and never blocks interaction. */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:1}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
-.beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.13) 12deg,transparent 30deg,transparent 160deg,rgba(255,209,131,.13) 174deg,transparent 194deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 48s linear infinite;transition:opacity 1.2s ease}
-body.stage .beams{opacity:1}
+.beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
+body.stage .beams{opacity:.85}
 body.stage .stars{opacity:.95;animation-duration:4.5s}
 @keyframes twinkle{0%{opacity:.25;filter:brightness(.8)}50%{opacity:.85;filter:brightness(1.25)}100%{opacity:.42;filter:brightness(.9)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
