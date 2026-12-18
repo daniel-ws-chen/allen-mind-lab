@@ -1900,3 +1900,23 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
     .then(([module,manifest])=>module.mountArticle(manifest))
     .catch(()=>console.warn('AML article collection unavailable'));
 }
+
+/* Keep the AML motto within the shared footer's brand column. */
+(function () {
+  function addBrandMotto() {
+    document.querySelectorAll('footer.aml-global-footer, footer.aml-garden-footer').forEach(footer => {
+      if (footer.querySelector('.aml-footer-motto')) return;
+      const anchor = footer.querySelector('.aml-footer-tagline') || footer.querySelector('.aml-footer-brand');
+      if (!anchor) return;
+      const motto = document.createElement('div');
+      motto.className = 'aml-footer-motto';
+      ["美，讓人駐留；","智慧，帶來成長；","價值，創造永恆。"].forEach((line, i) => {
+        if (i) motto.append(document.createElement('br'));
+        motto.append(line);
+      });
+      anchor.after(motto);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBrandMotto, {once: true});
+  else addBrandMotto();
+})();
