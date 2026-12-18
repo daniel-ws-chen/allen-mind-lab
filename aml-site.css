@@ -2131,8 +2131,7 @@ main .aml-share.aml-reading-tail .aml-share-btn.secondary{background:white;color
 @media print{main .aml-share.aml-reading-tail,.aml-article-footer-nav.aml-reading-tail-nav{display:none!important}}
 
 /* AML brand motto */
-.garden37-section p.aml-mission-lines,
-footer .aml-footer-motto {
+.garden37-section p.aml-mission-lines {
   font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   font-weight: 600;
   letter-spacing: .055em;
@@ -2147,9 +2146,4 @@ footer .aml-footer-motto {
   color: #17463c;
   font-size: clamp(1.14rem, 1rem + .5vw, 1.45rem);
   scroll-margin-top: 8rem;
-}
-footer .aml-footer-motto {
-  margin: .75rem 0 1rem;
-  color: #f5ebd5;
-  font-size: 1rem;
 }
