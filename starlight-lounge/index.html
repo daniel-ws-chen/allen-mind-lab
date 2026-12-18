@@ -51,6 +51,17 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 @media(max-width:620px){.tools{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);left:max(16px,env(safe-area-inset-left));max-width:calc(100% - 32px)}}
 #photo-frame{left:83.5%;top:37.5%;width:14%;height:19%;border-radius:6px}
 </style>
+<style>
+.music-door{position:absolute;left:34.33%;bottom:24.3%;width:8.73%;display:block;touch-action:manipulation;color:#ffe6aa;text-decoration:none}
+.music-door img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #230e09aa)}
+.music-door::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;min-height:44px;min-width:44px}
+.music-door span{position:absolute;right:100%;top:61%;transform:translateY(-50%);display:flex;align-items:center;min-height:44px;white-space:nowrap;padding-right:5px}
+.music-door strong{background:linear-gradient(#3b2a30f5,#1b1422fa);border:1px solid #e8bc78;border-radius:10px;box-shadow:0 2px 8px #10081880;padding:5px clamp(5px,1vw,14px);font:600 clamp(14px,1.05vw,19px)/1.5 system-ui,sans-serif}
+.music-door:is(:hover,:focus-visible) strong{color:#201828;background:#ffdf99}
+.music-door:focus-visible{outline:3px solid #fff2a8;outline-offset:3px;border-radius:6px}
+@media(max-width:360px){.music-door i{display:none}}
+@media(max-height:440px) and (orientation:landscape){.tools{bottom:6px;left:6px;gap:4px;max-width:calc(100% - 142px)}.exit{bottom:6px;right:6px}.tools .departure-link{padding:6px 10px;font-size:13px}.welcome-message{display:none}}
+</style>
 </head>
 <body>
 <main aria-label="星空會客廳">
@@ -62,7 +73,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 <p class="greeting">宇宙如此遼闊，很高興在這裡與您相遇。</p>
 <p class="hosts">艦長 Allen × 參謀長曦兒</p></div>
 </header>
-<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="開啟星空便利貼"></button><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button></div>
+<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><a class="music-door" href="./music-hall/" aria-label="進入星海音樂廳"><img src="./assets/music-hall-piano.webp" width="360" height="332" alt=""><span><strong><i aria-hidden="true">♪ </i>星海音樂廳</strong></span></a><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="開啟星空便利貼"></button><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button></div>
 <a class="exit" href="/#aml-map">← 返回 AML 首頁</a>
 </main>
 <div class="tools"><button type="button" data-open="notes">✧ 留言板</button><a class="departure-link" href="./departure/">✦ 星海啟航臺｜帶著祝福啟航</a></div>
