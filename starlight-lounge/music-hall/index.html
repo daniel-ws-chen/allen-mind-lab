@@ -26,6 +26,8 @@ dialog{background:#111429f7;color:inherit;border:1px solid #a58e64;border-radius
 
 /* Light overlay sits above artwork, below controls, and never blocks interaction. */
 .ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:2}
+.return-lounge{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:99px;border:1px solid #f1cd878c;background:#080c20e8;color:#fff6e1;text-decoration:none;font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 3px 14px #0008}
+.return-lounge:hover{background:#382e39}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
 .beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
@@ -47,7 +49,7 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 </style></head>
 <body><main><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
 <img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光" aria-pressed="false"><span>✧ 切換燈光</span></button></div></div>
-<header><h1>星海音樂廳</h1><a href="/starlight-lounge/">← 星空會客廳</a></header>
+<header><h1>星海音樂廳</h1></header><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <nav><button id="view" aria-pressed="false">欣賞全景</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
