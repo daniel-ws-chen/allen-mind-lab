@@ -25,7 +25,7 @@ dialog{background:#111429f7;color:inherit;border:1px solid #a58e64;border-radius
 @media(max-height:520px) and (orientation:landscape){body{--gap:10px}main{gap:4px}section{width:min(380px,48vw)}iframe{height:126px}nav{gap:4px;margin-top:3px}nav a,nav button{padding:4px 8px;font-size:13px}}
 
 /* Light overlay sits above artwork, below controls, and never blocks interaction. */
-.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:1}
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}header,section{position:relative;z-index:2}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
 .beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
@@ -34,22 +34,32 @@ body.stage .stars{opacity:.95;animation-duration:4.5s}
 @keyframes twinkle{0%{opacity:.25;filter:brightness(.8)}50%{opacity:.85;filter:brightness(1.25)}100%{opacity:.42;filter:brightness(.9)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.stars,.beams{animation:none!important}.beams{opacity:0!important}body.stage .beams{opacity:.15!important}}
+/* Use the existing right-hand crystal lamp as an unobtrusive light switch. */
+.scene-hotspots{position:fixed;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.scene-hotspots-inner{position:relative;width:min(100vw,calc(100dvh * 1672 / 941));aspect-ratio:1672/941;pointer-events:none}
+.lamp-switch{position:absolute;left:95.4%;top:69%;transform:translate(-50%,-50%);width:7.5%;height:17%;min-width:44px;min-height:44px;padding:0;border:0;border-radius:16px;background:transparent;pointer-events:auto;touch-action:manipulation}
+.lamp-switch span{position:absolute;right:90%;top:0;white-space:nowrap;padding:6px 12px;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;font:600 14px/1.4 system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.lamp-switch:is(:hover,:focus-visible){box-shadow:0 0 18px #ffe0a880}
+.lamp-switch:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
+body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
+@media(hover:none){.lamp-switch span{display:none}}
+@media(prefers-reduced-motion:reduce){.lamp-switch span{transition:none}}
 </style></head>
 <body><main><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
-<img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。">
+<img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光" aria-pressed="false"><span>✧ 切換燈光</span></button></div></div>
 <header><h1>星海音樂廳</h1><a href="/starlight-lounge/">← 星空會客廳</a></header>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<nav><button id="view" aria-pressed="false">欣賞全景</button><button id="lights" aria-pressed="false">燈光：靜謐星空</button><button id="next" aria-haspopup="dialog">下一曲歌詞</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
+<nav><button id="view" aria-pressed="false">欣賞全景</button><button id="next" aria-haspopup="dialog">下一曲歌詞</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
 </section></main>
 <dialog aria-labelledby="title"><h2 id="title">讓花開向星海</h2><p>不必讓每朵花開得一樣，<br>也不必急著抵達遠方。<br>只要願意分享一點微光，<br>就能照亮彼此的航向。</p><form method="dialog"><button>關閉</button></form></dialog>
 <script>
 const view=document.querySelector('#view');
 const lights=document.querySelector('#lights');
-lights.onclick=()=>{const stage=document.body.classList.toggle('stage');lights.setAttribute('aria-pressed',String(stage));lights.textContent=stage?'燈光：星海舞臺':'燈光：靜謐星空';};
+lights.onclick=()=>{const stage=document.body.classList.toggle('stage');lights.setAttribute('aria-pressed',String(stage));lights.setAttribute('aria-label',stage?'點擊右側水晶燈切回靜謐星空':'點擊右側水晶燈切換星海舞臺燈光');};
 function panorama(active){
  document.body.classList.toggle('quiet',active);
- document.querySelectorAll('header,iframe,#next,#lights,nav a').forEach(el=>el.inert=active);
+ document.querySelectorAll('header,iframe,#next,nav a').forEach(el=>el.inert=active);
  view.textContent=active?'顯示播放器':'欣賞全景';
  view.setAttribute('aria-pressed',String(active));
 }
