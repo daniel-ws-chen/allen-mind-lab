@@ -19,7 +19,17 @@ main{min-height:100svh;display:grid;place-items:center;background:radial-gradien
 @media(max-width:600px){.bridge-credo{left:10%;top:24%;max-width:48%;padding:.25em .4em;font-size:clamp(.66rem,2.7vw,1rem);line-height:1.55;letter-spacing:.02em}}
 /* Scene-integrated controls: window, holographic console, left desk lamp. */
 .scene>img{transition:filter .7s ease}
-.scene.night>img{filter:brightness(.65) saturate(.85)}
+.scene{--scene-filter:brightness(1) saturate(1.05);--scene-tint:transparent;--scene-glow:transparent}
+.scene>img{filter:var(--scene-filter)}
+.scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 20% 68%,var(--scene-glow),transparent 66%),linear-gradient(var(--scene-tint),var(--scene-tint));transition:background .85s ease;mix-blend-mode:screen}
+.scene[data-light="night"]{--scene-filter:brightness(.48) saturate(.75) contrast(1.12);--scene-tint:rgba(6,18,62,.20);--scene-glow:rgba(31,89,245,.34)}
+.scene[data-light="gold"]{--scene-filter:brightness(.88) sepia(.38) saturate(1.45) contrast(1.08);--scene-tint:rgba(79,34,0,.10);--scene-glow:rgba(255,151,31,.52)}
+.scene[data-light="nebula"]{--scene-filter:brightness(.69) saturate(1.65) hue-rotate(19deg);--scene-tint:rgba(34,0,75,.16);--scene-glow:rgba(155,44,255,.54)}
+.scene[data-light="deep"]{--scene-filter:brightness(.24) saturate(.55) contrast(1.25);--scene-tint:rgba(1,5,22,.22);--scene-glow:rgba(16,42,112,.10)}
+.scene[data-light="day"]{--scene-filter:brightness(1.13) saturate(1.07) contrast(1.04);--scene-glow:rgba(189,227,255,.14)}
+.sky{z-index:2}
+.light-toast{position:absolute;z-index:5;right:4%;bottom:10%;padding:.5em .9em;border:1px solid #e8d29d99;border-radius:10px;background:#07132ddd;color:#fff0c9;font-size:clamp(12px,1.15vw,16px);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.light-toast.show{opacity:1;transform:translateY(0)}
 .hotspot{position:absolute;z-index:4;display:block;min-width:44px;min-height:44px;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hotspot:focus-visible{outline:2px solid #ffe49a;outline-offset:3px;border-radius:12px}
 .hotspot::after{content:attr(data-hint);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,6px);white-space:nowrap;padding:7px 12px;border:1px solid #e5c787b8;border-radius:9px;background:#101a30ef;color:#ffe9b5;font-size:clamp(12px,1vw,15px);font-weight:500;line-height:1.4;letter-spacing:.04em;box-shadow:0 5px 18px #0009;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:10}
@@ -35,7 +45,7 @@ main{min-height:100svh;display:grid;place-items:center;background:radial-gradien
 .console-panel p{margin:4px 0}
 .console-panel button{float:right;min-width:44px;min-height:44px;background:transparent;border:0;color:inherit;cursor:pointer;font-size:1.3rem}
 @media(max-width:600px){.console-panel{left:8%;bottom:4%;width:84%;padding:8px 12px}}
-@media(prefers-reduced-motion:reduce){.scene>img{transition:none}}
+@media(prefers-reduced-motion:reduce){.scene>img,.scene::after,.light-toast{transition:none}}
 nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:flex;gap:8px;flex-wrap:wrap}
 nav a,nav button{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #c5a476;border-radius:30px;background:#0c1026dd;color:inherit;text-decoration:none;font:inherit;font-size:.9rem;cursor:pointer}
 nav a:hover,nav button:hover{background:#393047}
@@ -45,7 +55,7 @@ nav a:hover,nav button:hover{background:#393047}
 </head>
 <body>
 <main aria-labelledby="room-title">
-<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換值勤燈光" type="button" aria-label="左側檯燈：切換值勤燈光" aria-pressed="false"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
+<div class="scene"><img src="./starlight-bridge-deep-space.webp" width="1672" height="941" alt="汐靈指揮官站在智慧星海艦橋右側，船首朝著黑色深空與淡淡銀河星帶前進，左側沙發旁備有兩杯紅酒。"><canvas class="sky" width="1672" height="941" aria-hidden="true"></canvas><button class="hotspot" id="window-control" data-hint="暫停／繼續巡航" type="button" aria-label="觀景窗：暫停或繼續星海航行" aria-pressed="false"></button><button class="hotspot" id="console-control" data-hint="查看航行資訊" type="button" aria-label="全息控制臺：查看航行狀態" aria-expanded="false" aria-controls="console-panel"></button><button class="hotspot" id="lamp-control" data-hint="切換艦橋燈光" type="button" aria-label="左側檯燈：切換艦橋燈光，目前日常巡航"></button><section class="console-panel" id="console-panel" hidden aria-label="艦橋航行資訊"><button type="button" id="console-close" aria-label="關閉航行資訊">×</button><h2>✧ AML 星海航行中</h2><p id="console-motion">星海動態：巡航中</p><p id="console-light">艦橋燈光：日常巡航</p><p>航行理念：美・智慧・價值</p></section><div class="light-toast" id="light-toast" role="status" aria-live="polite"></div><h1 class="room-sign" id="room-title">星海艦橋</h1><p class="bridge-credo" aria-label="AML 品牌理念"><span>美，讓人駐留；</span><span>智慧，帶來成長；</span><span>價值，創造永恆。</span></p></div>
 <nav aria-label="艦橋導覽"><a href="../">← 返回艦長私邸</a></nav>
 </main>
 <script>
@@ -74,7 +84,17 @@ nav a:hover,nav button:hover{background:#393047}
  function sync(){cancelAnimationFrame(frame);frame=0;last=0;ctx.clearRect(0,0,W,H);windowButton.setAttribute('aria-pressed',String(!running));document.getElementById('console-motion').textContent='星海動態：'+(running?'巡航中':'已暫停');if(running&&!document.hidden)frame=requestAnimationFrame(draw)}
  windowButton.addEventListener('click',()=>{if(media.matches)return;running=!running;sync()});
  if(media.matches){windowButton.disabled=true;windowButton.setAttribute('aria-label','星海動畫已依系統減少動態設定停用')}
- lampButton.addEventListener('click',()=>{const night=scene.classList.toggle('night');lampButton.setAttribute('aria-pressed',String(night));document.getElementById('console-light').textContent='艦橋燈光：'+(night?'夜間值勤':'日常巡航')});
+ const lights=[['day','日常巡航'],['night','星夜值勤'],['gold','暖金休憩'],['nebula','星雲夢境'],['deep','深空靜謐']];
+ let lightIndex=0,toastTimer;
+ scene.dataset.light=lights[0][0];
+ lampButton.addEventListener('click',()=>{
+  lightIndex=(lightIndex+1)%lights.length;
+  const [key,name]=lights[lightIndex];scene.dataset.light=key;
+  lampButton.setAttribute('aria-label','左側檯燈：切換艦橋燈光，目前'+name);
+  document.getElementById('console-light').textContent='艦橋燈光：'+name;
+  const toast=document.getElementById('light-toast');toast.textContent='✧ '+name;toast.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);
+ });
  function setPanel(open){panel.hidden=!open;consoleButton.setAttribute('aria-expanded',String(open));if(open)document.getElementById('console-close').focus();else consoleButton.focus()}
  consoleButton.addEventListener('click',()=>setPanel(panel.hidden));document.getElementById('console-close').addEventListener('click',()=>setPanel(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setPanel(false)});media.addEventListener('change',()=>{running=!media.matches;sync()});document.addEventListener('visibilitychange',sync);sync();
 })();
