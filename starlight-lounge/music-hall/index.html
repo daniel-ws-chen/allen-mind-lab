@@ -31,17 +31,32 @@ header,iframe,nav a{transition:opacity .6s ease}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
 .beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
-body.stage .beams{opacity:.85}
-body.stage .stars{opacity:.95;animation-duration:4.5s}
+body[data-light="galaxy"] .beams{opacity:.85}
+body[data-light="galaxy"] .stars{opacity:.95;animation-duration:4.5s}
 .stars{transition:opacity 1s ease}
 .ambient{transition:filter 1s ease}
-body.stage .ambient{filter:brightness(1.65)}
-body.stage main:after{opacity:.28}
-body.stage img{filter:brightness(1.16) saturate(1.16)}
+body[data-light="galaxy"] .ambient{filter:brightness(1.65)}
+body[data-light="galaxy"] main:after{opacity:.28}
+body[data-light="galaxy"] img{filter:brightness(1.16) saturate(1.16)}
 img{transition:filter 1s ease}
+/* Four concert lighting cues; retain the original animated star and rotating beam show. */
+body[data-light="solo"] img{filter:brightness(.72) contrast(1.12)}
+body[data-light="solo"] main:after{opacity:.78}
+body[data-light="solo"] .ambient{filter:brightness(.48)}
+body[data-light="solo"] .beams{opacity:.16;animation-duration:45s}
+body[data-light="galaxy"] .beams{animation-duration:26s}
+body[data-light="finale"] img{filter:brightness(1.24) sepia(.12) saturate(1.15)}
+body[data-light="finale"] main:after{opacity:.22}
+body[data-light="finale"] .ambient{filter:brightness(1.3) sepia(.22)}
+body[data-light="finale"] .beams{opacity:.52;animation-duration:40s}
+body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
+.lighting-name{position:fixed;z-index:4;right:clamp(18px,5vw,90px);bottom:clamp(20px,5vh,60px);padding:7px 17px;border:1px solid #f1cd8770;border-radius:99px;background:#090c22d9;color:#fff0ce;font-size:14px;letter-spacing:.12em;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.lighting-name.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.lighting-name{transition:none}}
+
 @keyframes twinkle{0%{opacity:.25;filter:brightness(.8)}50%{opacity:.85;filter:brightness(1.25)}100%{opacity:.42;filter:brightness(.9)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.stars,.beams{animation:none!important}.beams{opacity:0!important}body.stage .beams{opacity:.15!important}}
+@media(prefers-reduced-motion:reduce){.stars,.beams{animation:none!important}.beams{opacity:0!important}body[data-light="galaxy"] .beams{opacity:.15!important}}
 /* Use the existing right-hand crystal lamp as an unobtrusive light switch. */
 .scene-hotspots{position:fixed;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
 .scene-hotspots-inner{position:relative;width:min(100vw,calc(100dvh * 1672 / 941));aspect-ratio:1672/941;pointer-events:none}
@@ -49,7 +64,7 @@ img{transition:filter 1s ease}
 .lamp-switch span{position:absolute;right:90%;top:0;white-space:nowrap;padding:6px 12px;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;font:600 14px/1.4 system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s ease}
 .lamp-switch:is(:hover,:focus-visible){box-shadow:0 0 18px #ffe0a880}
 .lamp-switch:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
-body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
+body[data-light="galaxy"] .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 @media(hover:none){.lamp-switch span{display:none}}
 @media(orientation:portrait){.scene-hotspots-inner{width:100vw}.lamp-switch{left:94.5%;top:69%;width:10%;height:25%;min-width:44px;min-height:44px}}
 @media(max-width:480px){.return-lounge{font-size:13px;padding:7px 12px}.lamp-switch span{display:none}}
@@ -57,7 +72,7 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 </style></head>
 <body><main><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
 <img src="sera-piano.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡露背晚禮服，側身彈奏黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光" aria-pressed="false"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
-<header><h1>星海音樂廳</h1></header><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
+<header><h1>星海音樂廳</h1></header><output class="lighting-name" id="lighting-name" aria-live="polite"></output><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="autoplay-hint">若音樂未自動開始，請點擊播放器的播放鍵。</p>
@@ -65,5 +80,19 @@ body.stage .lamp-switch{box-shadow:0 0 18px #ffe0a85e}
 </section></main>
 <script>
 const lights=document.querySelector('#lights');
-lights.onclick=()=>{const stage=document.body.classList.toggle('stage');lights.setAttribute('aria-pressed',String(stage));lights.setAttribute('aria-label',stage?'點擊右側水晶燈切回靜謐星空':'點擊右側水晶燈切換星海舞臺燈光');};
+const lightingName=document.querySelector('#lighting-name');
+const modes=[['overture','星夜序曲'],['solo','聚光獨奏'],['galaxy','銀河交響'],['finale','星光謝幕']];
+let lightIndex=0,lightMessageTimer;
+document.body.dataset.light=modes[lightIndex][0];
+lights.onclick=()=>{
+  lightIndex=(lightIndex+1)%modes.length;
+  const [mode,name]=modes[lightIndex];
+  document.body.dataset.light=mode;
+  lights.setAttribute('aria-pressed',String(lightIndex!==0));
+  lights.setAttribute('aria-label','切換燈光，目前：'+name+'；下一種：'+modes[(lightIndex+1)%modes.length][1]);
+  lightingName.textContent='✧ '+name;
+  lightingName.classList.add('visible');
+  clearTimeout(lightMessageTimer);
+  lightMessageTimer=setTimeout(()=>lightingName.classList.remove('visible'),2100);
+};
 </script></body></html>
