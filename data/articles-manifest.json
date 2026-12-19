@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 121,
+    "total": 122,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
-    "management": 54,
-    "ai": 32,
+    "management": 55,
+    "ai": 33,
     "notes": 19,
     "captains-log": 1
   },
@@ -116,6 +116,50 @@
     }
   },
   "articles": [
+    {
+      "slug": "ai-agent-business-trust",
+      "title": "當 AI 開始替人談生意，誰來建立信任？",
+      "summary": "從一封 AI 助理寄來的合作邀請，探討 AI 商務代理、專業信任、授權範圍與責任歸屬，以及科技時代人與人之間的真誠交流。",
+      "date": "2026-12-19",
+      "domains": [
+        "management",
+        "ai"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [
+        "ai"
+      ],
+      "tag": "Management & Leadership",
+      "cardMeta": "2026.12.19 · Management & Leadership × AI × Practice",
+      "keywords": [
+        "第122篇",
+        "AI 助理",
+        "AI 代理",
+        "商務合作",
+        "信任",
+        "管理學",
+        "授權",
+        "當責",
+        "專業能力"
+      ],
+      "articlePath": "/articles/ai-agent-business-trust.html",
+      "order": -122,
+      "canonical": "https://allenmindlab.com/articles/ai-agent-business-trust",
+      "hero": "/images/articles/ai-agent-business-trust-hero.webp",
+      "ogImage": "/images/articles/ai-agent-business-trust-og.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當我們還在討論要不要改變時，世界已經改變了",
+          "href": "/articles/ai-demographics-change-management.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
     {
       "slug": "ai-demographics-change-management",
       "title": "當我們還在討論要不要改變時，世界已經改變了",
