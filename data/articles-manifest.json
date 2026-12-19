@@ -198,6 +198,11 @@
           "kind": "previous",
           "label": "上一篇 ← 花園之外，亦有花香",
           "href": "/articles/inner-garden-harmony.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 當 AI 開始替人談生意，誰來建立信任？",
+          "href": "/articles/ai-agent-business-trust.html"
         }
       ],
       "readingPaths": [],
