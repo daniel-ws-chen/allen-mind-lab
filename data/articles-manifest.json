@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-18T06:25:12.730Z",
+  "generatedAt": "2026-12-19T17:25:48.009Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,14 +14,14 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 122,
+    "total": 123,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
     "management": 55,
     "ai": 33,
-    "notes": 19,
+    "notes": 20,
     "captains-log": 1
   },
   "featuredReading": [
@@ -116,6 +116,37 @@
     }
   },
   "articles": [
+    {
+      "slug": "life-after-fifty-every-decade",
+      "title": "人生過半後的每個十年",
+      "summary": "高中畢業三十年老友重聚，讓我們重新思考人生過半後，每個十年與彼此相聚的珍貴。",
+      "date": "2026-12-20",
+      "domains": [
+        "notes"
+      ],
+      "primaryDomain": "notes",
+      "crossDomains": [],
+      "tag": "AML Notes",
+      "cardMeta": "2026.12.20 · AML Notes",
+      "keywords": [
+        "人生過半",
+        "友情",
+        "高中同學",
+        "三十年",
+        "人生小品"
+      ],
+      "articlePath": "/articles/life-after-fifty-every-decade.html",
+      "order": 123,
+      "canonical": "https://allenmindlab.com/articles/life-after-fifty-every-decade",
+      "hero": "/images/articles/aml-123-life-after-fifty.webp",
+      "ogImage": "/images/articles/aml-123-life-after-fifty.webp",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [],
+      "isNote": true
+    },
     {
       "slug": "ai-agent-business-trust",
       "title": "當 AI 開始替人談生意，誰來建立信任？",
