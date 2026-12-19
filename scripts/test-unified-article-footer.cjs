@@ -70,6 +70,29 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
           const buttons = await page.locator("button").allTextContents();
           assert.ok(buttons.some(x => x.includes("分享文章")), "share action preserved");
           assert.ok(buttons.some(x => x.includes("複製連結")), "copy action preserved");
+          // Regression: articles with the canonical two-button share layout must
+          // receive one keepsake control and the unified reading-tail arrangement.
+          const shareShape = await page.evaluate(() => {
+            const anchor = document.querySelector('[data-aml-share]');
+            const section = anchor?.closest('section.aml-article-share,section.aml-share,section.aml106-share');
+            const actions = section?.querySelector('.aml-share-actions');
+            return {
+              canonical: !!(actions && actions.parentElement === section &&
+                actions.children.length === 2 &&
+                [...actions.children].every(el => el.matches('button')) &&
+                actions.contains(anchor) &&
+                actions.querySelector('[data-aml-copy-link]')),
+              tail: !!section?.classList.contains('aml-reading-tail'),
+              keepsakes: document.querySelectorAll('.aml-keepsake').length,
+              navTail: !!document.querySelector('.aml-article-footer-nav.aml-reading-tail-nav')
+            };
+          });
+          if (shareShape.canonical) {
+            await page.locator('.aml-reading-tail .aml-keepsake button').waitFor({timeout: 5000});
+            assert.equal(await page.locator('.aml-keepsake').count(), 1, "exactly one keepsake");
+            assert.equal(await page.locator('.aml-reading-tail-nav').count(), 1, "unified navigation");
+            await assertFooterOrder();
+          }
           assert.equal(await page.locator(".aml-related-reading:visible").count(), 0, "no related-reading cards");
           if (width === 390) {
             const geometry = await footer.evaluate(node => {
