@@ -73,7 +73,15 @@ export function mountArticle(manifest) {
   // Normalize safe legacy share sections in memory, without editing article HTML.
   // Only touch a section with exactly the two known share/copy buttons.
   const legacyBox=anchor.closest('section.aml-article-share,section.aml-share,section.aml106-share');
-  if (legacyBox && !legacyBox.classList.contains('aml-share')) {
+  // Add the standard class only after verifying the share controls.
+  // Unsupported legacy layouts keep their original appearance and behavior.
+  const hasStandardActions=!!legacyBox?.querySelector('.aml-share-actions');
+  const legacyButtons=legacyBox ? [...legacyBox.querySelectorAll('button')] : [];
+  const hasConvertibleButtons=legacyButtons.length===2 &&
+    legacyButtons[0]===legacyBox?.querySelector('[data-aml-share]') &&
+    legacyButtons[1]===legacyBox?.querySelector('[data-aml-copy-link]') &&
+    legacyButtons.every(b=>b.parentElement===legacyBox);
+  if (legacyBox && (hasStandardActions || hasConvertibleButtons)) {
     legacyBox.classList.add('aml-share');
   }
   if (legacyBox && !legacyBox.querySelector('.aml-share-actions')) {
