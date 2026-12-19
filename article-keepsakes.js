@@ -70,6 +70,27 @@ export function mountArticle(manifest) {
   const status=node('span','');
   status.setAttribute('role','status');
   bar.append(button,link,status);
+  // Normalize safe legacy share sections in memory, without editing article HTML.
+  // Only touch a section with exactly the two known share/copy buttons.
+  const legacyBox=anchor.closest('section.aml-article-share,section.aml-share,section.aml106-share');
+  if (legacyBox && !legacyBox.classList.contains('aml-share')) {
+    legacyBox.classList.add('aml-share');
+  }
+  if (legacyBox && !legacyBox.querySelector('.aml-share-actions')) {
+    const buttons=[...legacyBox.querySelectorAll('button')];
+    const share=legacyBox.querySelector('[data-aml-share]');
+    const copyButton=legacyBox.querySelector('[data-aml-copy-link]');
+    if (buttons.length===2 && buttons[0]===share && buttons[1]===copyButton &&
+        buttons.every(b=>b.parentElement===legacyBox)) {
+      const actions=node('div','','aml-share-actions');
+      share.before(actions);
+      actions.append(share,copyButton);
+      share.classList.add('aml-share-btn');
+      copyButton.classList.add('aml-share-btn','secondary');
+      const statusNode=legacyBox.querySelector('[data-aml-share-status]');
+      if (statusNode) statusNode.classList.add('aml-share-status');
+    }
+  }
   const box=anchor.closest('.aml-share');
   const main=box?.closest('main');
   const actions=box?.querySelector('.aml-share-actions');
