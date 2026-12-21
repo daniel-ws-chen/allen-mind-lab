@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-19T17:25:48.009Z",
+  "generatedAt": "2026-12-21T15:30:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 123,
+    "total": 124,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
     "management": 55,
-    "ai": 33,
+    "ai": 34,
     "notes": 20,
     "captains-log": 1
   },
@@ -117,6 +117,46 @@
   },
   "articles": [
     {
+      "slug": "ai-versus-ai",
+      "title": "唯有 AI 能夠打敗 AI？",
+      "summary": "當 AI 額度耗盡，AI 助理主動提議向自己的服務提供者申訴，而受理申訴的客服同樣是 AI。一場有趣的人機協作經驗，讓我們重新思考 AI 在日常生活中所扮演的角色。",
+      "date": "2026-12-21",
+      "domains": [
+        "ai"
+      ],
+      "primaryDomain": "ai",
+      "crossDomains": [],
+      "tag": "AI × Practice",
+      "cardMeta": "2026.12.21 · AI × Practice",
+      "keywords": [
+        "第124篇",
+        "AI",
+        "人機協作",
+        "ChatGPT",
+        "AI 客服",
+        "使用者體驗",
+        "額度透明度"
+      ],
+      "articlePath": "/articles/ai-versus-ai.html",
+      "order": -124,
+      "canonical": "https://allenmindlab.com/articles/ai-versus-ai",
+      "hero": "/images/articles/aml-124-ai-versus-ai.webp",
+      "ogImage": "/images/articles/aml-124-ai-versus-ai.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 人生過半後的每個十年",
+          "href": "/articles/life-after-fifty-every-decade.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "life-after-fifty-every-decade",
       "title": "人生過半後的每個十年",
       "summary": "高中畢業三十年老友重聚，讓我們重新思考人生過半後，每個十年與彼此相聚的珍貴。",
@@ -144,7 +184,13 @@
       "featured": false,
       "featuredRank": null,
       "featuredMeta": null,
-      "navigation": [],
+      "navigation": [
+        {
+          "kind": "next",
+          "label": "下一篇 → 唯有 AI 能夠打敗 AI？",
+          "href": "/articles/ai-versus-ai.html"
+        }
+      ],
       "isNote": true
     },
     {
