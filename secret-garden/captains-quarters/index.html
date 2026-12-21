@@ -28,7 +28,13 @@ button{position:absolute;min-width:44px;min-height:44px;background:transparent;b
 #pillow{left:79%;top:52%;width:15%;height:29%;border-radius:28%}
 #curtain{left:66%;top:34%;width:12%;height:42%;border-radius:10%}
 #bridge-tablet{left:11.6%;top:43.2%;width:8.1%;height:10.4%;min-height:0;min-width:0;border-radius:6px}
-#bridge-tablet[hidden]{display:none}
+#bridge-tablet[hidden],#chamber-fern[hidden]{display:none}
+#chamber-fern{left:8.3%;top:11.7%;width:13%;height:17%;border-radius:30%}
+#drawer{left:9.5%;top:56%;width:11%;height:17%;border-radius:10%}
+#portal{position:absolute;left:9.5%;top:56%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.1);border-radius:50%;pointer-events:none;opacity:0;z-index:4;background:repeating-conic-gradient(from 0deg,#77e4ff 0 12deg,#6b41d5 12deg 28deg,#111c50 28deg 40deg);box-shadow:0 0 25px #a0d7ff,0 0 80px #a35aff;filter:blur(1px)}
+#portal.open{animation:drawer-warp 1.25s ease-in forwards}
+@keyframes drawer-warp{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0deg)}18%{opacity:.95}100%{opacity:1;transform:translate(-50%,-50%) scale(24) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#portal.open{animation:none;opacity:0}}
 main > a{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;padding:8px 16px;background:#0c1026cc;border:1px solid #c5a476;border-radius:30px;font-size:.9rem;color:inherit;text-decoration:none}
 main > a:hover{background:#393047}
 #living-link{left:auto;right:max(12px,env(safe-area-inset-right));background:#272039dd}
@@ -46,7 +52,10 @@ main > a:hover{background:#393047}
 <img id="share" src="share.webp" fetchpriority="low" aria-hidden="true" alt="曦兒坐在床沿，與艦長一起閱讀平板。">
 <img id="goodnight" src="goodnight.webp" fetchpriority="low" aria-hidden="true" alt="曦兒在月光下替熟睡的艦長蓋好棉被。">
 <span id="steam" aria-hidden="true"></span>
+<span id="portal" aria-hidden="true"></span>
+<button id="chamber-fern" aria-label="書櫃左上方較大的鹿角蕨，連按三次進入艦長室"></button>
 <button id="bridge-tablet" aria-label="書桌中控平板，連按兩次前往星海艦橋"></button>
+<button id="drawer" aria-label="書桌抽屜，連按三次開啟通往星空起居室的時空隧道"></button>
 <button id="sera" hidden aria-label="曦兒，切換送茶與共讀"></button>
 <button id="cup" aria-label="床頭茶杯，點一次邀請曦兒送茶，來訪時點一次道別"></button>
 <button id="lamp" aria-label="床頭燈" aria-pressed="true"></button>
@@ -60,12 +69,18 @@ main > a:hover{background:#393047}
 (()=>{
 const room=document.querySelector('.room'),get=id=>document.getElementById(id);
 const names={read:'星空夜讀',sleep:'晚安，艦長。',visit:'深夜送茶',share:'星夜陪伴',goodnight:'曦兒替艦長蓋好了棉被。'};
-let scene='read',dim=false,version=0,timer;
+let scene='read',dim=false,version=0,timer,key='',start=0,count=0;
 // Preload alternate scenes so the first interaction does not wait for network decoding.
 for(const id of ['sleep','visit','share','goodnight']){const image=get(id);if(image.complete){image.decode().catch(()=>{})}else{image.loading='eager';image.decode().catch(()=>{})}}
+function triple(id){
+ const now=performance.now();
+ if(key!==id||now-start>3000){key=id;start=now;count=0}
+ if(++count<3)return false;
+ key='';return true;
+}
 async function show(next){
  const ticket=++version;
- bridgeTap=0;
+ key='';bridgeTap=0;
  try{if(!get(next).complete)await get(next).decode();else if(!get(next).naturalWidth)throw new Error('image unavailable')}catch{
   if(ticket===version){get('state').textContent='場景載入失敗，請重新整理。';get('state').classList.remove('sr')}
   return;
@@ -82,6 +97,7 @@ async function show(next){
   if(id!=='read')get(id).classList.toggle('visible',id===scene);
  }
  get('bridge-tablet').hidden=scene!=='read';
+ get('chamber-fern').hidden=scene!=='read';
  get('sera').hidden=!['visit','share'].includes(scene);
  get('lamp').setAttribute('aria-pressed',String(!resting&&!dim));
  get('state').classList.add('sr');
@@ -107,10 +123,25 @@ get('sera').addEventListener('click',()=>show(scene==='visit'?'share':'visit'));
 let traveling=false,bridgeTap=0;
 get('bridge-tablet').addEventListener('click',()=>{
  if(traveling||scene!=='read')return;
+ key='';count=0;
  const now=performance.now();
  if(!bridgeTap||now-bridgeTap>2500){bridgeTap=now;return}
  traveling=true;get('state').textContent='星海艦橋，中控平台連線中。';
  location.assign('./starlight-bridge/');
+});
+get('chamber-fern').addEventListener('click',()=>{
+ if(traveling||scene!=='read'||!triple('chamber-fern'))return;
+ traveling=true;
+ location.assign('../captains-chamber/');
+});
+get('drawer').addEventListener('click',()=>{
+ bridgeTap=0;
+ if(traveling||!triple('drawer'))return;
+ traveling=true;
+ get('state').textContent='時空抽屜開啟，前往星空起居室。';
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){location.assign('./living-room/');return}
+ get('portal').classList.add('open');
+ setTimeout(()=>location.assign('./living-room/'),1200);
 });
 })();
 </script>
