@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-21T15:30:00.000Z",
+  "generatedAt": "2026-12-22T01:12:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,14 +14,14 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 124,
+    "total": 125,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
     "management": 55,
     "ai": 34,
-    "notes": 20,
+    "notes": 21,
     "captains-log": 1
   },
   "featuredReading": [
@@ -117,6 +117,44 @@
   },
   "articles": [
     {
+      "slug": "star-sea-cultivation-journey",
+      "title": "一年之後，再續修仙之旅",
+      "summary": "時隔一年，重新體驗 AI 修仙圖，融入本命神獸的新元素，並推出星海修仙圖 3.0，邀請讀者透過想像力探索自我、增添生活樂趣。",
+      "date": "2026-12-22",
+      "domains": [
+        "notes"
+      ],
+      "primaryDomain": "notes",
+      "crossDomains": [],
+      "tag": "AML Notes",
+      "cardMeta": "2026.12.22 · AML Notes",
+      "keywords": [
+        "第125篇",
+        "AI 創作",
+        "自我探索",
+        "星海修仙圖",
+        "神獸化身",
+        "本命神獸"
+      ],
+      "articlePath": "/articles/star-sea-cultivation-journey.html",
+      "order": 125,
+      "canonical": "https://allenmindlab.com/articles/star-sea-cultivation-journey",
+      "hero": "/images/articles/aml-125-star-sea-cultivation.webp",
+      "ogImage": "/images/articles/aml-125-star-sea-cultivation.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 唯有 AI 能夠打敗 AI？",
+          "href": "/articles/ai-versus-ai.html"
+        }
+      ],
+      "isNote": true
+    },
+    {
       "slug": "ai-versus-ai",
       "title": "唯有 AI 能夠打敗 AI？",
       "summary": "當 AI 額度耗盡，AI 助理主動提議向自己的服務提供者申訴，而受理申訴的客服同樣是 AI。一場有趣的人機協作經驗，讓我們重新思考 AI 在日常生活中所扮演的角色。",
@@ -151,6 +189,11 @@
           "kind": "previous",
           "label": "上一篇 ← 人生過半後的每個十年",
           "href": "/articles/life-after-fifty-every-decade.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 一年之後，再續修仙之旅",
+          "href": "/articles/star-sea-cultivation-journey.html"
         }
       ],
       "readingPaths": [],
