@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-22T01:12:00.000Z",
+  "generatedAt": "2026-12-22T16:05:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,8 +14,8 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 125,
-    "ot": 40,
+    "total": 126,
+    "ot": 41,
     "mind": 19,
     "pbs": 30,
     "education": 29,
@@ -117,6 +117,51 @@
   },
   "articles": [
     {
+      "slug": "disability-healthy-ageing-care-model",
+      "title": "身心障礙老化健康照顧四箭模式",
+      "summary": "本文提出身心障礙老化健康照顧四箭模式，透過活力促進、輔具賦能、安心樂食及醫護共照，結合無縫與無痛轉銜理念，以服務對象的健康、福祉及權益為核心，建構整合性健康照顧體系。",
+      "date": "2026-12-23",
+      "domains": [
+        "ot"
+      ],
+      "primaryDomain": "ot",
+      "crossDomains": [],
+      "tag": "OT & Human Occupation",
+      "cardMeta": "2026.12.23 · OT & Human Occupation",
+      "keywords": [
+        "第126篇",
+        "身心障礙照顧",
+        "健康老化",
+        "適應體育",
+        "體適能",
+        "輔具",
+        "吞嚥困難",
+        "醫護共照",
+        "無縫轉銜",
+        "無痛轉銜",
+        "延緩失能",
+        "健康福祉權益"
+      ],
+      "articlePath": "/articles/disability-healthy-ageing-care-model.html",
+      "order": 126,
+      "canonical": "https://allenmindlab.com/articles/disability-healthy-ageing-care-model",
+      "hero": "/images/articles/aml-126-disability-healthy-ageing.webp",
+      "ogImage": "/images/articles/aml-126-disability-healthy-ageing.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 一年之後，再續修仙之旅",
+          "href": "/articles/star-sea-cultivation-journey.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "star-sea-cultivation-journey",
       "title": "一年之後，再續修仙之旅",
       "summary": "時隔一年，重新體驗 AI 修仙圖，融入本命神獸的新元素，並推出星海修仙圖 3.0，邀請讀者透過想像力探索自我、增添生活樂趣。",
@@ -150,6 +195,11 @@
           "kind": "previous",
           "label": "上一篇 ← 唯有 AI 能夠打敗 AI？",
           "href": "/articles/ai-versus-ai.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 身心障礙老化健康照顧四箭模式",
+          "href": "/articles/disability-healthy-ageing-care-model.html"
         }
       ],
       "isNote": true
