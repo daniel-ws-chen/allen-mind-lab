@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "generatedAt": "2026-12-21T15:30:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,14 +14,14 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 125,
+    "total": 124,
     "ot": 40,
     "mind": 19,
     "pbs": 30,
     "education": 29,
     "management": 55,
     "ai": 34,
-    "notes": 21,
+    "notes": 20,
     "captains-log": 1
   },
   "featuredReading": [
@@ -116,43 +116,6 @@
     }
   },
   "articles": [
-    {
-      "slug": "da-an-cultivation-spirit",
-      "title": "一年之後，再續修仙之旅",
-      "summary": "從一年前的大安修仙圖到本命神獸，透過 AI 趣味創作探索生活、價值觀與想像力。",
-      "date": "2026-12-22",
-      "domains": [
-        "notes"
-      ],
-      "primaryDomain": "notes",
-      "crossDomains": [],
-      "tag": "AML Notes",
-      "cardMeta": "2026.12.22 · AML Notes",
-      "keywords": [
-        "第125篇",
-        "大安修仙圖",
-        "AI 創作",
-        "神獸",
-        "小品"
-      ],
-      "articlePath": "/articles/da-an-cultivation-spirit.html",
-      "order": 125,
-      "canonical": "https://allenmindlab.com/articles/da-an-cultivation-spirit",
-      "hero": "/images/allen-banner.png",
-      "ogImage": "/images/allen-banner.png",
-      "series": [],
-      "featured": false,
-      "featuredRank": null,
-      "featuredMeta": null,
-      "navigation": [
-        {
-          "kind": "previous",
-          "label": "上一篇 ← 唯有 AI 能夠打敗 AI？",
-          "href": "/articles/ai-versus-ai.html"
-        }
-      ],
-      "isNote": true
-    },
     {
       "slug": "ai-versus-ai",
       "title": "唯有 AI 能夠打敗 AI？",
