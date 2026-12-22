@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-22T16:05:00.000Z",
+  "generatedAt": "2026-12-22T16:16:30.549Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -16,7 +16,7 @@
   "counts": {
     "total": 126,
     "ot": 41,
-    "mind": 19,
+    "mind": 20,
     "pbs": 30,
     "education": 29,
     "management": 55,
@@ -122,12 +122,15 @@
       "summary": "本文提出身心障礙老化健康照顧四箭模式，透過活力促進、輔具賦能、安心樂食及醫護共照，結合無縫與無痛轉銜理念，以服務對象的健康、福祉及權益為核心，建構整合性健康照顧體系。",
       "date": "2026-12-23",
       "domains": [
-        "ot"
+        "ot",
+        "mind"
       ],
       "primaryDomain": "ot",
-      "crossDomains": [],
-      "tag": "OT & Human Occupation",
-      "cardMeta": "2026.12.23 · OT & Human Occupation",
+      "crossDomains": [
+        "mind"
+      ],
+      "tag": "OT & Human Occupation × Mind & Well-being",
+      "cardMeta": "2026.12.23 · OT & Human Occupation × Mind & Well-being",
       "keywords": [
         "第126篇",
         "身心障礙照顧",
