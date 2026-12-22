@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-22T16:16:30.549Z",
+  "generatedAt": "2026-12-22T16:26:58.471Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -5973,7 +5973,16 @@
       "cardMeta": "2026.09.07 · Management & Leadership × OT & Human Occupation",
       "keywords": [
         "management",
-        "ot"
+        "ot",
+        "職能治療管理",
+        "管理五大功能",
+        "規劃",
+        "組織",
+        "領導",
+        "控制",
+        "SOP",
+        "品質改善",
+        "持續改善"
       ],
       "articlePath": "/articles/ot-management-functions-quality-improvement.html",
       "order": 18,
@@ -6023,7 +6032,14 @@
       "cardMeta": "2026.09.07 · Management & Leadership × OT & Human Occupation",
       "keywords": [
         "management",
-        "ot"
+        "ot",
+        "職能治療",
+        "服務管理",
+        "專業發展",
+        "組織管理",
+        "資源配置",
+        "團隊合作",
+        "服務品質"
       ],
       "articlePath": "/articles/ot-management-why-management-matters.html",
       "order": 19,
@@ -6071,7 +6087,15 @@
       "cardMeta": "2026.09.04 · OT & Human Occupation × AI × Practice",
       "keywords": [
         "ot",
-        "ai"
+        "ai",
+        "MOHO",
+        "人類職能模式",
+        "職能參與",
+        "意志",
+        "習慣",
+        "能力",
+        "自主選擇",
+        "科技協作"
       ],
       "articlePath": "/articles/ai-human-occupation-moho.html",
       "order": 20,
@@ -6166,7 +6190,14 @@
       "tag": "AI & Practice",
       "cardMeta": "2026.09.02 · AI × Practice",
       "keywords": [
-        "ai"
+        "ai",
+        "數位溝通",
+        "LINE",
+        "官方帳號",
+        "溝通邊界",
+        "工作界線",
+        "第一線工作者",
+        "AI 幕僚"
       ],
       "articlePath": "/articles/digital-communication-boundaries.html",
       "order": 22,
@@ -6268,7 +6299,13 @@
       "cardMeta": "2026.08.31 · Mind & Well-being",
       "keywords": [
         "mind",
-        "notes"
+        "notes",
+        "自我照顧",
+        "助人者",
+        "自我覺察",
+        "情緒調適",
+        "專業界線",
+        "身心福祉"
       ],
       "articlePath": "/articles/helper-self-awareness.html",
       "order": 24,
@@ -6308,7 +6345,15 @@
       "cardMeta": "2026.08.31 · Mind & Well-being",
       "keywords": [
         "mind",
-        "notes"
+        "notes",
+        "健康照顧",
+        "正規醫療",
+        "休息",
+        "氣功",
+        "身心修習",
+        "身心福祉",
+        "COVID",
+        "生活平衡"
       ],
       "articlePath": "/articles/medical-care-and-inner-practice.html",
       "order": 25,

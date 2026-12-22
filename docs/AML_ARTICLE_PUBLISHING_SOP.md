@@ -3,10 +3,11 @@
 ## 固定流程
 1. 確認正式篇號、文章標題、文章網址與海報。新文章須遵循 [AML 文章海報設計與上架規範 V1.0](AML-ARTICLE-COVER-STANDARD.md)：1491 × 1055 px、JPG／WebP 雙格式；既有 PNG 素材維持相容。
 2. **沿用上一篇已驗收的 AML HTML 模板**，保留全站導覽、hero、分享區、閱讀導覽與頁尾。
-3. 建立文章 HTML 與圖片，並同步更新 `data/articles-manifest.json`（館藏與首頁共用資料來源）。
+3. 建立文章 HTML 與圖片，並同步更新 `data/articles-manifest.json`（館藏與首頁共用資料來源）。館別與關鍵字依 [AML 館藏策展與搜尋維護規範 V1.0](AML_COLLECTION_CURATION_GUIDELINES.md)。
 4. 更新上一篇的「下一篇」卡片、預告文字，並確認第 N 篇連到第 N+1 篇。
-5. 同步更新 RSS、Sitemap；提交後檢查 GitHub Actions。
-6. 部署後人工驗收桌面與手機版、圖片、連結及無障礙操作，才能標記「已上線驗收」。
+5. 同步全站搜尋索引：從儲存庫根目錄執行 `node generate-search-index.mjs`、`node audit-search-index.mjs`；確認所有文章及既有工具／網站入口可搜尋。
+6. 同步更新 RSS、Sitemap；提交後檢查 GitHub Actions。
+7. 部署後人工驗收桌面與手機版、圖片、連結及無障礙操作，才能標記「已上線驗收」。
 
 ## 自動檢查
 `python scripts/check_articles.py --changed articles/new-article.html data/articles-manifest.json`
