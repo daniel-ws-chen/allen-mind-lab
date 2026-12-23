@@ -31,27 +31,27 @@ header,iframe,nav a{transition:opacity .6s ease}
 .stars{position:absolute;inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 12% 18%,#fff9d9 98%,transparent),radial-gradient(2px 2px at 28% 43%,#d4eaff 98%,transparent),radial-gradient(3px 3px at 68% 16%,#fff3c1 98%,transparent),radial-gradient(2px 2px at 82% 35%,#c3e7ff 98%,transparent),radial-gradient(2px 2px at 46% 70%,#fff 98%,transparent),radial-gradient(3px 3px at 91% 76%,#ffe4aa 98%,transparent);background-size:100% 100%;animation:twinkle 7s ease-in-out infinite alternate}
 .stars.two{transform:scaleX(-1) translateY(8%);opacity:.4;animation-duration:11s;animation-delay:-4s}
 .beams{position:absolute;inset:-65%;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(93,184,255,.38) 12deg,transparent 32deg,transparent 160deg,rgba(255,209,131,.34) 174deg,transparent 198deg,transparent 360deg);mix-blend-mode:screen;animation:orbit 26s linear infinite;transition:opacity 1.2s ease}
-body[data-light="galaxy"] .beams{opacity:.85}
+body[data-light="galaxy"] .beams{opacity:.20}
 body[data-light="galaxy"] .stars{opacity:.95;animation-duration:4.5s}
 .stars{transition:opacity 1s ease}
 .ambient{transition:filter 1s ease}
 body[data-light="galaxy"] .ambient{filter:brightness(1.65)}
 body[data-light="galaxy"] main:after{opacity:.28}
-body[data-light="galaxy"] img{filter:brightness(1.06) saturate(1.3) hue-rotate(-10deg)}
+body[data-light="galaxy"] img{filter:brightness(1.03) saturate(1.10)}
 img{transition:filter 1s ease}
 /* Distinct, slowly transitioning concert lighting cues. */
 .scene-wash{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s ease,background 1.2s ease;mix-blend-mode:screen}
 body[data-light="overture"] .scene-wash{opacity:.38;background:radial-gradient(ellipse at 88% 63%,#b46b2429,transparent 52%),radial-gradient(ellipse at 20% 18%,#ffc66b26,transparent 58%)}
-body[data-light="solo"] .scene-wash{opacity:.54;background:radial-gradient(ellipse at 70% 48%,#6bc8ff45,transparent 42%)}
-body[data-light="galaxy"] .scene-wash{opacity:.68;background:radial-gradient(ellipse at 37% 15%,#9a50e95c,transparent 55%),radial-gradient(ellipse at 89% 62%,#1d71f245,transparent 45%)}
-body[data-light="finale"] .scene-wash{opacity:.82;background:radial-gradient(ellipse at 75% 12%,#ffd68e50,transparent 58%),radial-gradient(ellipse at 28% 75%,#c07d2040,transparent 46%)}
+body[data-light="solo"] .scene-wash{opacity:0}
+body[data-light="galaxy"] .scene-wash{opacity:.48;background:radial-gradient(ellipse at 37% 15%,#9a50e95c,transparent 55%),radial-gradient(ellipse at 89% 62%,#1d71f245,transparent 45%)}
+body[data-light="finale"] .scene-wash{opacity:.65;background:radial-gradient(ellipse at 75% 12%,#ffd68e50,transparent 58%),radial-gradient(ellipse at 28% 75%,#c07d2040,transparent 46%)}
 body[data-light="overture"] img{filter:brightness(1.02) saturate(1.02)}
-body[data-light="solo"] img{filter:brightness(.65) contrast(1.09) saturate(.73) hue-rotate(9deg)}
-body[data-light="solo"] main:after{opacity:.78}
+body[data-light="solo"] img{filter:brightness(.96) contrast(1.04) saturate(.95)}
+body[data-light="solo"] main:after{opacity:.66}
 body[data-light="solo"] .ambient{filter:brightness(.48)}
 body[data-light="solo"] .beams{opacity:0}
 body[data-light="galaxy"] .beams{animation-duration:26s}
-body[data-light="finale"] img{filter:brightness(1.18) sepia(.22) saturate(1.12)}
+body[data-light="finale"] img{filter:brightness(1.13) sepia(.10) saturate(1.08)}
 body[data-light="finale"] main:after{opacity:.22}
 body[data-light="finale"] .ambient{filter:brightness(1.3) sepia(.22)}
 body[data-light="finale"] .beams{opacity:.25;animation-duration:40s}
@@ -113,8 +113,28 @@ body.pure-view .lighting-name{display:none}
 .meteor{position:absolute;left:57%;top:12%;width:clamp(35px,9vw,115px);height:1.5px;border-radius:100%;background:linear-gradient(90deg,transparent,#f4d9ac99,#fff);transform:rotate(-29deg);opacity:0;filter:drop-shadow(0 0 4px #cbddff);animation:meteor-flight 47s linear infinite;animation-delay:-8s}
 @keyframes meteor-flight{0%,91%{opacity:0;transform:translate(0,0) rotate(-29deg)}92%{opacity:.7;transform:translate(0,0) rotate(-29deg)}95%{opacity:.8;transform:translate(13vw,-7vw) rotate(-29deg)}97%,100%{opacity:0;transform:translate(20vw,-11vw) rotate(-29deg)}}
 @media(prefers-reduced-motion:reduce){.meteor{display:none;animation:none}.sky-switch span{transition:none}}
+
+/* Image-aligned stage lighting: keeps the performer's face naturally illuminated. */
+.stage-lighting{position:fixed;inset:0;display:grid;place-items:center;z-index:0;pointer-events:none;overflow:hidden}
+.stage-lighting-inner{position:relative;width:min(100vw,calc(100dvh * 1672 / 941));aspect-ratio:1672/941;overflow:hidden}
+.stage-cue{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;pointer-events:none}
+.stage-gold{background:radial-gradient(ellipse at 10% 79%,rgba(255,174,72,.33),transparent 42%),radial-gradient(ellipse at 94% 66%,rgba(255,201,106,.40),transparent 40%);mix-blend-mode:screen}
+.stage-solo-shade{background:radial-gradient(ellipse at 69% 47%,transparent 0%,transparent 24%,rgba(2,5,18,.32) 45%,rgba(2,4,14,.87) 85%);mix-blend-mode:multiply}
+.stage-solo-key{background:radial-gradient(ellipse at 69% 36%,rgba(255,239,200,.31),transparent 33%),radial-gradient(ellipse at 51% 68%,rgba(255,228,177,.19),transparent 28%),conic-gradient(from 145deg at 66% 0%,transparent 0deg,rgba(232,225,255,.08) 8deg,rgba(255,234,193,.16) 27deg,rgba(232,225,255,.07) 44deg,transparent 51deg);mix-blend-mode:screen}
+.stage-galaxy{background:radial-gradient(ellipse at 35% 18%,rgba(90,88,255,.48),transparent 48%),radial-gradient(ellipse at 87% 18%,rgba(171,74,255,.36),transparent 43%);mix-blend-mode:screen}
+.stage-rays{background:conic-gradient(from 128deg at 24% 0%,transparent 0deg,rgba(98,178,255,.19) 9deg,rgba(143,72,255,.26) 14deg,transparent 25deg),conic-gradient(from 164deg at 89% 0%,transparent 0deg,rgba(192,99,255,.24) 9deg,rgba(75,141,255,.19) 17deg,transparent 27deg);mix-blend-mode:screen;transform-origin:50% 0%;animation:stage-sweep 18s ease-in-out infinite alternate;animation-play-state:paused}
+.stage-finale{background:radial-gradient(ellipse at 65% 12%,rgba(255,218,145,.44),transparent 53%),radial-gradient(ellipse at 13% 83%,rgba(241,159,63,.34),transparent 48%),radial-gradient(ellipse at 97% 72%,rgba(255,225,160,.35),transparent 37%);mix-blend-mode:screen;animation:finale-glow 8s ease-in-out infinite alternate;animation-play-state:paused}
+body[data-light="overture"] .stage-gold{opacity:.72}
+body[data-light="solo"] .stage-solo-shade{opacity:1}
+body[data-light="solo"] .stage-solo-key{opacity:.95}
+body[data-light="galaxy"] .stage-galaxy{opacity:.8}
+body[data-light="galaxy"] .stage-rays{opacity:.82;animation-play-state:running}
+body[data-light="finale"] .stage-finale{opacity:.95;animation-play-state:running}
+@keyframes stage-sweep{from{transform:rotate(-4deg) scale(1.08)}to{transform:rotate(5deg) scale(1.08)}}
+@keyframes finale-glow{from{filter:brightness(.85)}to{filter:brightness(1.24)}}
+@media(prefers-reduced-motion:reduce){.stage-cue{transition:none;animation:none!important;transform:none!important}}
 </style></head>
-<body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div><div class="meteor-field" aria-hidden="true"><div class="meteor"></div></div>
+<body><main><div class="scene-wash" aria-hidden="true"></div><div class="stage-lighting" aria-hidden="true"><div class="stage-lighting-inner"><div class="stage-cue stage-gold"></div><div class="stage-cue stage-solo-shade"></div><div class="stage-cue stage-solo-key"></div><div class="stage-cue stage-galaxy"></div><div class="stage-cue stage-rays"></div><div class="stage-cue stage-finale"></div></div></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div><div class="meteor-field" aria-hidden="true"><div class="meteor"></div></div>
 <img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="sky-view" class="sky-switch" type="button" aria-label="點擊星空進入純欣賞模式" aria-pressed="false"><span aria-hidden="true">✧ 純欣賞模式</span></button><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
 <header><h1>星海音樂廳</h1></header><output class="lighting-name" id="lighting-name" aria-live="polite"></output><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
 <section aria-label="音樂播放">
