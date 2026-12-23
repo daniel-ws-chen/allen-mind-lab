@@ -77,22 +77,23 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 @media(prefers-reduced-motion:reduce){.lamp-switch span,main:after,header,iframe,nav a,.return-lounge,.ambient,.stars{transition:none!important}}
 
 /* Full lyric booklet: only shown when requested, music keeps playing behind it. */
-#lyrics-dialog{position:fixed;inset:0 max(16px,env(safe-area-inset-right)) 0 auto;margin:auto 0;width:clamp(350px,33vw,480px);max-width:calc(100% - 32px);max-height:80vh;max-height:80dvh;padding:0;overflow:hidden;border:1px solid #e4c68e85;border-radius:22px;background:linear-gradient(155deg,rgba(21,25,45,.78),rgba(8,13,32,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff6de;box-shadow:0 14px 50px #0005;text-shadow:0 1px 4px #03050e,0 0 8px #03050e}
+#lyrics-dialog{position:fixed;inset:0 auto 0 max(16px,env(safe-area-inset-left));margin:auto 0;width:min(60vw,940px);max-width:calc(100% - 32px);max-height:90vh;max-height:90dvh;padding:0;overflow:hidden;border:1px solid #e4c68e85;border-radius:22px;background:linear-gradient(155deg,rgba(21,25,45,.78),rgba(8,13,32,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff6de;box-shadow:0 14px 50px #0005;text-shadow:0 1px 4px #03050e,0 0 8px #03050e}
 #lyrics-dialog[open]{animation:lyric-reveal .3s ease-out both}
-@keyframes lyric-reveal{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes lyric-reveal{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#lyrics-dialog[open]{animation:none}}
 #lyrics-dialog[open]{display:flex;flex-direction:column}
 #lyrics-dialog::backdrop{background:transparent}
-.lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #d7b87940;flex:none}
+.lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #d7b87940;flex:none}
 .lyrics-head h2{font:500 clamp(21px,4vw,28px)/1.4 Georgia,"Noto Serif TC",serif;letter-spacing:.07em;color:#f6d99e}
 .lyrics-head button{flex:none;min-height:44px}
-.lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:20px 24px 28px;min-height:0;scrollbar-color:#aa936a #171a2c66;text-align:center}
-.lyrics-credit{margin:0 0 22px;font-size:13px;color:#dfcda9;line-height:1.5}
-.lyric-part+ .lyric-part{margin-top:24px;padding-top:20px;border-top:1px solid #d7b87928}
-.lyric-part h3{margin:0 0 10px;font-size:13px;font-weight:500;color:#e0bf85;letter-spacing:.12em}
-.lyric-part p{margin:0;white-space:pre-line;line-height:1.95;font-size:clamp(16px,2.1vw,18px);overflow-wrap:anywhere}
+.lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:16px 24px 20px;min-height:0;scrollbar-color:#aa936a #171a2c66;text-align:center;container-type:inline-size}
+.lyrics-credit{margin:0 0 12px;font-size:13px;color:#dfcda9;line-height:1.5}
+.lyric-part{break-inside:avoid;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #d7b87928}.lyric-part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.lyric-part h3{margin:0 0 7px;font-size:13px;font-weight:500;color:#e0bf85;letter-spacing:.12em}
+.lyric-part p{margin:0;white-space:pre-line;line-height:1.65;font-size:clamp(16px,1.25vw,18px);overflow-wrap:anywhere}
 #lyrics-open{gap:6px}
-@media(max-width:600px){#lyrics-dialog{inset:0 10px 0 auto;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:78vh;max-height:78dvh}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:16px 13px 24px}.lyric-part p{font-size:16px;line-height:1.9}}
+@container (min-width:690px){.lyrics-columns{column-count:2;column-gap:28px;column-rule:1px solid #d7b87928}} 
+@media(max-width:700px),(orientation:portrait){#lyrics-dialog{inset:0 auto 0 10px;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:85vh;max-height:85dvh}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:14px 12px 18px}.lyric-part p{font-size:16px;line-height:1.75}}
 </style></head>
 <body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
 <img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
@@ -105,7 +106,7 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 <div class="lyrics-head"><h2 id="lyrics-title">讓光慢慢發生</h2><button id="lyrics-close" type="button" autofocus>收合歌詞</button></div>
 <div class="lyrics-scroll" tabindex="0" role="region" aria-label="完整歌詞">
 <p class="lyrics-credit">歌詞創作原稿｜Allen Chen · Allen Mind Lab</p>
-<div class="lyric-part"><h3>主歌一</h3><p>有時候世界走得太快
+<div class="lyrics-columns"><div class="lyric-part"><h3>主歌一</h3><p>有時候世界走得太快
 快得忘了為什麼出發
 我們追著答案奔跑
 卻忘了停下來看看花
@@ -162,7 +163,7 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 讓心慢慢安穩
 我們還在路上
 一起成為更好的人</p></div>
-</div></dialog></main>
+</div></div></dialog></main>
 <script>
 const lights=document.querySelector('#lights');
 const lightingName=document.querySelector('#lighting-name');
