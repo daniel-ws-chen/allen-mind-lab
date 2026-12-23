@@ -1,7 +1,8 @@
 import {describe} from './species.js?v=20261217-growth3'
 import {firstBloom,gifts,names,phases as stages,phase,day,blank,touch,remember,elapsed,historyFor,careKey} from '../care.js?v=20261217-garden2'
 import {TAU,sin,cos,PI,pow,stops,oval,glow,line,jewel,plant,lunar} from './plant.js?v=20261217-growth3'
-import {read,key} from '../record.js'
+import {key} from '../record.js'
+import {roster,select,archive,retrieve,ageSeed,getHistory,putHistory,ROSTER,seasonalKey} from '../roster.js?v=20261223-rotation1'
 import {loadCatalog} from '../catalog.js'
 import {evolution} from '../evolution.js?v=20261217-growth3'
 const $=id=>document.getElementById(id), room=$('room'), c=room.getContext('2d')
@@ -111,12 +112,12 @@ actions.forEach((b,i)=>b.onclick=()=>{
 // Print at 3x from the same botanical renderer. All text stays on this device.
 const dialog=$('post'),card=$('card'),p=card.getContext('2d')
 const demo=location.hash==='#demo' && (['localhost','127.0.0.1'].includes(location.hostname)||location.hostname.endsWith('.allen-mind-lab.pages.dev'))
-let seed,spec,meaning,catalog,label,record=blank(),flight=null,notice,absorb=-1e6
+let entry,seed,spec,meaning,catalog,label,record=blank(),flight=null,notice,absorb=-1e6
 let previewTone=0,previewStage=3
 function mature(){
  if(flight!==null||!seed)return false
  if(demo)return stage===3
- try{return stage===3 && read()?.id===seed.id && record.bloom}catch{return false}
+ try{return stage===3 && roster().selected?.seed.id===seed.id && record.bloom}catch{return false}
 }
 function show(text){
  clearTimeout(notice)
@@ -188,14 +189,46 @@ function renderCare(now,safe,items){
   $('reread-note').textContent=items===null?'暫時讀不到珍藏。':'遇到想再讀的文章，按下「☆ 珍藏文章」，下次就能在這裡重逢。'
  }
 }
+function changeRoster(fn){
+ try{fn();flight=null;effect=-1;actions.forEach(b=>b.setAttribute('aria-pressed',false));refresh();}
+ catch(e){show(e.message||'無法更新收藏，原有紀錄未變更。')}
+}
+function renderRoster(){
+ const r=roster(),selected=r.selected?.seed.id;
+ const slots=$('roster-slots');
+ slots.replaceChildren(...Array.from({length:3},(_,i)=>{
+  const e=r.active[i],b=document.createElement('button');
+  b.type='button';b.textContent=e?(e.seasonal?'✦ ':'')+(e.seed.name||'未命名'):'空席';
+  b.disabled=!e;b.setAttribute('aria-pressed',String(e?.seed.id===selected));
+  if(e)b.onclick=()=>changeRoster(()=>select(e.seed.id));return b;
+ }));
+ for(const [id,d] of [['roster-prev',-1],['roster-next',1]]){
+  $(id).disabled=r.active.length<2;
+  $(id).onclick=()=>changeRoster(()=>select(r.active[(r.active.findIndex(e=>e.seed.id===selected)+d+r.active.length)%r.active.length].seed.id));
+ }
+ $('roster-open').textContent='✧ 珍藏館'+(r.stored.length?' · '+r.stored.length:'');
+ $('roster-open').onclick=()=>{$('roster-dialog').showModal();};
+ $('roster-active').replaceChildren(...r.active.map(e=>rosterRow(e,false,r.active.length)));
+ $('roster-stored').replaceChildren(...r.stored.map(e=>rosterRow(e,true,r.active.length)));
+ $('roster-empty').hidden=r.stored.length!==0;
+}
+function rosterRow(e,stored,n){
+ const row=document.createElement('div'),name=document.createElement('span'),b=document.createElement('button');
+ row.className='roster-row';name.textContent=(e.seasonal?'✦ ':'')+(e.seed.name||'未命名');b.type='button';
+ b.textContent=stored?'取回培育':'收入珍藏';
+ b.disabled=stored?n>=3:n<=1;
+ b.onclick=()=>{if(!stored&&!confirm('將「'+name.textContent+'」暫時收入珍藏館？名字及手記將保留。'))return;changeRoster(()=>stored?retrieve(e.seed.id):archive(e.seed.id));};
+ row.append(name,b);return row;
+}
 function refresh(action){
  const previous=seed?.id
  const now=Date.now()
  let safe=true
  try{
-  seed=demo?{id:'0'+previewTone+'1234567890abcdef1234567890abcd',name:'展示星種',bornAt:now-[0,2,9,60][previewStage]*day}:read()
+  seed=demo?{id:'0'+previewTone+'1234567890abcdef1234567890abcd',name:'展示星種',bornAt:now-[0,2,9,60][previewStage]*day}:(entry=roster().selected)?.seed
  }catch{seed=null}
  if(!seed){cancelAnimationFrame(frame);location.replace('/secret-garden/#seed');return}
+ if(!demo)renderRoster()
  if(previous&&previous!==seed.id&&Number.isInteger(action)){
   flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()
   refresh()
@@ -203,8 +236,8 @@ function refresh(action){
   return
  }
  updateWhisper(now)
- if(previous && previous!==seed.id){flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close()}
- if(!demo)try{record=historyFor(seed)}catch{safe=false;if(previous!==seed.id)record=blank()}
+ if(previous && previous!==seed.id){flight=null;$('reveal').hidden=true;if(dialog.open)dialog.close();if(!paused&&room.animate)room.animate([{opacity:.32,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'})}
+ if(!demo)try{record=getHistory(entry)}catch{safe=false;if(previous!==seed.id)record=blank()}
  const old=JSON.stringify(record)
  if(record.bloom&&record.bloomAt==null){
   const original=firstBloom(record)
@@ -215,7 +248,7 @@ function refresh(action){
  let items=[],source=catalog?.domains?catalog:null
  try{items=source?.collection.list()||[]}catch{source=null}
  const credited=safe&&Number.isInteger(action)?touch(record,seed,action,now):false
- const age=elapsed(seed,record,items,now)
+ const age=elapsed(demo?seed:ageSeed(seed,now),record,items,now)
  const view=evolution(seed,source,now,age.days)
  stage=demo?previewStage:phase(view.growth)
  const detail=Math.min(1,(view.growth-[0,.06,.18,.6][stage])/[.06,.12,.42,.25][stage])
@@ -234,11 +267,12 @@ function refresh(action){
  record.credit=age.credit
  if(stage!==lastPhase||age.days-record.floor>=1/24||extra>lastRoots)record.floor=age.days
  const genes=seed.id.match(/../g).map(x=>parseInt(x,16))
- const tone=genes[0]%5,hue=[37,164,204,266,337][tone]+genes[1]%19-9
+ const tone=entry?.seasonal?1:genes[0]%5,hue=[37,164,204,266,337][tone]+genes[1]%19-9
  const traits=describe(tone,genes,view.colors,record,now)
  spec={...lunar,...traits,stem:lunar.stem*traits.stemScale,extra,detail:Math.floor(detail*100)/100,open:1,veins:7+stage*2+extra,colors:view.colors,base:'hsla('+hue+',85%,67%,.9)',tip:'hsla('+(hue+24)+',92%,84%,.8)',
   leaf:lunar.leaf.map(([side,h,a,l,b,d],i)=>[side,h,a+(genes[3]%37-18)/200,l*traits.leafLength,b*(.76+genes[2]%50/100)*traits.leafScale,d*(.7+genes[6+i]%60/100)])}
- meaning=traits.meaning
+ if(entry?.seasonal)Object.assign(spec,{crown:[5,5,5],width:18,base:'rgba(197,32,59,.94)',tip:'rgba(255,222,130,.95)',leaf:lunar.leaf,accent:'#d7bd70',accentStrength:.8})
+ meaning=entry?.seasonal?'平安與祝福，願星光長伴。':traits.meaning
  label=seed.name||'我的星種'
  const bloomStarted=stage===3&&!record.bloom&&(demo||catalog||!safe)
  if(bloomStarted){
@@ -248,9 +282,9 @@ function refresh(action){
   if(paused)bless()
  }
  $('letter').disabled=stage===3&&(!record.bloom||flight!==null)
- if(!demo&&safe&&old!==JSON.stringify(record))try{localStorage.setItem(careKey(seed),JSON.stringify(record))}catch{safe=false}
+ if(!demo&&safe&&old!==JSON.stringify(record))try{putHistory(entry,record,now)}catch{safe=false}
  document.querySelector('h1').textContent=label
- $('phase').textContent=stages[stage]+'　·　'+traits.tone
+ $('phase').textContent=stages[stage]+'　·　'+(entry?.seasonal?'聖誕限定 · 星誕':traits.tone)
  room.setAttribute('aria-label',label+' · '+stages[stage]+'，玻璃培育艙')
  $('current').textContent=(safe?'':'無法保存培育手記，原紀錄未覆寫。')+label+' · '+traits.tone+' · '+stages[stage]+'。'+
  ['種核旁有兩片小葉，接下來會長出嫩莖。','新葉正沿著嫩莖伸展，接下來會孕育花苞。','枝頭已有花苞，初綻時會揭曉花語。',meaning][stage]+
@@ -294,9 +328,10 @@ function refresh(action){
  $('journey-next').textContent='下一份期待：'+['等待新葉舒展，迎接萌芽。','靜候枝頭孕育第一顆花苞。','等待第一朵花綻放，揭曉花語。','欣賞初綻後持續演化的花語與生命樣貌。'][stage]
  renderJourney(stage)
  try{
+  if(entry?.seasonal){$('renew-date').textContent='季節限定星種，認領後永久陪伴。';$('add-date').textContent='可於共用培育艙切換與收藏。'}else{
   const gift=gifts(seed,record,now)
   $('renew-date').textContent=gift.renewal+'。'+gift.note
-  $('add-date').textContent=gift.addition+'。'
+  $('add-date').textContent=gift.addition+'。'}
  }catch{
   $('renew-date').textContent=$('add-date').textContent='暫時讀不到花園紀錄。'
  }
@@ -416,12 +451,14 @@ if(demo){
   record=blank();flight=null;$('reveal').hidden=true;refresh()
  }
 }
+if(demo)$('roster-controls').hidden=true;
+else if(new URLSearchParams(location.search).get('edition')==='christmas')try{const special=roster().active.find(e=>e.seasonal);if(special)select(special.seed.id)}catch{}
 refresh()
 if(seed){
  resize();motion()
  addEventListener('resize',resize)
  if(!demo){
-  addEventListener('storage',e=>{if(!e.key||e.key===key||e.key===careKey(seed))refresh()})
+  addEventListener('storage',e=>{if(!e.key||e.key===key||e.key===ROSTER||e.key===seasonalKey||(seed&&e.key===careKey(seed)))refresh()})
   addEventListener('pageshow',()=>refresh())
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
   loadCatalog().then(data=>{

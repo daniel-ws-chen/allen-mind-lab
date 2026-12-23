@@ -1,7 +1,8 @@
 import {evolution,fronds} from './evolution.js?v=20261217-growth3';
 import {loadCatalog} from './catalog.js';
 import {read,key} from './record.js';
-import {firstBloom,gifts,phase,phases,careKey,historyFor,day} from './care.js?v=20261217-garden2';
+import {dormant,ageSeed} from './roster.js?v=20261223-rotation1';
+import {firstBloom,gifts,phase,phases,careKey,historyFor,day,elapsed} from './care.js?v=20261217-garden2';
 export {read};
 const get=id=>document.getElementById(id);
 const portrait=get('portrait'), status=get('seed-status');
@@ -15,7 +16,7 @@ function draw(seed) {
   let view;
   if (seed) {
     let failed=unavailable;
-    try {view=evolution(seed,catalog);}
+    try {view=evolution(seed,catalog,Date.now(),elapsed(ageSeed(seed),historyFor(seed),[],Date.now()).days);}
     catch {failed=true; view=evolution(seed,null);}
     const stage=view.growth<.18?'光葉剛探出來':view.growth<.6?'光葉正向兩側舒展':'光葉已舒展成一片星芒';
     const note=failed?'暫時讀不到珍藏，仍會自然生長。':!catalog?'正在讀取星光…':
@@ -321,14 +322,15 @@ function renderGarden(s){
   const other=get('switch-plant');
   try{
     const h=historyFor(s),gift=gifts(s,h,Date.now());
-    get('garden-current').textContent='正在探望 '+title(s)+'　·　'+phases[phase(evolution(s,null).growth)];
+    const stored=dormant(s);
+    get('garden-current').textContent=(stored?'珍藏中 ':'正在探望 ')+title(s)+'　·　'+phases[phase(evolution(s,null,Date.now(),elapsed(ageSeed(s),h,[],Date.now()).days).growth)];
     other.hidden=!s.partner;
     if(s.partner)other.textContent='探望 '+title(s.partner);
     get('gift-note').textContent=gift.note;
     get('renew-info').textContent='轉緣｜'+gift.renewal+'。將這株收入紀念冊，重新培育一株。';
     get('add-info').textContent='續緣｜'+gift.addition+(s.partner?'。':'。保留原株，一起培育第二株。');
-    get('renew-plant').hidden=!gift.renew;
-    get('add-plant').hidden=!gift.add;
+    get('renew-plant').hidden=stored||!gift.renew;
+    get('add-plant').hidden=stored||!gift.add;
     get('album').hidden=!s.album?.length;
     get('memories').replaceChildren(...(s.album||[]).map(a=>{
       const li=document.createElement('li');
@@ -353,7 +355,7 @@ async function changePlant({kind,id}){
     const s=read();
     if(!s||s.id!==id||get('nickname').value.trim()!==s.name)throw Error();
     const h=historyFor(s),now=Date.now(),gift=gifts(s,h,now);
-    if(kind==='switch'?!s.partner:!gift[kind])throw Error();
+    if(kind==='switch'?!s.partner:dormant(s)||!gift[kind])throw Error();
     const next=kind==='switch'?simple(s.partner):newSeed();
     if(kind!=='switch'&&localStorage.getItem(careKey(next))!==null)throw Error();
     if(kind==='renew'){

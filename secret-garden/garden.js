@@ -1,5 +1,5 @@
 import {sceneChanged} from './immersion.js?v=20261217-garden2';
-import {visitSeed} from './seed.js?v=20261217-growth3';
+import {visitSeed} from './seed.js?v=20261223-rotation1';
 import {loadCatalog} from './catalog.js';
 
 const byId=id=>document.getElementById(id);

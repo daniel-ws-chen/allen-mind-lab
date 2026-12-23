@@ -88,3 +88,20 @@ h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:
 .care button:nth-child(3),.care button:nth-child(3) svg{color:#f0ce8a}
 @media(max-width:760px),(max-aspect-ratio:1/1),(max-height:610px){#notes .journal-heading{top:-18px;margin:-18px -18px 12px;padding:14px 18px 12px}}
 @media(max-width:480px){#notes .journey-steps li svg{width:36px;height:36px}#notes .journey-steps li span{font-size:12px}.care .care-label small{font-size:10px}}
+
+/* Shared starseed turntable: compact controls outside the plant silhouette. */
+#roster-controls{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:96%;background:#041724df;padding:5px;border-radius:40px;border:1px solid #e6c18e63}
+.roster-turn,#roster-slots{display:flex;align-items:center;gap:4px;min-width:0}
+#roster-controls button{font-size:12px;padding:0 10px;min-height:36px;letter-spacing:0;white-space:nowrap}
+#roster-prev,#roster-next{font-size:22px!important;width:32px;padding:0!important}
+#roster-slots button{max-width:110px;display:block;overflow:hidden;text-overflow:ellipsis}
+#roster-slots [aria-pressed=true]{color:#fff1c9;background:#81613688;border-color:#f0d092;box-shadow:0 0 12px #fbd58a40}
+#roster-dialog{max-width:510px;width:92vw;overflow:auto}
+#roster-dialog form{float:right}#roster-dialog form button{padding:0 12px}
+.roster-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e6c18e33}
+.roster-row span{overflow-wrap:anywhere;min-width:0}
+.roster-row button{font-size:13px;padding:0 12px;flex-shrink:0}
+#reveal{bottom:24%}
+@media(max-width:600px){#roster-controls{bottom:15%;gap:4px;padding:4px}#roster-controls button{padding:0 7px;min-height:36px;font-size:11px}#roster-slots button{max-width:64px}#roster-prev,#roster-next{width:26px}#reveal{bottom:25%}}
+
+#roster-controls[hidden]{display:none}

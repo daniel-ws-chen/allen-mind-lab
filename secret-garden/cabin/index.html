@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>星種培育園｜Allen Mind Lab</title>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=20261223-rotation1">
 </head><body>
 <main>
 <img id="cabin" src="cabin.png" alt="">
@@ -8,6 +8,7 @@
 <button id="pause" title="暫停動態" aria-label="暫停動態">Ⅱ</button>
 <button id="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>寄一縷星光</button></header>
 <section class="name"><span>✦</span><h1>星種培育園</h1><small id="phase"></small></section>
+<div id="roster-controls" aria-label="星種旋轉盤"><div class="roster-turn"><button id="roster-prev" aria-label="上一株">‹</button><div id="roster-slots"></div><button id="roster-next" aria-label="下一株">›</button></div><button id="roster-open">✧ 珍藏館</button></div>
 <div class="care" aria-label="培育互動">
 <button><svg viewBox="0 0 24 24"><path d="M12 2C10 6 4.8 11 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 11 14 6 12 2ZM8 15q0 3 3 4"/></svg><span class="care-label">澆水<small>星泉</small></span></button>
 <button><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1Q19 5 23 6Q19 6 19 10Q18 6 15 6Q19 5 19 1Z"/></svg><span class="care-label">滋養<small>星露</small></span></button>
@@ -16,7 +17,8 @@
 <div id="reveal" hidden role="status"></div>
 <output id="status" class="sr"></output>
 </main>
-<footer>ALLEN MIND LAB　 ·　 4.0 <a href="/secret-garden/seasonal-starseed/">✦ 星誕培育艙</a>　<a href="/secret-garden/#stars">星光觀測站 →</a></footer>
+<dialog id="roster-dialog" aria-labelledby="roster-title"><form method="dialog"><button aria-label="關閉珍藏館">×</button></form><h2 id="roster-title">✧ 星種珍藏館</h2><p>最多三株同時培育；旋轉切換中央星種。收藏後暫停成長，名字與陪伴手記保留，隨時可以取回。有至少一株留在培育盤。</p><h3>培育中</h3><div id="roster-active"></div><h3>珍藏中</h3><div id="roster-stored"></div><p id="roster-empty">尚無珍藏星種。</p></dialog>
+<footer>ALLEN MIND LAB　 ·　 4.0 <a href="/secret-garden/seasonal-starseed/">✦ 星誕認領與備份</a>　<a href="/secret-garden/#stars">星光觀測站 →</a></footer>
 <dialog id="notes" aria-labelledby="diary"><div class="journal-heading"><div><small>AML · FIELD NOTES</small><h2 id="diary">曦兒的生命觀察手記</h2></div><form method="dialog"><button aria-label="關閉手記">×</button></form></div>
 <p id="current"></p><ol id="events"></ol>
 <details class="journal-guide"><summary>✧ 培育小指南（點開閱讀）</summary><p><strong>知識滋養｜</strong>不同主題會逐漸影響葉色、葉形、根系與花型。珍藏越久，影響越明顯。取消珍藏會重新調整樣貌，已吸收的成長養分會留下。</p>
@@ -32,4 +34,4 @@
 <label>署名（選填）<input id="from" maxlength="16" placeholder="你的名字"></label>
 <p id="hint" role="status"></p><div class="actions"><button id="save">下載 PNG</button><button id="share">裝置分享</button><button id="fb">Facebook</button><button id="mail">Email</button></div>
 <p>Facebook 與 Email 會先下載小卡，再開啟分享頁或郵件草稿。請自行附加圖片。留言只會放在圖片中。</p></div></div></dialog>
-<script type="module" src="lab.js?v=20261217-growth3"></script></body></html>
+<script type="module" src="lab.js?v=20261223-rotation1"></script></body></html>
