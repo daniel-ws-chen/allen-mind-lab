@@ -314,7 +314,7 @@ function refresh(action){
   const observationTitle=document.createElement('h3');observationTitle.textContent='✧ 生命觀察';$('current').before(observationTitle)
   const spectrum=document.createElement('section');spectrum.id='knowledge-spectrum';spectrum.setAttribute('aria-labelledby','spectrum-title');spectrum.innerHTML='<h3 id="spectrum-title">✧ 生命中的知識色彩</h3><div id="spectrum-colors"></div><p class="spectrum-note">曦兒：星種保有原本的品種，珍藏經過時間沉澱，會漸漸改變葉片、根系、花瓣與姿態；不同主題混合後會形成不同樣貌。</p>';$('current').after(spectrum)
   const eventsTitle=document.createElement('h3');eventsTitle.textContent='✧ 最近的陪伴';$('events').before(eventsTitle)
-  const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄；常態星種可在星種室下載備份，星誕仍保存在認領時的瀏覽器。初綻後也能製作祝福小卡。'
+  const privacy=document.createElement('p');privacy.className='journal-privacy';privacy.textContent='小提醒：星種與手記保存在目前的瀏覽器。換裝置或清除網站資料可能遺失紀錄；常態星種與限定星種皆可在星種室下載完整花園備份。初綻後也能製作祝福小卡。'
   $('events').after(journey)
   const reading=document.createElement('section')
   reading.className='journal-guide'
