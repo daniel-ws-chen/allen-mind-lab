@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-22T16:26:58.471Z",
+  "generatedAt": "2026-12-23T07:56:20.079Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,7 +14,7 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 126,
+    "total": 127,
     "ot": 41,
     "mind": 20,
     "pbs": 30,
@@ -22,7 +22,7 @@
     "management": 55,
     "ai": 34,
     "notes": 21,
-    "captains-log": 1
+    "captains-log": 2
   },
   "featuredReading": [
     "pbs-capable-environments",
@@ -111,11 +111,56 @@
       "title": "AML 航行日誌（Captain's Log）",
       "description": "記錄花園航艦的成長軌跡、重要發現、知識交流與航行里程碑。",
       "items": [
-        "captains-log-001"
+        "captains-log-001",
+        "captains-log-002"
       ]
     }
   },
   "articles": [
+    {
+      "slug": "captains-log-002",
+      "title": "日日皆花開，季季皆花季",
+      "summary": "從最新搜尋數據出發，觀察 AML 知識館藏的成長與多樣性，探索不同知識領域形成花期互補的可能性，並透過音樂、星種培育與交流，讓知識花園成為值得駐留的心靈空間。",
+      "date": "2026-12-23",
+      "domains": [
+        "captains-log"
+      ],
+      "primaryDomain": "captains-log",
+      "crossDomains": [],
+      "tag": "AML 航行日誌",
+      "cardMeta": "2026.12.23 · AML 航行日誌 002",
+      "keywords": [
+        "第127篇",
+        "航行日誌",
+        "Captain's Log",
+        "知識共享",
+        "知識生態",
+        "永續發展",
+        "花期互補",
+        "花園艦隊",
+        "星種培育",
+        "Google Search Console"
+      ],
+      "articlePath": "/articles/captains-log-002.html",
+      "order": -127,
+      "canonical": "https://allenmindlab.com/articles/captains-log-002",
+      "hero": "/images/articles/captains-log-002.webp",
+      "ogImage": "/images/articles/captains-log-002.jpg",
+      "series": [
+        "captains-log"
+      ],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 身心障礙老化健康照顧四箭模式",
+          "href": "/articles/disability-healthy-ageing-care-model.html"
+        }
+      ],
+      "readingPaths": []
+    },
     {
       "slug": "disability-healthy-ageing-care-model",
       "title": "身心障礙老化健康照顧四箭模式",
@@ -159,6 +204,11 @@
           "kind": "previous",
           "label": "上一篇 ← 一年之後，再續修仙之旅",
           "href": "/articles/star-sea-cultivation-journey.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 日日皆花開，季季皆花季",
+          "href": "/articles/captains-log-002.html"
         }
       ],
       "readingPaths": [],
