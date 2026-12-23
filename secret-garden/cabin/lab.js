@@ -366,39 +366,61 @@ $('journal').onclick=()=>{
  $('notes').showModal()
 }
 $('notes').onclose=()=>paint()
-function write(s,y,size,color='#fff1cf'){
- p.font=size+'px "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif';p.fillStyle=color;p.fillText(s,300,y,515)
+// High-contrast greeting card typography, independent of the cultivation renderer.
+const cardFont='"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif'
+function cardFontAt(size,weight){p.font=weight+' '+size+'px '+cardFont}
+function write(s,y,size,color='#fff1cf',weight=600,maxWidth=516){
+ s=String(s)
+ cardFontAt(size,weight)
+ // Preserve natural glyph proportions instead of squeezing text horizontally.
+ while(size>14&&p.measureText(s).width>maxWidth){size--;cardFontAt(size,weight)}
+ p.fillStyle=color;p.fillText(s,300,y)
+}
+function cardLines(value,maxChars=20){
+ const chars=Array.from(String(value))
+ const lines=[]
+ for(let i=0;i<chars.length;i+=maxChars)lines.push(chars.slice(i,i+maxChars).join(''))
+ return lines
 }
 function drawCard(){
  if(!seed||!spec)return
- p.setTransform(3,0,0,3,0,0);p.textAlign='center'
+ p.setTransform(3,0,0,3,0,0);p.textAlign='center';p.textBaseline='middle'
  p.fillStyle='#041626';p.fillRect(0,0,600,800)
- if($('cabin').naturalWidth)p.drawImage($('cabin'),-118,0,836,558)
- p.fillStyle=stops(p.createLinearGradient(0,390,0,514),['#04162600','#041626']);p.fillRect(0,390,600,410)
- p.save();p.translate(300,310);p.scale(.76,.76);plant(p,1.6,stage,0,0,0,spec);p.restore()
- p.strokeStyle='#dbc18c';p.lineWidth=.9;p.strokeRect(16,16,568,768);p.strokeRect(21,21,558,758)
- for(const x of [48,552]) {
-  line(p,[[x,51],[x+2,64],[x+10,66],[x+2,68],[x,81],[x-2,68],[x-10,66],[x-2,64],[x,51]],'#f9dca2')
+ if($('cabin').naturalWidth)p.drawImage($('cabin'),-118,-30,836,558)
+ // Keep the art above the text panel; the panel never overlaps the words.
+ p.fillStyle=stops(p.createLinearGradient(0,355,0,410),['#04162600','#041626']);p.fillRect(0,355,600,445)
+ p.save();p.translate(300,277);p.scale(.72,.72);plant(p,1.6,stage,0,0,0,spec);p.restore()
+ p.fillStyle='#041626ee';p.fillRect(22,398,556,380)
+ p.fillStyle='#041626d9';p.fillRect(25,29,600,52)
+ p.strokeStyle='#dbc18c';p.lineWidth=1.15;p.strokeRect(16,16,568,768);p.strokeRect(21,21,558,758)
+ for(const x of [48,552]){
+  line(p,[[x,43],[x+2,54],[x+9,56],[x+2,58],[x,69],[x-2,58],[x-9,56],[x-2,54],[x,43]],'#f9dca2',1.2)
  }
  const date=new Date(),birthday=new Date(seed.bornAt)
  const dateLabel=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('.')
  const companionDays=Math.floor(Math.max(0,date.getTime()-seed.bornAt)/day)+1
- write(spec.tone+'星種 · '+stages[stage],62,16,'#f9dca2')
- write(label,443,30)
- write(mature()?meaning:'靜待初綻',477,23)
- write('願每一次安靜的等待，都有光溫柔地回應你。',507,17,'#bce7df')
- write('結緣 '+dateLabel(birthday)+'　·　相伴第 '+companionDays+' 天',535,15,'#e9d8b8')
- write('紀念日期 '+dateLabel(date),731,13,'#e9d8b8')
+ write(spec.tone+'星種 · '+stages[stage],55,24,'#ffe5ae',700,450)
+ write(label,427,36,'#fff3d6',700)
+ const flowerLines=cardLines(mature()?meaning:'靜待初綻',20)
+ const flowerStart=flowerLines.length===1?469:459
+ flowerLines.forEach((s,i)=>write(s,flowerStart+i*29,25,'#bceee5',600))
+ write('願每一次安靜的等待，都有光溫柔地回應你。',514,22,'#f5ead4',500)
+ write('結緣 '+dateLabel(birthday)+'　·　相伴第 '+companionDays+' 天',546,20,'#e9d8b8',500)
+ line(p,[[75,564],[525,564]],'#b79b645c',1.3)
  const to=$('to').value.trim(),from=$('from').value.trim()
- if(to)write('致　'+to,563,18)
- const text=Array.from($('note').value.replace(/\s+/g,' ').trim())
- if(!text.length){
-  write('一人一星種，一花一世界，一語一機緣。',633,19)
-  line(p,[[253,663],[347,663]],'#dca962')
+ if(to)write('致　'+to,584,24,'#ffdfa0',600)
+ const note=$('note').value.replace(/\s+/g,' ').trim()
+ if(!note){
+  write('一人一星種，一花一世界，一語一機緣。',636,24,'#fff3d6',600)
+ }else{
+  const lines=cardLines(note,20)
+  const start=lines.length===1?636:lines.length===2?625:615
+  lines.forEach((s,i)=>write(s,start+i*31,25,'#fff9ec',600))
  }
- for(let i=0;i<text.length;i+=20)write(text.slice(i,i+20).join(''),601+1.62*i,20,'#fbfaf1')
- if(from)write('—　'+from,706,17)
- write('ALLEN MIND LAB　·　allenmindlab.com',756,14,'#f9dca2')
+ if(from)write('—　'+from,703,23,'#ffe6b6',600)
+ line(p,[[75,724],[525,724]],'#b79b645c',1.3)
+ write('紀念日期 '+dateLabel(date),741,19,'#e9d8b8',500)
+ write('ALLEN MIND LAB · allenmindlab.com',765,19,'#f9dca2',600)
 }
 $('letter').onclick=()=>{
  if(!refresh()||$('letter').disabled)return

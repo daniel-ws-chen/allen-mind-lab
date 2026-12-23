@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>星種培育園｜Allen Mind Lab</title>
-<link rel="stylesheet" href="lab.css?v=20261223-rotation1">
+<link rel="stylesheet" href="lab.css?v=20261223-card2">
 </head><body>
 <main>
 <img id="cabin" src="cabin.png" alt="">
@@ -26,12 +26,12 @@
 <p><strong>自然成長｜</strong>即使只是偶爾回來，星種也會自然綻放。初綻後，花語會隨您的珍藏與陪伴改變。</p></details>
 </dialog>
 <dialog id="post" aria-labelledby="title"><button id="close" aria-label="關閉">×</button><div class="editor">
-<canvas width="1800" height="2400" id="card" aria-label="星種花語祝福卡預覽"></canvas>
-<div><small>AML　/　FIRST BLOOM</small><h2 id="title">寄一縷星光</h2>
+<figure class="card-preview"><canvas width="1800" height="2400" id="card" role="img" aria-label="星種花語祝福卡預覽"></canvas></figure>
+<div class="card-editor"><small>AML　/　FIRST BLOOM</small><h2 id="title">寄一縷星光</h2>
 <p id="meaning"></p>
 <label>收件者（選填）<input id="to" maxlength="16" placeholder="想送給誰？"></label>
 <label>想說的話<textarea id="note" rows="3" maxlength="60" placeholder="寫下此刻的心意"></textarea></label>
 <label>署名（選填）<input id="from" maxlength="16" placeholder="你的名字"></label>
 <p id="hint" role="status"></p><div class="actions"><button id="save">下載 PNG</button><button id="share">裝置分享</button><button id="fb">Facebook</button><button id="mail">Email</button></div>
 <p>Facebook 與 Email 會先下載小卡，再開啟分享頁或郵件草稿。請自行附加圖片。留言只會放在圖片中。</p></div></div></dialog>
-<script type="module" src="lab.js?v=20261223-rotation1"></script></body></html>
+<script type="module" src="lab.js?v=20261223-card2"></script></body></html>

@@ -105,3 +105,32 @@ h1{font-size:clamp(16px,min(4.5vh,4vw),44px);letter-spacing:.05em;text-overflow:
 @media(max-width:600px){#roster-controls{bottom:15%;gap:4px;padding:4px}#roster-controls button{padding:0 7px;min-height:36px;font-size:11px}#roster-slots button{max-width:64px}#roster-prev,#roster-next{width:26px}#reveal{bottom:25%}}
 
 #roster-controls[hidden]{display:none}
+
+/* Greeting card only: readable preview with a stable 3:4 ratio. */
+#post{width:min(1120px,96vw);max-width:1120px;max-height:94svh;padding:34px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#102633,#081923)}
+#post .editor{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:28px}
+#post .card-preview{margin:0;min-width:0;align-self:center;display:flex;justify-content:center}
+#post #card{display:block;width:100%;max-width:min(540px,calc((94svh - 70px)*.75));height:auto;aspect-ratio:3/4;border:1px solid #bca06b70;border-radius:10px;box-shadow:0 12px 30px #0005}
+#post .card-editor{min-width:0;padding:10px 0 0}
+#post #title{font:700 clamp(25px,3vw,32px)/1.25 system-ui,sans-serif;margin:7px 0 14px}
+#post .card-editor>small{font-size:12px;letter-spacing:.12em}
+#post label,#post p{font-size:15px;line-height:1.6;color:#eae4d8}
+#post label{font-weight:600;margin:10px 0}
+#post input,#post textarea{font-size:16px;line-height:1.45;border-color:#9baeb7;background:#061520;color:#fff}
+#post input::placeholder,#post textarea::placeholder{color:#a5b7bf;opacity:1}
+#post #hint{background:#152a35;border:1px solid #8f805e69;border-radius:9px;padding:10px 12px}
+#post .actions{gap:8px}
+#post .actions button{font-size:15px;letter-spacing:0;padding:0 14px}
+#post .actions button:disabled{opacity:.62}
+#post #close{z-index:3;background:#152a35}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ #post{width:min(96vw,620px);padding:54px 18px 22px;max-height:94svh}
+ #post .editor{grid-template-columns:minmax(0,1fr);gap:18px}
+ #post #card{width:100%;max-width:510px}
+ #post .card-editor{padding:0}
+ #post .actions button{flex:1}
+}
+@media(max-height:610px) and (min-width:821px) and (min-aspect-ratio:1/1){
+ #post{padding:22px}
+ #post #card{max-width:unset}
+}
