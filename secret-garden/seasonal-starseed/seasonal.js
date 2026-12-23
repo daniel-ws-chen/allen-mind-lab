@@ -77,13 +77,11 @@ function paint(data,stage,view,now){
 function render(){
   const now=Date.now();
   let data;
-  try{data=readRecord(now);}catch{$('owned').hidden=true;$('claim-area').hidden=true;$('backup').hidden=true;$('restore').disabled=true;$('availability').textContent='星誕紀錄暫時無法讀取。原有資料不會被覆寫。';paint(null,0,null,now);return;}
+  try{data=readRecord(now);}catch{$('owned').hidden=true;$('claim-area').hidden=true;$('availability').textContent='星誕紀錄暫時無法讀取。原有資料不會被覆寫。';paint(null,0,null,now);return;}
   const allowed=eligible(now);
   $('claim-area').hidden=!!data||!allowed;
   $('owned').hidden=!data;
-  $('backup').hidden=!data;
-  $('restore').disabled=!!data;
-  $('availability').textContent=data?'星誕已與您結緣，可永久陪伴，不受節日結束影響。':allowed?'限定認領：臺灣時間 12 月 23 日至 26 日。每個瀏覽器可額外認領一株。':'2026 聖誕限定認領期間已結束。曾認領的旅人仍可移植備份並繼續培育。';
+  $('availability').textContent=data?'星誕已與您結緣，可永久陪伴，不受節日結束影響。':allowed?'限定認領：臺灣時間 12 月 23 日至 26 日。每個瀏覽器可額外認領一株。':'2026 聖誕限定認領期間已結束。已認領的旅人仍可在原瀏覽器繼續培育。';
   if(!data){paint(null,0,null,now);return;}
   const stage=data.history.phase??0;
   const view={growth:[0,.06,.18,.6][stage],colors:[]};
@@ -108,9 +106,6 @@ async function tick(){
 if(typeof document!=='undefined'&&$('seasonal-plant')){
   $('claim').onclick=()=>act((data,now)=>data?{message:'已迎接星誕。'}:{record:createRecord(now),message:'星誕與您相遇了！'});
   $('rename').onsubmit=e=>{e.preventDefault();const name=$('nickname').value.trim();if(Array.from(name).length>16){tell('名字請保留在 16 字以內。');return;}act((data,now)=>{if(!data)return {};data.seed.name=name;return {record:data,message:'名字已儲存。'};});};
-  $('backup').onclick=()=>{try{const data=readRecord();if(!data)return;const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download='AML-星誕-2026-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);tell('已請瀏覽器下載星誕備份。');}catch{tell('無法備份星誕。');}};
-  $('restore').onclick=()=>{$('restore-file').value='';$('restore-file').click();};
-  $('restore-file').onchange=async()=>{const file=$('restore-file').files[0];if(!file)return;try{if(file.size>65536)throw Error();const input=JSON.parse(await file.text());validate(input);if(!confirm('移植這份星誕備份？已有星誕時不會覆寫。'))return;await act((data,now)=>data?{message:'已有星誕，未覆寫。'}:{record:validate(input,now),message:'星誕已回到花園。'});}catch{tell('備份格式無法辨識，未寫入任何紀錄。');}};
   window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)render();});
   window.addEventListener('pageshow',render);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
