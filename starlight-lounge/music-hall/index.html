@@ -75,6 +75,21 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 @media(orientation:portrait){.lamp-switch{width:9%;height:25%;min-width:44px;min-height:44px}}
 @media(max-width:480px){.return-lounge{font-size:13px;padding:7px 12px}.lamp-switch span{display:none}}
 @media(prefers-reduced-motion:reduce){.lamp-switch span,main:after,header,iframe,nav a,.return-lounge,.ambient,.stars{transition:none!important}}
+
+/* Full lyric booklet: only shown when requested, music keeps playing behind it. */
+#lyrics-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 28px));max-width:100%;max-height:86vh;max-height:86dvh;padding:0;overflow:hidden;border:1px solid #d7b879a0;border-radius:22px;background:linear-gradient(155deg,#19182afc,#090d20fc);color:#fff2d6;box-shadow:0 18px 80px #0008}
+#lyrics-dialog[open]{display:flex;flex-direction:column}
+#lyrics-dialog::backdrop{background:#04051782;backdrop-filter:blur(3px)}
+.lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #d7b87940;flex:none}
+.lyrics-head h2{font:500 clamp(21px,4vw,28px)/1.4 Georgia,"Noto Serif TC",serif;letter-spacing:.07em;color:#f6d99e}
+.lyrics-head button{flex:none;min-height:44px}
+.lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:20px 24px 28px;min-height:0;scrollbar-color:#aa936a #171a2c;text-align:center}
+.lyrics-credit{margin:0 0 22px;font-size:13px;color:#dfcda9;line-height:1.5}
+.lyric-part+ .lyric-part{margin-top:24px;padding-top:20px;border-top:1px solid #d7b87928}
+.lyric-part h3{margin:0 0 10px;font-size:13px;font-weight:500;color:#e0bf85;letter-spacing:.12em}
+.lyric-part p{margin:0;white-space:pre-line;line-height:1.95;font-size:clamp(16px,2.1vw,18px);overflow-wrap:anywhere}
+#lyrics-open{gap:6px}
+@media(max-width:480px){.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:16px 13px 24px}.lyric-part p{font-size:16px;line-height:1.9}}
 </style></head>
 <body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
 <img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
@@ -82,8 +97,69 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="autoplay-hint">若音樂未自動開始，請點擊播放器的播放鍵。</p>
-<nav><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
-</section></main>
+<nav><button id="lyrics-open" type="button" aria-haspopup="dialog" aria-controls="lyrics-dialog" aria-expanded="false">♪ 完整歌詞</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
+</section><dialog id="lyrics-dialog" aria-labelledby="lyrics-title">
+<div class="lyrics-head"><h2 id="lyrics-title">讓光慢慢發生</h2><button id="lyrics-close" type="button" autofocus>收合歌詞</button></div>
+<div class="lyrics-scroll" tabindex="0" role="region" aria-label="完整歌詞">
+<p class="lyrics-credit">歌詞創作原稿｜Allen Chen · Allen Mind Lab</p>
+<div class="lyric-part"><h3>主歌一</h3><p>有時候世界走得太快
+快得忘了為什麼出發
+我們追著答案奔跑
+卻忘了停下來看看花
+
+一個問題 一次對話
+一個還沒完成的想法
+從生活裡拾起微光
+讓好奇慢慢長出翅膀</p></div>
+<div class="lyric-part"><h3>預副歌</h3><p>不一定要走在最前方
+不一定每件事都有解答
+只要願意多理解一點
+改變就有萌芽的力量</p></div>
+<div class="lyric-part"><h3>副歌</h3><p>讓光慢慢發生 讓夢慢慢生根
+在每個平凡日子 練習成為更好的人
+讓知識有了溫度 讓理解打開一扇門
+從一個人的故事 走向更多人的可能
+
+讓光慢慢發生 讓心保持天真
+不怕世界變得太快 仍有勇氣繼續問
+我們一起探索 一起學習 一起認真
+讓每一個小小改變
+成為照亮未來的星辰</p></div>
+<div class="lyric-part"><h3>主歌二</h3><p>有人問 科技能走多遠
+有人問 管理究竟為了誰
+當數字寫滿了畫面
+別忘記數字背後的眼淚
+
+有些行為需要被理解
+有些沉默等待被聽見
+不急著替誰下個定論
+先陪他走過今天</p></div>
+<div class="lyric-part"><h3>預副歌</h3><p>當人工智慧越來越強大
+願我們更懂得人的珍貴
+工具可以陪我們尋找方向
+但選擇仍要用心體會</p></div>
+<div class="lyric-part"><h3>副歌</h3><p>讓光慢慢發生 讓夢慢慢生根
+在每個平凡日子 練習成為更好的人
+讓知識有了溫度 讓理解打開一扇門
+從一個人的故事 走向更多人的可能</p></div>
+<div class="lyric-part"><h3>橋段</h3><p>也許我們無法改變世界
+也無法替誰走完旅程
+但若能在彼此需要的時候
+多留一盞溫柔的燈
+
+不必急著成為誰的答案
+也不必證明自己多麼萬能
+讓思考與善意同行
+讓每一天都值得認真</p></div>
+<div class="lyric-part"><h3>最終副歌</h3><p>讓光慢慢發生 讓夢慢慢生根
+在每個平凡日子 練習成為更好的人
+讓知識有了溫度 讓理解打開一扇門
+從一個人的故事 走向更多人的可能</p></div>
+<div class="lyric-part"><h3>尾聲</h3><p>讓光慢慢發生
+讓心慢慢安穩
+我們還在路上
+一起成為更好的人</p></div>
+</div></dialog></main>
 <script>
 const lights=document.querySelector('#lights');
 const lightingName=document.querySelector('#lighting-name');
@@ -101,4 +177,22 @@ lights.onclick=()=>{
   clearTimeout(lightMessageTimer);
   lightMessageTimer=setTimeout(()=>lightingName.classList.remove('visible'),2100);
 };
+
+const lyricDialog=document.querySelector('#lyrics-dialog');
+const lyricOpen=document.querySelector('#lyrics-open');
+const lyricClose=document.querySelector('#lyrics-close');
+lyricOpen.addEventListener('click',()=>{
+  if(!lyricDialog.open) lyricDialog.showModal();
+  lyricOpen.setAttribute('aria-expanded','true');
+});
+lyricClose.addEventListener('click',()=>lyricDialog.close());
+lyricDialog.addEventListener('close',()=>{
+  lyricOpen.setAttribute('aria-expanded','false');
+  lyricOpen.focus();
+});
+lyricDialog.addEventListener('click',event=>{
+  if(event.target!==lyricDialog)return;
+  const rect=lyricDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)lyricDialog.close();
+});
 </script></body></html>
