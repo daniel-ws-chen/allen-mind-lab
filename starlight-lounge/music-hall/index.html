@@ -88,11 +88,11 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 .lyrics-head button{flex:none;min-height:44px}
 .lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:16px 24px 20px;min-height:0;scrollbar-color:#aa936a #171a2c66;text-align:center;container-type:inline-size}
 .lyrics-credit{margin:0 0 12px;font-size:13px;color:#dfcda9;line-height:1.5}
-.lyric-part{break-inside:avoid;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #d7b87928}.lyric-part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.lyric-part{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #d7b87928}.lyric-part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .lyric-part h3{margin:0 0 7px;font-size:13px;font-weight:500;color:#e0bf85;letter-spacing:.12em}
 .lyric-part p{margin:0;white-space:pre-line;line-height:1.65;font-size:clamp(16px,1.25vw,18px);overflow-wrap:anywhere}
 #lyrics-open{gap:6px}
-@container (min-width:690px){.lyrics-columns{column-count:2;column-gap:28px;column-rule:1px solid #d7b87928}} 
+.lyrics-columns{display:block;column-count:1}
 @media(max-width:700px),(orientation:portrait){#lyrics-dialog{inset:64px auto auto 10px;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:calc(100vh - 340px);max-height:calc(100dvh - 340px)}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:14px 12px 18px}.lyric-part p{font-size:16px;line-height:1.75}}
 
 .lyrics-actions{display:flex;align-items:center;gap:6px;flex:none}
