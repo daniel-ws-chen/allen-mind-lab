@@ -77,12 +77,12 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 @media(prefers-reduced-motion:reduce){.lamp-switch span,main:after,header,iframe,nav a,.return-lounge,.ambient,.stars{transition:none!important}}
 
 /* Full lyric booklet: only shown when requested, music keeps playing behind it. */
-#lyrics-dialog{position:fixed;inset:0 auto 0 max(16px,env(safe-area-inset-left));margin:auto 0;width:min(60vw,940px);max-width:calc(100% - 32px);max-height:90vh;max-height:90dvh;padding:0;overflow:hidden;border:1px solid #e4c68e85;border-radius:22px;background:linear-gradient(155deg,rgba(21,25,45,.78),rgba(8,13,32,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff6de;box-shadow:0 14px 50px #0005;text-shadow:0 1px 4px #03050e,0 0 8px #03050e}
+#lyrics-dialog{position:fixed;z-index:6;inset:max(64px,env(safe-area-inset-top)) auto auto max(16px,env(safe-area-inset-left));margin:0;width:min(60vw,940px);max-width:calc(100% - 32px);max-height:calc(100vh - 340px);max-height:calc(100dvh - 340px);padding:0;overflow:hidden;border:1px solid #e4c68e85;border-radius:22px;background:linear-gradient(155deg,rgba(21,25,45,.78),rgba(8,13,32,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff6de;box-shadow:0 14px 50px #0005;text-shadow:0 1px 4px #03050e,0 0 8px #03050e}
 #lyrics-dialog[open]{animation:lyric-reveal .3s ease-out both}
 @keyframes lyric-reveal{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#lyrics-dialog[open]{animation:none}}
 #lyrics-dialog[open]{display:flex;flex-direction:column}
-#lyrics-dialog::backdrop{background:transparent}
+
 .lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #d7b87940;flex:none}
 .lyrics-head h2{font:500 clamp(21px,4vw,28px)/1.4 Georgia,"Noto Serif TC",serif;letter-spacing:.07em;color:#f6d99e}
 .lyrics-head button{flex:none;min-height:44px}
@@ -93,17 +93,36 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 .lyric-part p{margin:0;white-space:pre-line;line-height:1.65;font-size:clamp(16px,1.25vw,18px);overflow-wrap:anywhere}
 #lyrics-open{gap:6px}
 @container (min-width:690px){.lyrics-columns{column-count:2;column-gap:28px;column-rule:1px solid #d7b87928}} 
-@media(max-width:700px),(orientation:portrait){#lyrics-dialog{inset:0 auto 0 10px;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:85vh;max-height:85dvh}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:14px 12px 18px}.lyric-part p{font-size:16px;line-height:1.75}}
+@media(max-width:700px),(orientation:portrait){#lyrics-dialog{inset:64px auto auto 10px;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:calc(100vh - 340px);max-height:calc(100dvh - 340px)}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:14px 12px 18px}.lyric-part p{font-size:16px;line-height:1.75}}
+
+.lyrics-actions{display:flex;align-items:center;gap:6px;flex:none}
+#lyrics-light{display:none}
+@media(max-width:700px),(orientation:portrait){#lyrics-light{display:inline-flex}.lyrics-head{gap:6px}.lyrics-head h2{font-size:19px;letter-spacing:0}.lyrics-actions button{font-size:13px;padding:7px 10px}}
+/* The non-modal booklet leaves the audio controls and water-crystal lamps usable. */
+body.lyrics-open section[aria-label="音樂播放"]{position:fixed;left:max(var(--gap),env(safe-area-inset-left));bottom:max(var(--gap),env(safe-area-inset-bottom));width:min(420px,calc(100% - 2 * var(--gap)));z-index:7}
+@media(orientation:portrait){body.lyrics-open section[aria-label="音樂播放"]{left:50%;transform:translateX(-50%)}}
+@media(max-height:520px) and (orientation:landscape){#lyrics-dialog{top:10px;max-height:calc(100vh - 192px);max-height:calc(100dvh - 192px)}body.lyrics-open section[aria-label="音樂播放"]{width:min(380px,48vw)}}
+@media(max-height:500px) and (orientation:portrait){#lyrics-dialog{top:12px;max-height:calc(100dvh - 240px)}}
+.sky-switch{position:absolute;left:52%;top:23%;transform:translate(-50%,-50%);width:32%;height:30%;min-width:44px;min-height:44px;padding:0!important;border:0!important;background:transparent!important;border-radius:16px!important;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
+.sky-switch span{opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;padding:6px 12px;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;font:600 14px/1.4 system-ui,sans-serif;transition:opacity .2s ease}
+.sky-switch:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
+body.pure-view header,body.pure-view section[aria-label="音樂播放"],body.pure-view .return-lounge{opacity:0;visibility:hidden;pointer-events:none}
+body.pure-view .sky-switch span{font-size:13px}
+body.pure-view .lighting-name{display:none}
+.meteor-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.meteor{position:absolute;left:57%;top:12%;width:clamp(35px,9vw,115px);height:1.5px;border-radius:100%;background:linear-gradient(90deg,transparent,#f4d9ac99,#fff);transform:rotate(-29deg);opacity:0;filter:drop-shadow(0 0 4px #cbddff);animation:meteor-flight 47s linear infinite;animation-delay:-8s}
+@keyframes meteor-flight{0%,91%{opacity:0;transform:translate(0,0) rotate(-29deg)}92%{opacity:.7;transform:translate(0,0) rotate(-29deg)}95%{opacity:.8;transform:translate(13vw,-7vw) rotate(-29deg)}97%,100%{opacity:0;transform:translate(20vw,-11vw) rotate(-29deg)}}
+@media(prefers-reduced-motion:reduce){.meteor{display:none;animation:none}.sky-switch span{transition:none}}
 </style></head>
-<body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
-<img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
+<body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div><div class="meteor-field" aria-hidden="true"><div class="meteor"></div></div>
+<img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="sky-view" class="sky-switch" type="button" aria-label="點擊星空進入純欣賞模式" aria-pressed="false"><span aria-hidden="true">✧ 純欣賞模式</span></button><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
 <header><h1>星海音樂廳</h1></header><output class="lighting-name" id="lighting-name" aria-live="polite"></output><a class="return-lounge" href="/starlight-lounge/" aria-label="返回星空會客廳">← 星空會客廳</a>
 <section aria-label="音樂播放">
 <iframe title="讓光慢慢發生 · Allen Chen · Suno 播放器" src="https://suno.com/embed/3a66e005-3bf2-4015-86a7-dd291aedefb4?autoplay=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="autoplay-hint">若音樂未自動開始，請點擊播放器的播放鍵。</p>
 <nav><button id="lyrics-open" type="button" aria-haspopup="dialog" aria-controls="lyrics-dialog" aria-expanded="false">♪ 完整歌詞</button><a href="https://suno.com/song/3a66e005-3bf2-4015-86a7-dd291aedefb4" target="_blank" rel="noopener">Suno 原曲 ↗</a></nav>
 </section><dialog id="lyrics-dialog" aria-labelledby="lyrics-title">
-<div class="lyrics-head"><h2 id="lyrics-title">讓光慢慢發生</h2><button id="lyrics-close" type="button" autofocus>收合歌詞</button></div>
+<div class="lyrics-head"><h2 id="lyrics-title">讓光慢慢發生</h2><div class="lyrics-actions"><button id="lyrics-light" type="button" aria-label="切換燈光">燈光</button><button id="lyrics-close" type="button" autofocus>收合歌詞</button></div></div>
 <div class="lyrics-scroll" tabindex="0" role="region" aria-label="完整歌詞">
 <p class="lyrics-credit">歌詞創作原稿｜Allen Chen · Allen Mind Lab</p>
 <div class="lyrics-columns"><div class="lyric-part"><h3>主歌一</h3><p>有時候世界走得太快
@@ -185,18 +204,34 @@ lights.onclick=()=>{
 const lyricDialog=document.querySelector('#lyrics-dialog');
 const lyricOpen=document.querySelector('#lyrics-open');
 const lyricClose=document.querySelector('#lyrics-close');
+const lyricLight=document.querySelector('#lyrics-light');
+lyricLight.addEventListener('click',()=>{lights.click();lyricLight.setAttribute('aria-label',lights.getAttribute('aria-label'));});
 lyricOpen.addEventListener('click',()=>{
-  if(!lyricDialog.open) lyricDialog.showModal();
+  if(lyricDialog.open){lyricDialog.close();return;}
+  lyricDialog.show();
+  document.body.classList.add('lyrics-open');
   lyricOpen.setAttribute('aria-expanded','true');
 });
 lyricClose.addEventListener('click',()=>lyricDialog.close());
 lyricDialog.addEventListener('close',()=>{
+  document.body.classList.remove('lyrics-open');
   lyricOpen.setAttribute('aria-expanded','false');
-  lyricOpen.focus();
+  if(!document.body.classList.contains('pure-view') && (document.activeElement===document.body||lyricDialog.contains(document.activeElement)))lyricOpen.focus();
 });
-lyricDialog.addEventListener('click',event=>{
-  if(event.target!==lyricDialog)return;
-  const rect=lyricDialog.getBoundingClientRect();
-  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)lyricDialog.close();
+
+
+const sky=document.querySelector('#sky-view');
+function setPureView(enabled){
+  document.body.classList.toggle('pure-view',enabled);
+  sky.setAttribute('aria-pressed',String(enabled));
+  sky.setAttribute('aria-label',enabled?'退出純欣賞模式，恢復操作介面':'點擊星空進入純欣賞模式');
+  sky.querySelector('span').textContent=enabled?'✧ 恢復操作':'✧ 純欣賞模式';
+  if(enabled&&lyricDialog.open)lyricDialog.close();
+}
+sky.addEventListener('click',()=>setPureView(!document.body.classList.contains('pure-view')));
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  if(lyricDialog.open){event.preventDefault();lyricDialog.close();lyricOpen.focus();}
+  else if(document.body.classList.contains('pure-view')){event.preventDefault();setPureView(false);sky.focus();}
 });
 </script></body></html>
