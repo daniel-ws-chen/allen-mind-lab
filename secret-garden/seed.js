@@ -161,16 +161,38 @@ window.addEventListener('pageshow',e=>{if(e.persisted && !get('seed').hidden) vi
 
 // One backup entry for the whole garden; avoid overwriting existing local records.
 const panel=document.createElement('details');
-panel.innerHTML=`<summary>✧ 花園備份與移植</summary>
-<p>一份備份保留常態星種、季節限定星種、紀念冊、成長手記及珍藏館培育狀態。文章珍藏不包含在內，兩地紀錄不會自動同步。</p>
-<p id="transfer-note"></p>
+panel.style.cssText='border:1px solid #e6c18e55;border-radius:18px;padding:14px 18px;margin:16px 0;background:#10273599;overflow-wrap:anywhere';
+panel.innerHTML=`<summary style="cursor:pointer;color:#ffe4ab;min-height:44px;line-height:1.6;padding:8px 0">✧ 花園備份與移植</summary>
+<p>您的星種與成長紀錄保存在<strong>目前這個瀏覽器</strong>，不會自動同步到其他裝置。換手機、換電腦、使用其他瀏覽器或清除網站資料前，請先備份。</p>
+<p>一份花園備份包含所有常態及季節限定星種、名字、誕生日期、成長與陪伴手記、紀念冊，以及星種珍藏和培育狀態；不包含文章珍藏。</p>
+<section aria-labelledby="garden-download-title">
+<h2 id="garden-download-title" style="font-size:1.1rem;color:#ffe4ab;margin:1em 0 .35em">下載花園備份</h2>
+<p>適合定期保存花園，或準備更換裝置時使用。</p>
+<ol style="padding-inline-start:1.5em;margin:.5em 0 1em">
+<li>點選「下載花園備份」，瀏覽器會產生一個 JSON 備份檔。</li>
+<li>確認檔案已儲存在下載資料夾或您指定的位置，建議另存至自己的雲端硬碟。</li>
+<li>日後星種長大或新增陪伴紀錄時，可再次下載最新備份。請保留最新版本，不必修改檔案內容。</li>
+</ol>
 <button type="button" id="seed-export" hidden>下載花園備份</button>
+</section>
+<section aria-labelledby="garden-restore-title" style="border-top:1px solid #e6c18e33;margin-top:1.2em;padding-top:.5em">
+<h2 id="garden-restore-title" style="font-size:1.1rem;color:#ffe4ab;margin:.5em 0 .35em">移植花園備份</h2>
+<p>適合在新裝置、新瀏覽器，或網站資料已清除後，找回原來的花園。</p>
+<ol style="padding-inline-start:1.5em;margin:.5em 0 1em">
+<li>先將備份檔帶到新裝置，再開啟 AML 星種室。<strong>請不要先認領新的星種。</strong></li>
+<li>展開本區，點選「移植花園備份」，選擇先前下載的 JSON 檔（也相容舊版星種與星誕備份）。</li>
+<li>核對畫面顯示的星種名稱、數量與紀念冊，再點選「確認移植」。完成後即可繼續照顧原有星種，已領取的限定星種也不受節日結束影響。</li>
+</ol>
 <div id="seed-import" hidden>
-<button type="button" id="choose-seed">選擇花園備份檔</button>
+<button type="button" id="choose-seed">移植花園備份</button>
 <input type="file" id="seed-file" accept=".json,application/json" hidden>
 <p id="transfer-preview"></p>
 <button type="button" id="confirm-seed" hidden>確認移植</button>
-</div><p role="status" id="transfer-status" aria-live="polite"></p>`;
+</div>
+</section>
+<p id="transfer-note" style="color:#b9f5e2" role="status"></p>
+<p style="border-top:1px solid #e6c18e33;padding-top:.8em"><strong>請安心：</strong>移植只是把備份的紀錄複製到另一個瀏覽器，不會刪除原裝置的花園，也不會覆寫目的地已有的花園。兩處的成長紀錄不會自動合併或同步。備份檔由您自行保管，請勿公開分享。</p>
+<p role="status" id="transfer-status" aria-live="polite"></p>`;
 status.after(panel);
 const message=get('transfer-status'), picker=get('seed-file'), confirmSeed=get('confirm-seed');
 let pendingSeed;
@@ -178,7 +200,7 @@ function refreshTransfer(){
   const existing=hasGarden();
   get('seed-export').hidden=localStorage.getItem(key)===null&&localStorage.getItem(seasonalKey)===null;
   get('seed-import').hidden=existing;
-  get('transfer-note').textContent=existing?'下載後請自行保管。為避免覆寫，移植僅在尚無花園紀錄的瀏覽器提供。':'換裝置時可先移植，再開始培育；舊版星種或星誕備份也可讀取。';
+  get('transfer-note').textContent=existing?'目前這個瀏覽器已有花園紀錄，可下載備份。為避免覆寫，移植按鈕僅在沒有花園紀錄的瀏覽器顯示。':'目前這個瀏覽器尚無花園紀錄，可以選擇備份檔移植。尚未領取星種者也可直接開始培育。';
 }
 get('seed-export').onclick=async()=>{
   try{
