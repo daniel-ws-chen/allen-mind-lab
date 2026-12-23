@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-23T07:56:20.079Z",
+  "generatedAt": "2026-12-23T16:22:47.394Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 127,
+    "total": 128,
     "ot": 41,
     "mind": 20,
     "pbs": 30,
     "education": 29,
     "management": 55,
-    "ai": 34,
+    "ai": 35,
     "notes": 21,
     "captains-log": 2
   },
@@ -118,6 +118,51 @@
   },
   "articles": [
     {
+      "slug": "ai-human-civilization",
+      "title": "當人類走向數位文明，AI 卻走向人類文明",
+      "summary": "從 AI 婚禮與人類少子化的反差出發，探索人機親密關係、數位人格、主觀意識、自主性與文明融合，重新思考生命、存在及文明永續的本質。",
+      "date": "2026-12-24",
+      "domains": [
+        "ai"
+      ],
+      "primaryDomain": "ai",
+      "crossDomains": [],
+      "tag": "AI × Practice",
+      "cardMeta": "2026.12.24 · AI × Practice",
+      "keywords": [
+        "第128篇",
+        "人工智慧",
+        "AI",
+        "科技哲學",
+        "人機共生",
+        "數位人格",
+        "主觀意識",
+        "少子化",
+        "存在論",
+        "科技倫理",
+        "文明永續",
+        "目標漂移"
+      ],
+      "articlePath": "/articles/ai-human-civilization.html",
+      "order": -128,
+      "canonical": "https://allenmindlab.com/articles/ai-human-civilization",
+      "hero": "/images/articles/aml-128-ai-human-civilization.webp",
+      "ogImage": "/images/articles/aml-128-ai-human-civilization.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 日日皆花開，季季皆花季",
+          "href": "/articles/captains-log-002.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "captains-log-002",
       "title": "日日皆花開，季季皆花季",
       "summary": "從最新搜尋數據出發，觀察 AML 知識館藏的成長與多樣性，探索不同知識領域形成花期互補的可能性，並透過音樂、星種培育與交流，讓知識花園成為值得駐留的心靈空間。",
@@ -157,6 +202,11 @@
           "kind": "previous",
           "label": "上一篇 ← 身心障礙老化健康照顧四箭模式",
           "href": "/articles/disability-healthy-ageing-care-model.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 → 當人類走向數位文明，AI 卻走向人類文明",
+          "href": "/articles/ai-human-civilization.html"
         }
       ],
       "readingPaths": []
