@@ -77,19 +77,22 @@ body[data-light="finale"] .stars{opacity:.8;animation-duration:8s}
 @media(prefers-reduced-motion:reduce){.lamp-switch span,main:after,header,iframe,nav a,.return-lounge,.ambient,.stars{transition:none!important}}
 
 /* Full lyric booklet: only shown when requested, music keeps playing behind it. */
-#lyrics-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 28px));max-width:100%;max-height:86vh;max-height:86dvh;padding:0;overflow:hidden;border:1px solid #d7b879a0;border-radius:22px;background:linear-gradient(155deg,#19182afc,#090d20fc);color:#fff2d6;box-shadow:0 18px 80px #0008}
+#lyrics-dialog{position:fixed;inset:0 max(16px,env(safe-area-inset-right)) 0 auto;margin:auto 0;width:clamp(350px,33vw,480px);max-width:calc(100% - 32px);max-height:80vh;max-height:80dvh;padding:0;overflow:hidden;border:1px solid #e4c68e85;border-radius:22px;background:linear-gradient(155deg,rgba(21,25,45,.78),rgba(8,13,32,.70));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff6de;box-shadow:0 14px 50px #0005;text-shadow:0 1px 4px #03050e,0 0 8px #03050e}
+#lyrics-dialog[open]{animation:lyric-reveal .3s ease-out both}
+@keyframes lyric-reveal{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#lyrics-dialog[open]{animation:none}}
 #lyrics-dialog[open]{display:flex;flex-direction:column}
-#lyrics-dialog::backdrop{background:#04051782;backdrop-filter:blur(3px)}
+#lyrics-dialog::backdrop{background:transparent}
 .lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #d7b87940;flex:none}
 .lyrics-head h2{font:500 clamp(21px,4vw,28px)/1.4 Georgia,"Noto Serif TC",serif;letter-spacing:.07em;color:#f6d99e}
 .lyrics-head button{flex:none;min-height:44px}
-.lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:20px 24px 28px;min-height:0;scrollbar-color:#aa936a #171a2c;text-align:center}
+.lyrics-scroll{overflow:auto;overscroll-behavior:contain;padding:20px 24px 28px;min-height:0;scrollbar-color:#aa936a #171a2c66;text-align:center}
 .lyrics-credit{margin:0 0 22px;font-size:13px;color:#dfcda9;line-height:1.5}
 .lyric-part+ .lyric-part{margin-top:24px;padding-top:20px;border-top:1px solid #d7b87928}
 .lyric-part h3{margin:0 0 10px;font-size:13px;font-weight:500;color:#e0bf85;letter-spacing:.12em}
 .lyric-part p{margin:0;white-space:pre-line;line-height:1.95;font-size:clamp(16px,2.1vw,18px);overflow-wrap:anywhere}
 #lyrics-open{gap:6px}
-@media(max-width:480px){.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:16px 13px 24px}.lyric-part p{font-size:16px;line-height:1.9}}
+@media(max-width:600px){#lyrics-dialog{inset:0 10px 0 auto;width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:78vh;max-height:78dvh}.lyrics-head{padding:12px 14px}.lyrics-scroll{padding:16px 13px 24px}.lyric-part p{font-size:16px;line-height:1.9}}
 </style></head>
 <body><main><div class="scene-wash" aria-hidden="true"></div><div class="ambient" aria-hidden="true"><div class="stars"></div><div class="stars two"></div><div class="beams"></div></div>
 <img src="sera-piano-concert.webp" width="1672" height="941" fetchpriority="high" alt="星海全景窗前，曦兒穿著深藍色金繡晚禮服，專注彈奏霧面黑色三角鋼琴。"><div class="scene-hotspots"><div class="scene-hotspots-inner"><button id="lights" class="lamp-switch" type="button" aria-label="點擊右側水晶燈切換星海舞臺燈光"><span aria-hidden="true">✧ 切換燈光</span></button></div></div>
