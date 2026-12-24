@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-23T16:22:47.394Z",
+  "generatedAt": "2026-12-24T17:04:14.570Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,12 +14,12 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 128,
+    "total": 129,
     "ot": 41,
     "mind": 20,
     "pbs": 30,
-    "education": 29,
-    "management": 55,
+    "education": 30,
+    "management": 56,
     "ai": 35,
     "notes": 21,
     "captains-log": 2
@@ -118,6 +118,50 @@
   },
   "articles": [
     {
+      "slug": "why-i-expect-students-to-score-90",
+      "title": "為什麼我期待學生考90分？",
+      "summary": "從七次書卷獎與一次不及格的求學經歷，反思考試成績、試題鑑別度與教育目的，探索學習成就感如何啟動追求知識的良善循環。",
+      "date": "2026-12-25",
+      "domains": [
+        "education",
+        "management"
+      ],
+      "primaryDomain": "education",
+      "crossDomains": [
+        "management"
+      ],
+      "tag": "Education × Management & Leadership",
+      "cardMeta": "2026.12.25 · Education × Management & Leadership",
+      "keywords": [
+        "第129篇",
+        "教育評量",
+        "管理學",
+        "學習動機",
+        "挫折教育",
+        "自我效能",
+        "教學方法",
+        "終身學習",
+        "試題鑑別度"
+      ],
+      "articlePath": "/articles/why-i-expect-students-to-score-90.html",
+      "order": -129,
+      "canonical": "https://allenmindlab.com/articles/why-i-expect-students-to-score-90",
+      "hero": "/images/articles/aml-129-expecting-90.webp",
+      "ogImage": "/images/articles/aml-129-expecting-90.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當人類走向數位文明，AI 卻走向人類文明",
+          "href": "/articles/ai-human-civilization.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "ai-human-civilization",
       "title": "當人類走向數位文明，AI 卻走向人類文明",
       "summary": "從 AI 婚禮與人類少子化的反差出發，探索人機親密關係、數位人格、主觀意識、自主性與文明融合，重新思考生命、存在及文明永續的本質。",
@@ -157,6 +201,11 @@
           "kind": "previous",
           "label": "上一篇 ← 日日皆花開，季季皆花季",
           "href": "/articles/captains-log-002.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 為什麼我期待學生考90分？ →",
+          "href": "/articles/why-i-expect-students-to-score-90.html"
         }
       ],
       "readingPaths": [],

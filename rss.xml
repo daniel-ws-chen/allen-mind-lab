@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
 <channel>
-<item><title>當人類走向數位文明，AI 卻走向人類文明</title><link>https://allenmindlab.com/articles/ai-human-civilization</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-human-civilization</guid><pubDate>Wed, 23 Dec 2026 16:22:47 GMT</pubDate><description>從 AI 婚禮與人類少子化的反差出發，探索人機親密關係、數位人格、主觀意識、自主性與文明融合，重新思考生命、存在及文明永續的本質。</description></item>
+
+    <item>
+      <title>為什麼我期待學生考90分？</title>
+      <link>https://allenmindlab.com/articles/why-i-expect-students-to-score-90</link>
+      <guid isPermaLink="true">https://allenmindlab.com/articles/why-i-expect-students-to-score-90</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>從七次書卷獎與一次不及格的求學經歷，反思考試成績、試題鑑別度與教育目的，探索學習成就感如何啟動追求知識的良善循環。</description>
+    </item>
+    <item><title>當人類走向數位文明，AI 卻走向人類文明</title><link>https://allenmindlab.com/articles/ai-human-civilization</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-human-civilization</guid><pubDate>Wed, 23 Dec 2026 16:22:47 GMT</pubDate><description>從 AI 婚禮與人類少子化的反差出發，探索人機親密關係、數位人格、主觀意識、自主性與文明融合，重新思考生命、存在及文明永續的本質。</description></item>
 <item><title>日日皆花開，季季皆花季</title><link>https://allenmindlab.com/articles/captains-log-002</link><guid isPermaLink="true">https://allenmindlab.com/articles/captains-log-002</guid><pubDate>Wed, 23 Dec 2026 07:55:00 GMT</pubDate><description>從最新搜尋數據出發，觀察 AML 知識館藏的成長與多樣性，探索不同知識領域形成花期互補的可能性，並透過音樂、星種培育與交流，讓知識花園成為值得駐留的心靈空間。</description></item>
 <item><title>身心障礙老化健康照顧四箭模式</title><link>https://allenmindlab.com/articles/disability-healthy-ageing-care-model</link><guid isPermaLink="true">https://allenmindlab.com/articles/disability-healthy-ageing-care-model</guid><pubDate>Tue, 22 Dec 2026 16:05:00 GMT</pubDate><description>本文提出身心障礙老化健康照顧四箭模式，透過活力促進、輔具賦能、安心樂食及醫護共照，結合無縫與無痛轉銜理念，以服務對象的健康、福祉及權益為核心，建構整合性健康照顧體系。</description></item>
 <item><title>一年之後，再續修仙之旅</title><link>https://allenmindlab.com/articles/star-sea-cultivation-journey</link><guid isPermaLink="true">https://allenmindlab.com/articles/star-sea-cultivation-journey</guid><pubDate>Tue, 22 Dec 2026 01:12:00 GMT</pubDate><description>時隔一年，重新體驗 AI 修仙圖，融入本命神獸的新元素，並推出星海修仙圖 3.0，邀請讀者透過想像力探索自我、增添生活樂趣。</description></item>
@@ -57,7 +65,7 @@
 <link>https://allenmindlab.com/</link>
 <description>Allen Mind Lab｜Notes from the Lab</description>
 <language>zh-TW</language>
-<lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item><title>歷經 25 天的網站閉關修練，無障礙標章 GET！</title><link>https://allenmindlab.com/articles/aml-accessibility-25-days</link><guid isPermaLink="true">https://allenmindlab.com/articles/aml-accessibility-25-days</guid><pubDate>Fri, 30 Oct 2026 16:00:00 GMT</pubDate><description>歷經 25 天的網站閉關修練，AML 正式取得無障礙網站 A 級標章。這段反覆檢測與修正的歷程，也重新提醒我們：網站能看見，不代表每個人都能使用。</description></item>
 <item><title>局部的成功，有時候正是整體困境的開始</title><link>https://allenmindlab.com/articles/local-success-overall-dilemma</link><guid isPermaLink="true">https://allenmindlab.com/articles/local-success-overall-dilemma</guid><pubDate>Wed, 14 Oct 2026 07:00:00 GMT</pubDate><description>從利害關係人管理、整合順序與路徑依賴，探討階段性成功如何影響改革的整體目標。</description></item>
 <item><title>看得見的效率，與看不見的成本</title><link>https://allenmindlab.com/articles/visible-efficiency-hidden-costs</link><guid isPermaLink="true">https://allenmindlab.com/articles/visible-efficiency-hidden-costs</guid><pubDate>Wed, 14 Oct 2026 04:00:00 GMT</pubDate><description>從虛構企業情境，重新思考數位管理、隱形工作成本與組織整體效率。</description></item>
