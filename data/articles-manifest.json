@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-24T17:04:14.570Z",
+  "generatedAt": "2026-12-26T17:45:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 129,
+    "total": 130,
     "ot": 41,
     "mind": 20,
     "pbs": 30,
-    "education": 30,
+    "education": 31,
     "management": 56,
-    "ai": 35,
+    "ai": 36,
     "notes": 21,
     "captains-log": 2
   },
@@ -117,6 +117,52 @@
     }
   },
   "articles": [
+    {
+      "slug": "ai-collaborative-teaching-model",
+      "title": "AI 協作教學創新模式",
+      "summary": "從教學實踐萃取 AI 協作教學六大模組與個人、團隊雙循環學習模式，結合自主學習、數位鷹架、多元會診及成果驗證，探索可跨領域運用的教學設計。",
+      "date": "2026-12-27",
+      "domains": [
+        "education",
+        "ai"
+      ],
+      "primaryDomain": "education",
+      "crossDomains": [
+        "ai"
+      ],
+      "tag": "Education × AI × Practice",
+      "cardMeta": "2026.12.27 · Education × AI × Practice",
+      "keywords": [
+        "第130篇",
+        "AI協作",
+        "創新教學",
+        "自主學習",
+        "個人思辨",
+        "團隊共創",
+        "數位鷹架",
+        "公民咖啡館",
+        "雙循環學習",
+        "學習證據",
+        "教學設計"
+      ],
+      "articlePath": "/articles/ai-collaborative-teaching-model.html",
+      "order": -130,
+      "canonical": "https://allenmindlab.com/articles/ai-collaborative-teaching-model",
+      "hero": "/images/articles/aml-130-ai-collaborative-teaching.webp",
+      "ogImage": "/images/articles/aml-130-ai-collaborative-teaching.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 為什麼我期待學生考90分？",
+          "href": "/articles/why-i-expect-students-to-score-90.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
     {
       "slug": "why-i-expect-students-to-score-90",
       "title": "為什麼我期待學生考90分？",
