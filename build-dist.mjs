@@ -371,6 +371,111 @@ function addExchangeEntry(html) {
     .replace(/<footer\b[^>]*\bclass=["'][^"']*\baml-global-footer\b[^"']*["'][^>]*>[\s\S]*?<\/footer>/gi,block=>block.replace(/<div\b[^>]*class=["'][^"']*\baml-footer-group\b[^"']*["'][^>]*>\s*<h[34]>資源與聯繫<\/h[34]>[\s\S]*?<\/div>/gi,extend));
 }
 
+
+// Align the deployed HTML fallback with the existing aml-site.js navigation.
+// Only the public main-site menus are touched; article content, mini-tools,
+// sub-sites, secret garden and private routes retain their own templates.
+function normalizeMainSiteMenu(html, relativePath) {
+  const publicPages = new Set([
+    'index.html','about.html','research.html','publications.html','recognition.html',
+    'articles.html','ot.html','mind.html','pbs.html','education.html','management.html',
+    'ai.html','notes.html','captains-log.html','library.html','latest.html','reading-paths.html',
+    'management-learning.html','pbs-learning.html','disability-learning.html','helper-learning.html',
+    'ot-beyond-clinic-learning.html','ai-practice-learning.html','statistics-evidence-learning.html',
+    'adhd-self-understanding-learning.html','self-study.html','management-self-study.html',
+    'pbs-self-study.html','disability-self-study.html','tools.html','resources.html','exchange.html',
+    'speaking.html','contribute.html','wish.html','publishing-partnerships.html','contact.html',
+    'my-aml.html','search.html','site-map.html'
+  ]);
+  if (!publicPages.has(relativePath) && !/^articles\/[^/]+\.html$/.test(relativePath)) return html;
+
+  const c = 'aml-collection-entry aml-collection-entry--';
+  const s = 'aml-study-subnav aml-study-subnav--';
+  const groups = [
+    ['關於 AML',[
+      ['/about.html','認識 AML'],['/research.html','研究'],
+      ['/publications.html','出版與成果'],['/recognition.html','專業肯定']]],
+    ['主題館藏',[
+      ['/articles.html','探索主題館藏',c+'overview'],
+      ['/ot.html','職能治療與人類職能',c+'core '+c+'core-start'],
+      ['/mind.html','身心與福祉',c+'core'],
+      ['/pbs.html','PBS 正向行為支持',c+'core'],
+      ['/education.html','教育與學習',c+'core'],
+      ['/management.html','管理與領導',c+'core'],
+      ['/ai.html','AI × 實務',c+'core'],
+      ['/notes.html','AML 小品集',c+'notes'],
+      ['/captains-log.html','AML 航行日誌',c+'log'],
+      ['/library.html','搜尋全部文章',c+'library']]],
+    ['閱讀路徑',[
+      ['/reading-paths.html','閱讀路徑總覽'],['/pbs-learning.html','PBS 實務學習'],
+      ['/disability-learning.html','認識身心障礙'],['/management-learning.html','管理實務學習'],
+      ['/ot-beyond-clinic-learning.html','跨越治療室'],['/ai-practice-learning.html','AI × 專業實踐'],
+      ['/statistics-evidence-learning.html','統計與證據思維'],
+      ['/adhd-self-understanding-learning.html','ADHD × 自我理解'],['/helper-learning.html','助人者永續實踐']]],
+    ['進階自學室',[
+      ['/self-study.html','進階自學室總覽',s+'home'],
+      ['/management-self-study.html','管理學自學',s+'management'],
+      ['/pbs-self-study.html','PBS 自學',s+'pbs'],
+      ['/disability-self-study.html','認識身心障礙自學',s+'disability']]],
+    ['互動實驗室',[
+      ['/tools.html','互動實驗室總覽','aml-lab-subnav'],
+      ['/tools.html#explore','互動探索艙','aml-lab-subnav aml-lab-subnav--explore'],
+      ['/tools.html#challenge','情境挑戰艙','aml-lab-subnav'],
+      ['/tools.html#support','智能支援艙','aml-lab-subnav aml-lab-subnav--support'],
+      ['/tools.html#research','統計實驗艙','aml-lab-subnav']]],
+    ['資源與聯繫',[
+      ['/resources.html','精選資源'],['/exchange.html','交流互動館'],
+      ['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],
+      ['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流'],
+      ['/contact.html','聯繫 AML']]]
+  ];
+  const key = href => href.replace(/\.html(?=#|$)/,'');
+  const anchorPattern = /<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi;
+  const setAttribute = (tag,name,value) => {
+    const pattern = new RegExp('\\b'+name+'=(["\\\'])([^"\\\']*)\\1','i');
+    return pattern.test(tag) ? tag.replace(pattern,name+'="'+value+'"') : tag.replace(/>$/,' '+name+'="'+value+'">');
+  };
+  const order = (block, entries) => {
+    const known = new Set(entries.map(e=>key(e[0])));
+    const anchors = [...block.matchAll(anchorPattern)];
+    if (!anchors.some(m=>known.has(key(m[1])))) return block;
+    const existing = new Map();
+    for (const m of anchors) if (known.has(key(m[1])) && !existing.has(key(m[1]))) existing.set(key(m[1]),m[0]);
+    const ordered = entries.map(([href,label,cls]) => {
+      let tag = existing.get(key(href))?.match(/^<a\b[^>]*>/i)?.[0] || '<a>';
+      tag = setAttribute(tag,'href',href);
+      if (cls) tag = setAttribute(tag,'class',cls);
+      return tag+label+'</a>';
+    }).join('');
+    let inserted = false;
+    return block.replace(anchorPattern,(a,href)=>{
+      if(!known.has(key(href))) return a;
+      if(inserted) return '';
+      inserted = true;
+      return ordered;
+    });
+  };
+  return html.replace(/<nav\b[^>]*\bclass=["'][^"']*\baml-global-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/gi, nav => {
+    for (const [label, entries] of groups) {
+      const desktop = new RegExp('<details\\b[^>]*>\\s*<summary(?:\\s[^>]*)?>\\s*'+label+'\\s*</summary>[\\s\\S]*?</details>','gi');
+      const mobile = new RegExp('<span\\b[^>]*class=["\\\'][^"\\\']*\\baml-mobile-label\\b[^"\\\']*["\\\'][^>]*>\\s*'+label+'\\s*</span>[\\s\\S]*?(?=<span\\b[^>]*class=["\\\'][^"\\\']*\\baml-mobile-label\\b|</div>\\s*</nav>)','gi');
+      nav = nav.replace(desktop,block => {
+        let output=order(block,entries);
+        if(label==='主題館藏') output=output.replace(/^<details\b[^>]*>/i,t=>setAttribute(t,'data-aml-collection-nav','true'));
+        if(label==='進階自學室') output=output.replace(/^<details\b[^>]*>/i,t=>setAttribute(t,'data-aml-study-nav','true'));
+        return output;
+      }).replace(mobile,block=>order(block,entries));
+    }
+    // Some legacy article templates contain a direct study link as well as the
+    // dropdown created by normalizePublicNavigation. Keep only the dropdown.
+    if (/<summary>進階自學室<\/summary>/.test(nav)) {
+      nav = nav.replace(/<a\b[^>]*class=["'][^"']*\baml-nav-direct\b[^"']*["'][^>]*>進階自學室<\/a>/gi, a =>
+        /\bhref=["']\/self-study(?:\.html)?["']/i.test(a) ? '' : a);
+    }
+    return nav;
+  });
+}
+
 function patchHtmlFiles(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -381,7 +486,7 @@ function patchHtmlFiles(dir) {
     if (!/\.html?$/i.test(name)) continue;
     const before = readFileSync(p, "utf8");
     const after = transformCompactFooter(transform(normalizePublicNavigation(addReadingRouteEntries(addContributionEntry(ensureSkipLink(before)))), name, gardenFooterStyle), p.slice(dist.length+1).split('\\').join('/'));
-    const linked = addLogEntry(addExchangeEntry(after));
+    const linked = normalizeMainSiteMenu(addLogEntry(addExchangeEntry(after)), p.slice(dist.length+1).split('\\').join('/'));
     if (linked !== before) writeFileSync(p, linked, "utf8");
   }
 }
