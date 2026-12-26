@@ -202,6 +202,11 @@
           "kind": "previous",
           "label": "上一篇 ← 當人類走向數位文明，AI 卻走向人類文明",
           "href": "/articles/ai-human-civilization.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 AI 協作教學創新模式 →",
+          "href": "/articles/ai-collaborative-teaching-model.html"
         }
       ],
       "readingPaths": [],
