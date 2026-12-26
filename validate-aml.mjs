@@ -23,6 +23,42 @@ function localPathFromHref(href){
 function expectedCanonical(slug){ return `https://allenmindlab.com/articles/${slug}`; }
 function has(html, re){ return re.test(html); }
 
+
+function checkHomepageLatest(articles) {
+  const path = join(root, 'index.html');
+  if (!existsSync(path)) { addError('Homepage index.html missing.'); return; }
+  const html = text(path);
+  const normalize = value => String(value || '').replace(/<[^>]*>/g,'')
+    .replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39);/g, m => ({
+      '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&nbsp;':' ','&#39;':"'"
+    })[m]).replace(/\s+/g,' ').trim();
+  const byPath = new Map(articles.map(a=>[a.articlePath,a]));
+  const latestSection = html.match(/<section\b[^>]*class=["'][^"']*\baml-latest-home\b[^"']*["'][^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
+  const cards = [...latestSection.matchAll(/<a\b[^>]*class=["'][^"']*\baml-latest-card\b[^"']*["'][^>]*>[\s\S]*?<\/a>/gi)];
+  if (!cards.length) { addWarn('Homepage latest article fallback cards not detected.'); return; }
+  const seen = new Set();
+  const before = errors.length;
+  for (const [card] of cards) {
+    const href = card.match(/\bhref=["']([^"']+)["']/i)?.[1]?.split(/[?#]/)[0];
+    const label = normalize(card.match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i)?.[1]);
+    const article = byPath.get(href);
+    if (!article) { addError('Homepage latest card links outside the article manifest: '+(href||'(missing href)')); continue; }
+    if (seen.has(href)) addError('Duplicate homepage latest card: '+href);
+    seen.add(href);
+    if (label !== normalize(article.title)) addError('Homepage latest card title/URL mismatch: '+href+' (card: '+label+'; manifest: '+article.title+').');
+    const file = localPathFromHref(href);
+    if (file && existsSync(file)) {
+      const heading=normalize(text(file).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
+      if (heading && heading!==normalize(article.title)) addWarn('Homepage latest destination H1 differs from manifest: '+href+' (H1: '+heading+'). Verify that this is intentional.');
+    }
+  }
+  const newest=[...articles].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(Number(a.order)||0)-(Number(b.order)||0)).slice(0,cards.length);
+  if (newest.some(a=>!seen.has(a.articlePath))) addWarn('Homepage latest static fallback is not the newest set of articles; refresh it before deployment.');
+  const badge=html.match(/<span\b[^>]*id=["']aml-home-article-count["'][^>]*>([\s\S]*?)<\/span>/i)?.[1];
+  if (badge && Number(normalize(badge).match(/\d+/)?.[0])!==articles.length) addWarn('Homepage static article count differs from the manifest; refresh it before deployment.');
+  if (errors.length===before) addOk('Homepage latest article card links and titles match the manifest ('+cards.length+' cards).');
+}
+
 if (!existsSync(manifestPath)) {
   addError('Missing /data/articles-manifest.json');
 } else {
@@ -37,6 +73,8 @@ if (!existsSync(manifestPath)) {
     else addOk(`Manifest total matches: ${articles.length} articles.`);
 
     const slugs = new Set();
+    const paths = new Set();
+    const canonicals = new Set();
     for (const a of articles) {
       const id = a.slug || '(missing slug)';
       for (const key of ['slug','title','summary','date','domains','primaryDomain','articlePath','canonical','hero','ogImage','navigation']) {
@@ -44,6 +82,10 @@ if (!existsSync(manifestPath)) {
       }
       if (slugs.has(a.slug)) addError(`${id}: duplicate slug.`);
       slugs.add(a.slug);
+      if (paths.has(a.articlePath)) addError(`${id}: duplicate articlePath: ${a.articlePath}.`);
+      paths.add(a.articlePath);
+      if (canonicals.has(a.canonical)) addError(`${id}: duplicate canonical: ${a.canonical}.`);
+      canonicals.add(a.canonical);
       if (!Array.isArray(a.domains) || !a.domains.includes(a.primaryDomain)) addError(`${id}: primaryDomain '${a.primaryDomain}' is not present in domains.`);
       if (a.canonical !== expectedCanonical(a.slug)) addWarn(`${id}: canonical differs from preferred ${expectedCanonical(a.slug)}.`);
       const articleFile = join(root, (a.articlePath || '').replace(/^\//,''));
@@ -95,6 +137,8 @@ if (!existsSync(manifestPath)) {
       const dupes = items.filter((x,i)=>items.indexOf(x)!==i);
       if (dupes.length) addError(`Series '${seriesId}' contains duplicate item(s): ${[...new Set(dupes)].join(', ')}`);
     }
+
+    checkHomepageLatest(articles);
 
     // Search index should contain every published article and point only to valid local pages.
     const searchIndexPath = join(root,'search-index.js');
