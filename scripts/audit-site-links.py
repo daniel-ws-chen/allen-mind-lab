@@ -2,6 +2,7 @@
 """Read-only inventory of tracked AML pages, local links and external URLs."""
 import collections
 import json
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -32,6 +33,25 @@ def main():
         parser = Page()
         parser.feed((ROOT/p).read_text(encoding="utf-8",errors="replace"))
         parsed[p] = parser
+
+    # The interactive lab uses hash routing rather than element IDs for legacy
+    # entry points. Recognize only aliases declared in its real router whose
+    # destinations exist; retain them in a separate auditable list.
+    lab_routes = {}
+    if "tools.html" in parsed:
+        lab_source = (ROOT/"tools.html").read_text(encoding="utf-8",errors="replace")
+        alias_match = re.search(r'\baliases\s*=\s*(\{[^{}]*\})', lab_source)
+        if alias_match:
+            try:
+                aliases = json.loads(alias_match.group(1))
+                if isinstance(aliases, dict):
+                    lab_routes = {k:v for k,v in aliases.items()
+                                  if isinstance(v,str) and v in parsed["tools.html"].ids}
+            except (ValueError, TypeError):
+                pass  # An unknown router format remains a normal review candidate.
+        if re.search(r'\braw\s*===\s*["\x27]home["\x27]', lab_source) and "lab2-home" in parsed["tools.html"].ids:
+            lab_routes["home"] = "lab2-home"
+
     def resolve(path):
         p = unquote(path).lstrip("/")
         if ".." in p.split("/"): return None
@@ -40,7 +60,7 @@ def main():
         if p.endswith(".html"): candidates.append(p[:-5]+"/index.html")
         return next((x for x in candidates if x in files),None)
     external = collections.defaultdict(set)
-    missing, fragments, malformed = [], [], []
+    missing, fragments, malformed, dynamic_fragments = [], [], [], []
     graph = collections.defaultdict(set)
     incoming = collections.defaultdict(set)
     total = 0
@@ -60,7 +80,11 @@ def main():
                 graph[p].add(target)
                 if p!=target: incoming[target].add(p)
                 if u.fragment and not u.fragment.startswith(":~:text=") and unquote(u.fragment) not in parsed[target].ids:
-                    fragments.append([p,line,href])
+                    alias = lab_routes.get(unquote(u.fragment)) if target == "tools.html" else None
+                    if alias:
+                        dynamic_fragments.append([p,line,href,"tools.html#"+alias])
+                    else:
+                        fragments.append([p,line,href])
     manifest = json.loads((ROOT/"data/articles-manifest.json").read_text(encoding="utf-8"))
     articles = {a["articlePath"].lstrip("/") for a in manifest["articles"]}
     sitemap = ET.parse(ROOT/"sitemap.xml")
@@ -79,6 +103,7 @@ def main():
     report = {
         "html_pages":len(pages),"anchor_links":total,
         "missing_local_targets":missing,"fragment_candidates":fragments,"malformed_urls":malformed,
+        "resolved_dynamic_fragments":dynamic_fragments,
         "unreachable_static_or_modeled":orphans,
         "sitemap_pages_unreachable":sorted(set(orphans)&sitemap_pages),
         "published_articles_unreachable":sorted(articles-seen),

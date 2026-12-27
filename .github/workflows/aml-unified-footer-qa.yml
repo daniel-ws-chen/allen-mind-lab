@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'aml-site.js'
+      - 'build-dist.mjs'
       - 'aml-site.css'
       - 'data/articles-manifest.json'
       - 'scripts/test-unified-article-footer.cjs'
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'aml-site.js'
+      - 'build-dist.mjs'
       - 'aml-site.css'
       - 'data/articles-manifest.json'
       - 'scripts/test-unified-article-footer.cjs'
@@ -31,9 +33,11 @@ jobs:
         run: |
           npm install --no-save playwright@1.57.0
           npx playwright install --with-deps chromium
-      - name: Serve repository
+      - name: Build public website
+        run: node build-dist.mjs
+      - name: Serve built public website
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/aml-footer-http.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist >/tmp/aml-footer-http.log 2>&1 &
           for i in {1..10}; do
             curl -fsS http://127.0.0.1:8765/data/articles-manifest.json >/dev/null && break
             sleep 1

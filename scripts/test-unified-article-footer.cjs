@@ -15,6 +15,18 @@ const noExt = value => new URL(value, base).pathname.replace(/\.html$/, "");
   try {
     for (let i = 0; i < articles.length; i++) {
       const article = articles[i];
+      // The build must provide the correct rank even before client JS runs.
+      const staticResponse = await fetch(base + article.articlePath);
+      assert.equal(staticResponse.status, 200, "built article available");
+      const staticHtml = await staticResponse.text();
+      const staticRoute = [...staticHtml.matchAll(/<div\b[^>]*\bclass=["'][^"']*\baml-article-footer-nav__route\b[^"']*["'][^>]*>([^<]*)<\/div>/gi)];
+      const primaryGroup = articles.filter(a=>a.domains.includes(article.primaryDomain))
+        .sort((a,b)=>b.date.localeCompare(a.date)||Number(a.order||0)-Number(b.order||0));
+      const expectedRank = primaryGroup.length-primaryGroup.indexOf(article);
+      assert.equal(staticRoute.length,1,article.slug+": one static rank");
+      assert.ok(staticRoute[0][1].includes(expectedRank+" / "+primaryGroup.length),
+        article.slug+": current static primary-hall rank");
+
       const widths = i % 8 === 0 ? [1280, 390] : [1280];
       for (const width of widths) {
         const page = await browser.newPage({ viewport: {width, height: 820}, reducedMotion: "reduce" });

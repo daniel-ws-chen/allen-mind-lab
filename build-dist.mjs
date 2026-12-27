@@ -491,7 +491,52 @@ function patchHtmlFiles(dir) {
   }
 }
 
+
+// Correct static reading-position metadata from the same manifest used by the
+// browser. Only the public article footer's numeric rank is changed in dist;
+// never rewrite source articles, article bodies, or navigation destinations.
+function normalizeArticleFooterRanks(manifest, read, write) {
+  const articles = manifest.articles;
+  if (!Array.isArray(articles) || articles.length !== manifest.counts?.total) {
+    throw new Error('Invalid article manifest: footer rank synchronization aborted');
+  }
+  const halls = manifest.halls || {};
+  const positions = new Map();
+  for (const key of Object.keys(halls)) {
+    const members = articles.filter(a => a.domains.includes(key))
+      .sort((a,b) => b.date.localeCompare(a.date) || (Number(a.order)||0)-(Number(b.order)||0));
+    if (members.length !== manifest.counts[key]) throw new Error('Inconsistent hall count: ' + key);
+    members.forEach((a,i) => {
+      if (a.primaryDomain === key) positions.set(a.articlePath, [members.length-i, members.length]);
+    });
+  }
+  if (positions.size !== articles.length) throw new Error('Missing or duplicate article footer rank');
+  let changed = 0;
+  for (const [articlePath, [rank, total]] of positions) {
+    if (!/^\/articles\/[a-z0-9-]+\.html$/.test(articlePath)) throw new Error('Unexpected article path: '+articlePath);
+    const html = read(articlePath.slice(1));
+    const footer = /<section\b[^>]*\bclass=["'][^"']*\baml-article-footer-nav\b[^"']*["'][^>]*>[\s\S]*?<\/section>/gi;
+    const matches = [...html.matchAll(footer)];
+    if (matches.length !== 1) throw new Error('Expected one article footer: '+articlePath);
+    const route = /(<div\b[^>]*\bclass=["'][^"']*\baml-article-footer-nav__route\b[^"']*["'][^>]*>[^<]*?第\s*)\d+\s*\/\s*\d+(\s*篇\s*<\/div>)/gi;
+    const original = matches[0][0];
+    if ([...original.matchAll(route)].length !== 1) throw new Error('Expected one numeric footer rank: '+articlePath);
+    const updated = original.replace(route,(_,prefix,suffix)=>prefix+rank+' / '+total+suffix);
+    if (updated !== original) {
+      write(articlePath.slice(1), html.replace(original, () => updated));
+      changed++;
+    }
+  }
+  return {checked: articles.length, changed};
+}
+
 patchHtmlFiles(dist);
+const footerRankResult = normalizeArticleFooterRanks(
+  JSON.parse(readFileSync(join(dist, "data", "articles-manifest.json"), "utf8")),
+  path => readFileSync(join(dist, path), "utf8"),
+  (path, html) => writeFileSync(join(dist, path), html, "utf8")
+);
+console.log(`AML article footer ranks: ${footerRankResult.checked} checked, ${footerRankResult.changed} synchronized`);
 
 function countFiles(dir) {
   let count = 0;
