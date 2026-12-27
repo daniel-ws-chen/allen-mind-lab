@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-26T17:45:00.000Z",
+  "generatedAt": "2026-12-27T03:14:33.437Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 130,
+    "total": 131,
     "ot": 41,
     "mind": 20,
     "pbs": 30,
     "education": 31,
     "management": 56,
-    "ai": 36,
+    "ai": 37,
     "notes": 21,
     "captains-log": 2
   },
@@ -118,6 +118,53 @@
   },
   "articles": [
     {
+      "slug": "ai-cognitive-debt",
+      "title": "認知負債：當我們向AI借來智慧，誰來償還思考的代價？",
+      "summary": "從認知卸載與認知負債研究出發，提出 AML 認知資產管理模型，探討如何透過人機協作累積認知複利、善用效率紅利，建立兼顧能力成長與生活福祉的認知永續觀。",
+      "date": "2026-12-27",
+      "domains": [
+        "ai"
+      ],
+      "primaryDomain": "ai",
+      "crossDomains": [],
+      "tag": "AI × Practice",
+      "cardMeta": "2026.12.27 · AI × Practice",
+      "keywords": [
+        "第131篇",
+        "認知負債",
+        "認知卸載",
+        "認知槓桿",
+        "認知增值",
+        "認知複利",
+        "認知資產管理",
+        "效率紅利",
+        "認知永續",
+        "生成式AI",
+        "人機協作",
+        "批判性思考",
+        "教育",
+        "管理"
+      ],
+      "articlePath": "/articles/ai-cognitive-debt.html",
+      "order": -131,
+      "canonical": "https://allenmindlab.com/articles/ai-cognitive-debt",
+      "hero": "/images/articles/aml-131-ai-cognitive-debt.webp",
+      "ogImage": "/images/articles/aml-131-ai-cognitive-debt.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← AI 協作教學創新模式",
+          "href": "/articles/ai-collaborative-teaching-model.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "ai-collaborative-teaching-model",
       "title": "AI 協作教學創新模式",
       "summary": "從教學實踐萃取 AI 協作教學六大模組與個人、團隊雙循環學習模式，結合自主學習、數位鷹架、多元會診及成果驗證，探索可跨領域運用的教學設計。",
@@ -158,6 +205,11 @@
           "kind": "previous",
           "label": "上一篇 ← 為什麼我期待學生考90分？",
           "href": "/articles/why-i-expect-students-to-score-90.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 認知負債：當我們向AI借來智慧，誰來償還思考的代價？ →",
+          "href": "/articles/ai-cognitive-debt.html"
         }
       ],
       "readingPaths": [],
