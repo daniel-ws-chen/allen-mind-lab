@@ -43,6 +43,34 @@ async function check(context) {
   await shortcut.press('Enter');
   await page.waitForURL('**/pbs-learning*');
   await page.goBack();
+  const articleShortcut = page.locator('[data-return-article]');
+  assert.ok(await articleShortcut.isHidden());
+  assert.ok(await page.locator('#recent-articles').isVisible());
+  const positions = ['amlPbsSelfStudyV1','amlMyAmlV1','amlReadingV1:/articles/ai-collaborative-teaching-model','amlArticleSavedV1:ai-collaborative-teaching-model'];
+  await other.evaluate(() => {
+    localStorage.setItem('amlReadingV1:/articles/ai-collaborative-teaching-model', JSON.stringify({index:2}));
+    localStorage.setItem('amlArticleSavedV1:ai-collaborative-teaching-model', String(Date.now()));
+    localStorage.setItem('amlRecentArticlesV1', JSON.stringify([
+      {path:'https://example.com',title:'invalid destination'},
+      {path:'/articles/ai-collaborative-teaching-model',title:'AI 協作教學創新模式'},
+      {path:'/articles/disability-healthy-ageing-care-model',title:'身心障礙老化健康照顧四箭模式'}
+    ]));
+  });
+  await page.waitForSelector('[data-return-article][href="/articles/ai-collaborative-teaching-model.html"]');
+  assert.equal(await page.locator('[data-article-list] button').count(), 2);
+  assert.match(await articleShortcut.innerText(), /AI 協作教學創新模式/);
+  const before = await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), positions);
+  await page.getByRole('navigation',{name:'個人學習快速入口'}).getByRole('link',{name:'最近閱讀',exact:true}).click();
+  await page.waitForURL('**/*#recent-articles');
+  assert.equal(await page.evaluate(()=>location.hash), '#recent-articles');
+  await page.locator('[data-article-list] button').first().press('Enter');
+  await page.waitForSelector('[data-return-article][href="/articles/disability-healthy-ageing-care-model.html"]');
+  await page.locator('[data-article-list] button').first().press('Enter');
+  assert.ok(await articleShortcut.isHidden());
+  assert.ok(await page.locator('#recent-articles').isVisible());
+  assert.match(await page.innerText('[data-article-status]'), /已清空/);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), positions), before);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('Unavailable'); }; });
   await page.click(save('ot'));
   assert.equal(await page.getAttribute(save('ot'), 'aria-pressed'), 'false');

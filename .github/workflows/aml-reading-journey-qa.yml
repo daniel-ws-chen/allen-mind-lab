@@ -7,6 +7,11 @@ on:
       - 'data/articles-manifest.json'
       - 'articles/**'
       - 'tools/**'
+      - 'my-aml.html'
+      - 'my-aml.js'
+      - 'article-keepsakes.js'
+      - '.github/tests/my-aml-lists.cjs'
+      - '.github/tests/keepsakes.cjs'
       - 'scripts/test-reading-journeys.cjs'
       - 'scripts/test-reading-a11y.cjs'
       - 'scripts/test-disability-journey.cjs'
@@ -19,6 +24,11 @@ on:
       - 'data/articles-manifest.json'
       - 'articles/**'
       - 'tools/**'
+      - 'my-aml.html'
+      - 'my-aml.js'
+      - 'article-keepsakes.js'
+      - '.github/tests/my-aml-lists.cjs'
+      - '.github/tests/keepsakes.cjs'
       - 'scripts/test-reading-journeys.cjs'
       - 'scripts/test-reading-a11y.cjs'
       - 'scripts/test-disability-journey.cjs'
@@ -52,3 +62,7 @@ jobs:
         run: node scripts/test-reading-a11y.cjs
       - name: Check nine disability quizzes and editorial related-reading layout
         run: node scripts/test-disability-journey.cjs
+      - name: Check My AML personal lists and article keepsakes
+        run: |
+          node .github/tests/my-aml-lists.cjs
+          node .github/tests/keepsakes.cjs
