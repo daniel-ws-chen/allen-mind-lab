@@ -23,6 +23,8 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
   const db=env.ANALYTICS_DB, endpoint=url.pathname.slice(PREFIX.length), day=taipeiDay();
   try {
     if(endpoint==='view' && request.method==='POST') {
+      // A PR preview may share the D1 binding; never count preview visits.
+      if(url.origin!=='https://allenmindlab.com') return json({ok:true,counted:false});
       if(request.headers.get('Origin')!==url.origin || request.headers.get('Sec-Fetch-Site')!=='same-origin' ||
         !request.headers.get('Content-Type')?.startsWith('application/json')) return json({ok:false},403);
       if(!env.ANALYTICS_LIMIT) return json({ok:false,status:'not-configured'},503);

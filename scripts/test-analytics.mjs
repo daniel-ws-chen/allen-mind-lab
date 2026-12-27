@@ -35,6 +35,7 @@ try{
   assert.equal((await (await handleAnalytics(post('/articles/a',{'User-Agent':'Googlebot'}),env)).json()).counted,false);
   assert.equal((await (await handleAnalytics(post('/articles/a',{'Sec-GPC':'1'}),env)).json()).counted,false);
   assert.equal((await handleAnalytics(post('/articles/a'),{...env,ANALYTICS_LIMIT:{limit:async()=>({success:false})}})).status,429);
+  assert.equal((await (await handleAnalytics(new Request('https://preview.example.workers.dev/api/garden-analytics/view',{method:'POST',body:JSON.stringify({path:'/articles/a'})}),env)).json()).counted,false);
   const count=await (await handleAnalytics(req('count?path=%2Farticles%2Fa'),env)).json();
   assert.equal(count.views,2);
   const summary=await (await handleAnalytics(req('summary?period=all'),env)).json();
