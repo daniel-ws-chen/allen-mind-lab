@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, mkdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { handleAnalytics,taipeiDay,periodStart } from '../worker/analytics.js';
+import { buildAnalytics } from './build-analytics.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('../worker/analytics-schema.sql',import.meta.url),'utf8'));
+const prep=(sql,args=[])=>({bind:(...v)=>prep(sql,v),first:async()=>db.prepare(sql).get(...args),all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>db.prepare(sql).run(...args)});
+const manifest={articles:[{articlePath:'/articles/a.html',title:'測試文章',domains:['ai','ot']}],halls:{ai:'AI',ot:'OT'}};
+const dir=mkdtempSync(join(tmpdir(),'aml-analytics-'));
+try{
+  mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
+  const html='<html><head></head><body>example</body></html>';
+  for(const p of ['index.html','articles/a.html','secret-garden/captains-chamber/index.html'])writeFileSync(join(dir,p),html);
+  writeFileSync(join(dir,'sitemap.xml'),'<loc>https://allenmindlab.com/</loc><loc>https://allenmindlab.com/secret-garden/captains-chamber/</loc>');
+  writeFileSync(join(dir,'data/articles-manifest.json'),JSON.stringify(manifest));
+  assert.deepEqual(buildAnalytics(dir),{pages:2,articles:1});
+  assert.match(readFileSync(join(dir,'articles/a.html'),'utf8'),/data-aml-analytics-path="\/articles\/a"/);
+  assert.equal(readFileSync(join(dir,'secret-garden/captains-chamber/index.html'),'utf8'),html);
+  const pages=JSON.parse(readFileSync(join(dir,'data/analytics-pages.json'),'utf8'));
+  const env={ANALYTICS_DB:{prepare:prep,batch:async q=>{db.exec('BEGIN');try{for(const x of q)await x.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}},
+    ANALYTICS_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('articles-manifest')?manifest:pages)}};
+  const req=(endpoint, init)=>new Request('https://allenmindlab.com/api/garden-analytics/'+endpoint,init);
+  const post=(path,headers={})=>req('view',{method:'POST',headers:{Origin:'https://allenmindlab.com','Sec-Fetch-Site':'same-origin','Content-Type':'application/json','User-Agent':'Mozilla/5.0','CF-Connecting-IP':'192.0.2.1',...headers},body:JSON.stringify({path})});
+  assert.equal(taipeiDay(new Date('2026-12-27T16:00:00Z')),'2026-12-28');
+  assert.equal(periodStart('week','2027-01-02'),'2026-12-27');
+  assert.equal((await handleAnalytics(req('summary'),{})).status,503);
+  assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
+  assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
+  assert.equal((await handleAnalytics(post('/'),env)).status,200);
+  assert.equal((await handleAnalytics(post('/secret-garden/captains-chamber/'),env)).status,404);
+  assert.equal((await handleAnalytics(post('/articles/a',{Origin:'https://example.com'}),env)).status,403);
+  assert.equal((await (await handleAnalytics(post('/articles/a',{'User-Agent':'Googlebot'}),env)).json()).counted,false);
+  assert.equal((await (await handleAnalytics(post('/articles/a',{'Sec-GPC':'1'}),env)).json()).counted,false);
+  assert.equal((await handleAnalytics(post('/articles/a'),{...env,ANALYTICS_LIMIT:{limit:async()=>({success:false})}})).status,429);
+  assert.equal((await (await handleAnalytics(new Request('https://preview.example.workers.dev/api/garden-analytics/view',{method:'POST',body:JSON.stringify({path:'/articles/a'})}),env)).json()).counted,false);
+  const count=await (await handleAnalytics(req('count?path=%2Farticles%2Fa'),env)).json();
+  assert.equal(count.views,2);
+  const summary=await (await handleAnalytics(req('summary?period=all'),env)).json();
+  assert.equal(summary.total,3);assert.equal(summary.articleViews,2);assert.equal(summary.todayTotal,3);
+  assert.equal(summary.halls[0].views,2);assert.equal(summary.halls[1].views,2);
+  assert.equal(summary.trend.at(-1).halls.ai,2);assert.equal(summary.rankings[0].title,'測試文章');
+  assert.equal((await handleAnalytics(req('summary?period=invalid'),env)).status,400);
+  assert.deepEqual(db.prepare('PRAGMA table_info(analytics_daily)').all().map(r=>r.name),['day','path','kind','views']);
+  console.log('PASS: public allowlist, private exclusion, date boundary, API aggregation, cross-hall totals, bot/GPC/origin/rate-limit filtering, no identity columns, missing binding fallback');
+}finally{rmSync(dir,{recursive:true,force:true});db.close();}
