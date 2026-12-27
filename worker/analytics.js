@@ -5,12 +5,12 @@ export function taipeiDay(date=new Date()) {
 }
 export function periodStart(period,day) {
   if(period==='today') return day;
-  if(period==='week') return new Date(Date.parse(day+'T00:00:00Z')-6*86400000).toISOString().slice(0,10);
+  if(period==='week'||period==='30days') return new Date(Date.parse(day+'T00:00:00Z')-(period==='week'?6:29)*86400000).toISOString().slice(0,10);
   if(period==='month') return day.slice(0,7)+'-01';
   if(period==='year') return day.slice(0,4)+'-01-01';
   return '0000-01-01';
 }
-const validPeriod = new Set(['today','week','month','year','all']);
+const validPeriod = new Set(['today','week','30days','month','year','all']);
 const bot = /bot|crawler|spider|headless|preview|slurp|curl|wget|python|facebookexternalhit/i;
 async function assetJson(env,url,path) {
   const res=await env.ASSETS.fetch(new Request(new URL(path,url.origin)));
@@ -68,7 +68,7 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       ]);
       const articles=new Map(manifest.articles.map(a=>[a.articlePath.replace(/\.html$/,''),a]));
       let total=0, articleViews=0;
-      const rankings=[], halls=Object.fromEntries(Object.entries(manifest.halls).map(([id,name])=>[id,{id,name,views:0}]));
+      const rankings=[], halls=Object.fromEntries(Object.entries(manifest.halls).map(([id,name])=>[id,{id,name,views:0,articleCount:manifest.articles.filter(a=>a.domains.includes(id)).length}]));
       for(const {path,kind,views} of counts.results) {
         total+=Number(views);
         if(kind!=='article') continue;

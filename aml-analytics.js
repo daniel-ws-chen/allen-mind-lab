@@ -44,79 +44,90 @@
   let dashboardRefresh;
   const root=document.querySelector('[data-aml-analytics-dashboard]');
   if(!root)return;
-  const period=root.querySelector('[data-period]');
-  const hall=root.querySelector('[data-hall]');
-  const state=root.querySelector('[data-state]');
-  const cards=root.querySelector('[data-cards]');
-  const chart=root.querySelector('[data-trend]');
-  const trendHall=root.querySelector('[data-trend-hall]');
-  const periodTotal=root.querySelector('[data-period-total]');
-  const halls=root.querySelector('[data-halls]');
-  const rank=root.querySelector('[data-rank]');
-  const button=root.querySelector('[data-optout]');
+  const q=selector=>root.querySelector(selector);
+  const period=q('[data-period]'), hall=q('[data-hall]'), state=q('[data-state]'), cards=q('[data-cards]');
+  const chart=q('[data-trend]'), periodTotal=q('[data-period-total]'), halls=q('[data-halls]'), rank=q('[data-rank]');
+  const button=q('[data-optout]'), metric=q('[data-hall-metric]'), share=q('[data-share]'), legend=q('[data-legend]');
   let current,serial=0;
+  const decimal=n=>Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2});
+  const chosenName=()=>hall.options[hall.selectedIndex]?.text||'全部館藏';
   function reflectOptout(){button.textContent=get('optout')==='1'?'允許此瀏覽器納入統計':'不將此瀏覽器納入統計';button.setAttribute('aria-pressed',String(get('optout')==='1'));}
   reflectOptout();
   button.addEventListener('click',()=>{const ok=set('optout',get('optout')==='1'?'0':'1');reflectOptout();if(!ok)state.textContent='瀏覽器不允許儲存統計偏好。';});
   function ranking(){
     if(!current)return;
+    q('[data-rank-context]').textContent=period.options[period.selectedIndex].text+' · '+chosenName();
     rank.replaceChildren();
     const matches=current.rankings.filter(a=>hall.value==='all'||a.domains.includes(hall.value)).slice(0,10);
-    if(!matches.length){rank.append(e('li','此期間尚無點閱紀錄'));return;}
+    if(!matches.length){rank.append(e('li','此期間尚無點閱紀錄','aml-analytics-empty'));return;}
     for(const item of matches){
       const li=e('li'), a=e('a',item.title);
-      // Server returns paths from the site's existing article manifest only.
       if(/^\/articles\/[a-z0-9-]+$/.test(item.path)) a.href=item.path;
       li.append(a,e('strong',fmt(item.views)+' 次'));rank.append(li);
     }
   }
-  hall.addEventListener('change',ranking);
+  function renderHalls(){
+    if(!current)return;
+    halls.replaceChildren();
+    const average=metric.value==='average';
+    const entries=current.halls.map(h=>({...h,value:average?(h.articleCount?h.views/h.articleCount:0):h.views})).sort((a,b)=>b.value-a.value);
+    const max=Math.max(1,...entries.map(h=>h.value));
+    for(const h of entries){
+      const row=e('div',undefined,'aml-analytics-bar-row'), label=e('span',h.name), value=e('strong',average?decimal(h.value)+' 次／篇':fmt(h.views)+' 次');
+      const track=e('div',undefined,'aml-analytics-bar-track'), fill=e('span');
+      track.setAttribute('aria-hidden','true');fill.style.width=(100*h.value/max)+'%';track.append(fill);
+      row.append(label,value,track,e('small',fmt(h.articleCount)+' 篇館藏'));halls.append(row);
+    }
+  }
+  const svg=(tag,attrs={})=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));return node};
+  function renderTrend(){
+    if(!current)return;
+    const chosen=hall.value, all=chosen==='all';
+    const trend=current.trend.map(d=>all?d:{bucket:d.bucket,total:d.halls?.[chosen]||0,articles:d.halls?.[chosen]||0});
+    const n=all?current.total:current.halls.find(h=>h.id===chosen)?.views||0;
+    q('[data-period-label]').textContent=all?'選定期間網站瀏覽':'選定館藏文章點閱';
+    periodTotal.textContent=fmt(n)+' 次';
+    share.textContent=current.total?decimal(100*current.articleViews/current.total)+'%':'—';
+    legend.replaceChildren();
+    if(all)legend.append(e('span','網站瀏覽','aml-analytics-legend-site'));
+    legend.append(e('span',all?'文章點閱':chosenName()+' · 文章點閱','aml-analytics-legend-article'));
+    chart.replaceChildren();
+    if(!trend.length){chart.append(e('p','此期間尚無點閱紀錄。','aml-analytics-empty'));return;}
+    const max=Math.max(1,...trend.map(d=>d.total)), step=Math.max(1,Math.ceil(max/4)), ceiling=step*4;
+    const w=720,h=225,left=55,right=18,top=12,bottom=32,plot=w-left-right;
+    const x=i=>left+(trend.length===1?plot/2:i*plot/(trend.length-1));
+    const y=v=>top+(h-top-bottom)*(1-v/ceiling);
+    const graphic=svg('svg',{viewBox:'0 0 '+w+' '+h,'aria-hidden':'true',class:'aml-analytics-linechart'});
+    for(let i=0;i<=4;i++){
+      const yy=y(i*step), line=svg('line',{x1:left,y1:yy,x2:w-right,y2:yy,class:'aml-analytics-gridline'});
+      const label=svg('text',{x:left-8,y:yy+4,'text-anchor':'end',class:'aml-analytics-axis-label'});label.textContent=fmt(i*step);graphic.append(line,label);
+    }
+    const labels=[...new Set([0,Math.floor((trend.length-1)/2),trend.length-1])];
+    for(const i of labels){const t=svg('text',{x:x(i),y:h-7,'text-anchor':trend.length===1?'middle':i===0?'start':i===trend.length-1?'end':'middle',class:'aml-analytics-axis-label'});t.textContent=trend[i].bucket;graphic.append(t);}
+    const series=all?[['total','site'],['articles','article']]:[['articles','article']];
+    for(const [key,cls] of series){
+      graphic.append(svg('polyline',{points:trend.map((d,i)=>x(i)+','+y(d[key])).join(' '),class:'aml-analytics-line-'+cls,fill:'none'}));
+      if(trend.length<=31)for(let i=0;i<trend.length;i++){const dot=svg('circle',{cx:x(i),cy:y(trend[i][key]),r:trend.length===1?6:3,class:'aml-analytics-dot-'+cls});const title=svg('title');title.textContent=trend[i].bucket+'：'+fmt(trend[i][key])+' 次';dot.append(title);graphic.append(dot);}
+    }
+    const details=e('details'), summary=e('summary','查看趨勢數據表'), table=e('table'), head=e('thead'), tr=e('tr');
+    for(const label of all?['日期／月份','網站瀏覽','文章點閱']:['日期／月份','文章點閱']){const th=e('th',label);th.scope='col';tr.append(th);}
+    head.append(tr);table.append(head);const body=e('tbody');
+    for(const d of trend){const row=e('tr');for(const v of all?[d.bucket,fmt(d.total),fmt(d.articles)]:[d.bucket,fmt(d.articles)])row.append(e('td',v));body.append(row);}
+    table.append(body);details.append(summary,table);chart.append(graphic,details);
+  }
   function render(data,all){
     current=data;
     const values={total:all.total,articleViews:all.articleViews,todayTotal:all.todayTotal,articleCount:all.articleCount};
     for(const [key,value] of Object.entries(values))cards.querySelector('[data-kpi="'+key+'"]').textContent=fmt(value);
     const selection=hall.value;
-    hall.replaceChildren(new Option('全部館藏','all'));
-    for(const h of data.halls) hall.add(new Option(h.name,h.id));
+    hall.replaceChildren(new Option('全站／全部館藏','all'));
+    for(const h of data.halls)hall.add(new Option(h.name,h.id));
     if([...hall.options].some(o=>o.value===selection))hall.value=selection;
-    halls.replaceChildren();
-    const max=Math.max(1,...data.halls.map(h=>h.views));
-    for(const h of [...data.halls].sort((a,b)=>b.views-a.views)){
-      const row=e('div',undefined,'aml-analytics-bar-row'), label=e('span',h.name), value=e('strong',fmt(h.views));
-      const meter=e('meter');meter.min=0;meter.max=max;meter.value=h.views;meter.setAttribute('aria-label',h.name+'點閱次數');
-      row.append(label,value,meter);halls.append(row);
-    }
-    const trendSelection=trendHall.value;
-    trendHall.replaceChildren(new Option('全站','all'));
-    for(const h of data.halls)trendHall.add(new Option(h.name,h.id));
-    if([...trendHall.options].some(o=>o.value===trendSelection))trendHall.value=trendSelection;
-    renderTrend();
-    ranking();
+    renderHalls();renderTrend();ranking();
     state.textContent=all.firstDay?'統計自 '+all.firstDay+' 起；資料截至 '+data.day+'（臺北時間）。':'統計已連線，尚無有效點閱。';
   }
-  function renderTrend(){
-    if(!current)return;
-    const chosen=trendHall.value;
-    const data={trend:current.trend.map(d=>chosen==='all'?d:{bucket:d.bucket,total:d.halls?.[chosen]||0,articles:d.halls?.[chosen]||0})};
-    const n=chosen==='all'?current.total:current.halls.find(h=>h.id===chosen)?.views||0;
-    periodTotal.textContent='選定期間合計：'+fmt(n)+' 次';
-    chart.replaceChildren();
-    if(!data.trend.length)chart.append(e('p','此期間尚無點閱紀錄。'));
-    else {
-      // Bar chart rendered from real values, with a text table accessible to assistive technology.
-      const max=Math.max(1,...data.trend.map(d=>d.total));
-      const bars=e('div',undefined,'aml-analytics-trend-bars');bars.setAttribute('aria-hidden','true');
-      for(const d of data.trend){const col=e('div',undefined,'aml-analytics-trend-col'), bar=e('span'), reads=e('i');
-        bar.style.height=(100*d.total/max)+'%';reads.style.height=(d.total?100*d.articles/d.total:0)+'%';bar.append(reads);col.append(bar);bars.append(col);}
-      const axis=e('div',undefined,'aml-analytics-axis');axis.append(e('span',data.trend[0].bucket),e('span',data.trend.at(-1).bucket));
-      const details=e('details'), summary=e('summary','查看趨勢數據表'), table=e('table'), head=e('thead'), tr=e('tr');
-      for(const label of ['日期／月份','網站瀏覽','文章點閱']){const th=e('th',label);th.scope='col';tr.append(th);}
-      head.append(tr);table.append(head);const body=e('tbody');
-      for(const d of data.trend){const row=e('tr');for(const v of [d.bucket,fmt(d.total),fmt(d.articles)])row.append(e('td',v));body.append(row);}
-      table.append(body);details.append(summary,table);chart.append(bars,axis,details);
-    }
-  }
-  trendHall.addEventListener('change',renderTrend);
+  hall.addEventListener('change',()=>{renderTrend();ranking()});
+  metric.addEventListener('change',renderHalls);
   async function refresh(){
     const token=++serial, selected=period.value;
     state.textContent='正在取得統計…';
@@ -129,7 +140,7 @@
       current=null;
       state.textContent='統計暫未啟用或無法取得；此處不顯示推估數字。';
       for(const el of cards.querySelectorAll('[data-kpi]'))el.textContent='—';
-      chart.replaceChildren();halls.replaceChildren();rank.replaceChildren();periodTotal.textContent='';
+      chart.replaceChildren();halls.replaceChildren();rank.replaceChildren();legend.replaceChildren();periodTotal.textContent='—';share.textContent='—';
     }
   }
   dashboardRefresh=refresh;period.addEventListener('change',refresh);refresh();

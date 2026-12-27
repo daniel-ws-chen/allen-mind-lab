@@ -26,6 +26,7 @@ try{
   const post=(path,headers={})=>req('view',{method:'POST',headers:{Origin:'https://allenmindlab.com','Sec-Fetch-Site':'same-origin','Content-Type':'application/json','User-Agent':'Mozilla/5.0','CF-Connecting-IP':'192.0.2.1',...headers},body:JSON.stringify({path})});
   assert.equal(taipeiDay(new Date('2026-12-27T16:00:00Z')),'2026-12-28');
   assert.equal(periodStart('week','2027-01-02'),'2026-12-27');
+  assert.equal(periodStart('30days','2027-01-02'),'2026-12-04');
   assert.equal((await handleAnalytics(req('summary'),{})).status,503);
   assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
   assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
@@ -40,8 +41,10 @@ try{
   assert.equal(count.views,2);
   const summary=await (await handleAnalytics(req('summary?period=all'),env)).json();
   assert.equal(summary.total,3);assert.equal(summary.articleViews,2);assert.equal(summary.todayTotal,3);
+  assert.equal(summary.halls[0].articleCount,1);
   assert.equal(summary.halls[0].views,2);assert.equal(summary.halls[1].views,2);
   assert.equal(summary.trend.at(-1).halls.ai,2);assert.equal(summary.rankings[0].title,'測試文章');
+  assert.equal((await (await handleAnalytics(req('summary?period=30days'),env)).json()).total,3);
   assert.equal((await handleAnalytics(req('summary?period=invalid'),env)).status,400);
   assert.deepEqual(db.prepare('PRAGMA table_info(analytics_daily)').all().map(r=>r.name),['day','path','kind','views']);
   console.log('PASS: public allowlist, private exclusion, date boundary, API aggregation, cross-hall totals, bot/GPC/origin/rate-limit filtering, no identity columns, missing binding fallback');
