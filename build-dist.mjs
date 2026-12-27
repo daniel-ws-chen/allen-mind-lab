@@ -1,3 +1,4 @@
+import { buildAnalytics } from "./scripts/build-analytics.mjs";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -538,6 +539,9 @@ const footerRankResult = normalizeArticleFooterRanks(
 );
 console.log(`AML article footer ranks: ${footerRankResult.checked} checked, ${footerRankResult.changed} synchronized`);
 
+const analytics = buildAnalytics(dist);
+console.log("AML analytics public pages:", analytics);
+
 function countFiles(dir) {
   let count = 0;
   for (const name of readdirSync(dir)) {
@@ -549,3 +553,4 @@ function countFiles(dir) {
 }
 
 console.log(`AML build complete: ${countFiles(dist)} public files copied to dist/`);
+

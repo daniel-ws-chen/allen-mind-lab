@@ -487,6 +487,25 @@
 
 
 
+<section class="aml-analytics" id="garden-analytics" data-aml-analytics-dashboard aria-labelledby="garden-analytics-title">
+<h2 id="garden-analytics-title">花園數據觀測站</h2>
+<p data-state role="status" aria-live="polite">正在取得統計…</p>
+<div class="aml-analytics-kpis" data-cards>
+<div>累計網站瀏覽<strong data-kpi="total">—</strong></div>
+<div>累計文章點閱<strong data-kpi="articleViews">—</strong></div>
+<div>今日網站瀏覽<strong data-kpi="todayTotal">—</strong></div>
+<div>知識館藏<strong data-kpi="articleCount">—</strong></div>
+</div>
+<details><summary>探索閱讀趨勢、各館藏與人氣文章</summary>
+<label>統計期間 <select data-period><option value="today">今日</option><option value="week">近7日</option><option value="month" selected>本月</option><option value="year">今年</option><option value="all">累計</option></select></label>
+<div class="aml-analytics-grid">
+<div class="aml-analytics-panel aml-analytics-panel--wide"><h3>瀏覽趨勢</h3><p>藍色：非文章頁面；綠色：文章點閱。兩者合計為網站瀏覽。</p><label>趨勢範圍 <select data-trend-hall><option value="all">全站</option></select></label><p data-period-total></p><div data-trend></div></div>
+<div class="aml-analytics-panel"><h3>館藏點閱量</h3><p>跨館文章各館均列計，因此館藏加總可能高於文章總點閱。</p><div data-halls></div></div>
+<div class="aml-analytics-panel"><h3>人氣文章排行</h3><label>館藏 <select data-hall><option value="all">全部館藏</option></select></label><ol class="aml-analytics-rank" data-rank></ol></div>
+</div>
+<p>本統計為公開納入頁面的有效瀏覽次數，不是獨立訪客人數。相同瀏覽器、相同頁面30分鐘內避免重複計數；排除私密頁面、已知機器人及拒絕統計的瀏覽器。不保存識別碼、原始IP或個別瀏覽歷程於統計資料庫。</p>
+<button type="button" data-optout aria-pressed="false">不將此瀏覽器納入統計</button>
+</details></section>
 <section class="intro" id="browse-articles">
 <div class="eyebrow">Search & Filter · 搜尋與篩選</div>
 <h2 class="title">找一篇你現在真正需要的文章。</h2>
