@@ -149,7 +149,7 @@
       list.innerHTML = ids.length
         ? ids.map(id => itemMarkup(id,kind)).join('')
         : '<p class="myaml-personal__empty">' + (kind === 'recent'
-          ? '開啟上方的學習路徑後，這裡會保留最近 5 條。'
+          ? '開啟學習路徑後，這裡會保留最近 5 條。'
           : '按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。') + '</p>';
       if (index >= 0) {
         const id = active.dataset.removeSaved || active.dataset.recentRoute;
@@ -207,11 +207,23 @@
   function renderArticles() {
     if (!panel) return;
     const rows = articles();
+    const shortcut = document.querySelector('[data-return-article]');
+    if (shortcut) {
+      const latest = rows[0];
+      shortcut.hidden = !latest;
+      if (latest) {
+        shortcut.href = latest.path + '.html';
+        shortcut.textContent = '回到最近閱讀的文章 · ' + latest.title + ' →';
+      } else {
+        shortcut.removeAttribute('href');
+        shortcut.textContent = '';
+      }
+    }
     const list = panel.querySelector('[data-article-list]');
     const focused = list.contains(document.activeElement) ? document.activeElement : null;
     const index = focused ? [...list.children].indexOf(focused.parentElement) : -1;
     panel.querySelector('[data-article-status]').textContent = '';
-    panel.hidden = !rows.length && !focused;
+    panel.hidden = false;
     list.replaceChildren();
     for (const {path,title} of rows) {
       const row = document.createElement('div');
@@ -238,10 +250,20 @@
           return;
         }
         renderArticles();
-        status.textContent = list.children.length ? '已移除「' + title + '」' : '已清空最近閱讀的文章。';
+        status.textContent = articles().length ? '已移除「' + title + '」' : '已清空最近閱讀的文章。';
       };
       row.append(link,remove);
       list.append(row);
+    }
+    if (!rows.length) {
+      const empty = document.createElement('p');
+      empty.className = 'myaml-personal__empty';
+      empty.textContent = '開啟文章後，這裡會留下最近閱讀的紀錄。';
+      const browse = document.createElement('a');
+      browse.href = '/library.html';
+      browse.textContent = '前往文章館藏';
+      empty.append(' ', browse);
+      list.append(empty);
     }
     if (focused) {
       const row = [...list.children].find(el => el.dataset.path === focused.parentElement.dataset.path)

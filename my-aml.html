@@ -46,6 +46,14 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
 .myaml-personal__box h3:focus{outline:2px solid #27675e;outline-offset:3px}
 [data-personal-status]:not(:empty){color:#235d43;font-size:.9rem;line-height:1.6;margin-bottom:10px}
 </style>
+<style id="aml-personal-quick">
+.myaml-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.myaml-quick a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid #c9d9cf;border-radius:10px;background:#fff;color:#214c3e;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.86rem}
+.myaml-quick a:focus-visible{outline:3px solid #215844;outline-offset:3px}
+.myaml-return--article:not([hidden]){margin:0 0 10px;overflow-wrap:anywhere}
+#recent-articles,#formal-learning,#all-learning-routes,#personal-learning{scroll-margin-top:6rem}
+@media(max-width:425px){.myaml-quick a{flex:1 1 42%;text-align:center}}
+</style>
 </head>
 <body>
 <a class="aml-skip-link" href="#top">跳到主要內容</a>
@@ -65,13 +73,21 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
     <div class="myaml-note"><strong>重要：</strong>進度只保存在目前裝置與瀏覽器。更換電腦、清除瀏覽器資料或使用無痕模式時，這裡不會自動同步。</div>
   </header>
 
+  <div class="myaml-quick" role="navigation" aria-label="個人學習快速入口">
+    <a href="#recent-articles">最近閱讀</a>
+    <a href="#saved-articles">文章珍藏</a>
+    <a href="#saved-routes">稍後學習</a>
+    <a href="#formal-learning">正式自學進度</a>
+    <a href="#all-learning-routes">所有學習路徑</a>
+  </div>
+  <a class="myaml-return myaml-return--article" data-return-article hidden></a>
   <section class="myaml-continue" aria-label="接續學習建議">
     <div class="myaml-continue__copy"><small>CONTINUE LEARNING · 接續學習</small><strong data-continue-title>從 AML 自主學習入口開始</strong><span data-continue-text>系統會依目前瀏覽器中的既有進度，提供一個最適合接續的入口；不會更動任何學習紀錄。</span></div>
     <a href="/self-study.html" data-continue-link>前往自主學習 →</a>
   </section>
   <a class="myaml-return" data-return-route hidden></a>
 
-  <section class="myaml-grid" aria-label="我的 AML 學習進度">
+  <section class="myaml-grid" id="formal-learning" aria-label="我的 AML 學習進度">
     <article class="myaml-card" data-track-card="management">
       <div class="myaml-card__eyebrow">MANAGEMENT · SELF-STUDY</div><h2>管理學自學</h2>
       <span class="myaml-chip" data-track-chip="management">尚未開始</span>
@@ -139,7 +155,27 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
       <div class="myaml-actions" style="margin-top:16px"><a class="primary" href="/tools.html#explore">繼續互動探索 →</a><a class="secondary" href="/self-study.html">前往進階自學室</a></div>
     </article>
 
-    <article class="myaml-card myaml-card--wide">
+    <section class="myaml-card myaml-card--wide" id="personal-learning" aria-labelledby="personal-learning-title">
+      <h2 id="personal-learning-title">我的閱讀與學習清單</h2>
+      <div class="myaml-personal" aria-label="我的學習清單">
+        <section class="myaml-personal__box" style="grid-column:1/-1" data-article-history>
+          <h3 id="recent-articles" tabindex="-1">最近閱讀的文章</h3>
+          <p class="myaml-personal__empty">保留最近開啟的五篇文章。移除清單項目會保留文章內的閱讀位置。</p>
+          <div class="myaml-personal__list" data-article-list><p class="myaml-personal__empty">開啟文章後，這裡會留下最近閱讀的紀錄。</p></div>
+          <div role="status" data-article-status></div>
+        </section>
+        <section class="myaml-personal__box"><h3 tabindex="-1">最近開啟的路徑</h3><div class="myaml-personal__list" data-recent-list><p class="myaml-personal__empty">開啟學習路徑後，最近使用的入口會顯示在這裡。</p></div></section>
+        <section class="myaml-personal__box"><h3 id="saved-routes" tabindex="-1" style="scroll-margin-top:6rem">稍後學習</h3><div role="status" data-personal-status></div><div class="myaml-personal__list" data-saved-list><p class="myaml-personal__empty">按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。</p></div></section>
+        <section class="myaml-personal__box" style="grid-column:1/-1" data-keepsake-panel>
+          <h3 id="saved-articles" tabindex="-1" style="scroll-margin-top:6rem">我的文章珍藏</h3>
+          <div class="myaml-personal__list" data-keepsakes></div>
+          <div role="status">載入珍藏中…</div>
+        </section>
+
+      </div>
+    </section>
+
+    <article class="myaml-card myaml-card--wide" id="all-learning-routes">
       <div class="myaml-card__eyebrow">SINGLE LEARNING ENTRANCE · 單一學習入口</div><h2>AML 自主學習，一站進入。</h2><p>把目前已經存在的學習路徑集中在同一頁；管理學、PBS 與認識身心障礙顯示既有進度，其餘路徑則維持原本的自由探索方式。</p>
       <div class="myaml-route-grid">
 <article class="myaml-route" data-route-id="pbs"><a class="myaml-route__main" href="/pbs-learning.html" data-recent-route="pbs"><small>PBS · 有進度追蹤</small><strong>PBS 實務學習路徑</strong><span>從 ABC、功能理解到策略與生活支持。</span></a><button class="myaml-save" type="button" data-save-route="pbs" aria-pressed="false">☆ 稍後學習</button></article>
@@ -151,21 +187,7 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
 <article class="myaml-route" data-route-id="adhd"><a class="myaml-route__main" href="/adhd-self-understanding-learning.html" data-recent-route="adhd"><small>SELF-UNDERSTANDING</small><strong>ADHD × 自我理解</strong><span>從發展脈絡走向日常覺察與自我理解。</span></a><button class="myaml-save" type="button" data-save-route="adhd" aria-pressed="false">☆ 稍後學習</button></article>
 <article class="myaml-route" data-route-id="helper"><a class="myaml-route__main" href="/helper-learning.html" data-recent-route="helper"><small>HELPER</small><strong>助人者永續實踐</strong><span>從自我覺察、壓力調節到支持系統。</span></a><button class="myaml-save" type="button" data-save-route="helper" aria-pressed="false">☆ 稍後學習</button></article>
       </div>
-      <div class="myaml-personal" aria-label="我的學習清單">
-        <section class="myaml-personal__box"><h3 tabindex="-1">最近開啟</h3><div class="myaml-personal__list" data-recent-list><p class="myaml-personal__empty">從上方開啟學習路徑後，最近使用的入口會顯示在這裡。</p></div></section>
-        <section class="myaml-personal__box"><h3 id="saved-routes" tabindex="-1" style="scroll-margin-top:6rem">稍後學習</h3><div role="status" data-personal-status></div><div class="myaml-personal__list" data-saved-list><p class="myaml-personal__empty">按下「☆ 稍後學習」，可以把想回來看的路徑留在這裡。</p></div></section>
-        <section class="myaml-personal__box" style="grid-column:1/-1" data-keepsake-panel>
-          <h3 id="saved-articles" tabindex="-1" style="scroll-margin-top:6rem">我的文章珍藏</h3>
-          <div class="myaml-personal__list" data-keepsakes></div>
-          <div role="status">載入珍藏中…</div>
-        </section>
-        <section class="myaml-personal__box" style="grid-column:1/-1" data-article-history hidden>
-          <h3 tabindex="-1">最近閱讀的文章</h3>
-          <p class="myaml-personal__empty">保留最近開啟的五篇文章。移除清單項目會保留文章內的閱讀位置。</p>
-          <div class="myaml-personal__list" data-article-list></div>
-          <div role="status" data-article-status></div>
-        </section>
-      </div>
+
     </article>
   </section>
 
@@ -184,6 +206,6 @@ body{background:linear-gradient(180deg,#fbfcff 0%,#f6f8fb 44%,#fff 100%)}
 })();
 </script>
 <script type="module" src="/article-keepsakes.js"></script>
-<script defer src="/my-aml.js?v=articles-1"></script>
+<script defer src="/my-aml.js?v=personal-2"></script>
 </body>
 </html>
