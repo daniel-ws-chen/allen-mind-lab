@@ -64,19 +64,23 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       const period=url.searchParams.get('period')||'month';
       if(!validPeriod.has(period)) return json({ok:false},400);
       const start=periodStart(period,day);
-      const [manifest,first,counts,trend,today]=await Promise.all([
+      const [manifest,pages,first,counts,trend,today]=await Promise.all([
         assetJson(env,url,'/data/articles-manifest.json'),
+        assetJson(env,url,'/data/analytics-pages.json'),
         db.prepare("SELECT value FROM analytics_metadata WHERE key='first_day'").first(),
         db.prepare('SELECT path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY path,kind').bind(start,day).all(),
         db.prepare("SELECT "+(period==='all'||period==='year'?'substr(day,1,7)':'day')+" AS bucket, path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY bucket,path,kind ORDER BY bucket").bind(start,day).all(),
         db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE day=?').bind(day).first()
       ]);
       const articles=new Map(manifest.articles.map(a=>[a.articlePath.replace(/\.html$/,''),a]));
+      const comicPaths=new Set(Object.entries(pages).filter(([path,kind])=>kind==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path)).map(([path])=>path));
       let total=0, articleViews=0;
       const rankings=[], halls=Object.fromEntries(Object.entries(manifest.halls).map(([id,name])=>[id,{id,name,views:0,articleCount:manifest.articles.filter(a=>a.domains.includes(id)).length}]));
+      const fleet=halls['captains-log'];
+      if(fleet){fleet.name+='（含動漫）';fleet.comicCount=comicPaths.size;fleet.itemCount=fleet.articleCount+fleet.comicCount;}
       for(const {path,kind,views} of counts.results) {
         total+=Number(views);
-        if(kind!=='article') continue;
+        if(kind!=='article'){if(fleet&&kind==='page'&&comicPaths.has(path))fleet.views+=Number(views);continue;}
         articleViews+=Number(views);
         const a=articles.get(path);
         if(!a) continue;
@@ -87,6 +91,7 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       for(const {bucket,path,kind,views} of trend.results) {
         const row=buckets.get(bucket)||{bucket,total:0,articles:0,halls:{}};
         row.total+=Number(views); if(kind==='article') {row.articles+=Number(views); for(const id of articles.get(path)?.domains||[]) row.halls[id]=(row.halls[id]||0)+Number(views);}
+        if(fleet&&kind==='page'&&comicPaths.has(path))row.halls['captains-log']=(row.halls['captains-log']||0)+Number(views);
         buckets.set(bucket,row);
       }
       // Fill data gaps after first observed day only, so zero days are not visually compressed.

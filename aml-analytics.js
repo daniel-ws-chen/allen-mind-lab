@@ -81,7 +81,7 @@
   button.addEventListener('click',()=>{const ok=set('optout',get('optout')==='1'?'0':'1');reflectOptout();if(!ok)state.textContent='瀏覽器不允許儲存統計偏好。';});
   function ranking(){
     if(!current)return;
-    q('[data-rank-context]').textContent=period.options[period.selectedIndex].text+' · '+chosenName();
+    q('[data-rank-context]').textContent=period.options[period.selectedIndex].text+' · '+chosenName()+(hall.value==='captains-log'?'（僅列日誌文章）':'');
     rank.replaceChildren();
     const matches=current.rankings.filter(a=>hall.value==='all'||a.domains.includes(hall.value)).slice(0,10);
     if(!matches.length){rank.append(e('li','此期間尚無點閱紀錄','aml-analytics-empty'));return;}
@@ -95,27 +95,27 @@
     if(!current)return;
     halls.replaceChildren();
     const average=metric.value==='average';
-    const entries=current.halls.map(h=>({...h,value:average?(h.articleCount?h.views/h.articleCount:0):h.views})).sort((a,b)=>b.value-a.value);
+    const entries=current.halls.map(h=>({...h,value:average?((h.itemCount??h.articleCount)?h.views/(h.itemCount??h.articleCount):0):h.views})).sort((a,b)=>b.value-a.value);
     const max=Math.max(1,...entries.map(h=>h.value));
     for(const h of entries){
       const row=e('div',undefined,'aml-analytics-bar-row'), label=e('span',h.name), value=e('strong',average?decimal(h.value)+' 次／篇':fmt(h.views)+' 次');
       const track=e('div',undefined,'aml-analytics-bar-track'), fill=e('span');
       track.setAttribute('aria-hidden','true');fill.style.width=(100*h.value/max)+'%';track.append(fill);
-      row.append(label,value,track,e('small',fmt(h.articleCount)+' 篇館藏'));halls.append(row);
+      row.append(label,value,track,e('small',fmt(h.itemCount??h.articleCount)+' 篇館藏'+(h.comicCount?'（日誌 '+fmt(h.articleCount)+' · 漫畫 '+fmt(h.comicCount)+'）':'')));halls.append(row);
     }
   }
   const svg=(tag,attrs={})=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));return node};
   function renderTrend(){
     if(!current)return;
-    const chosen=hall.value, all=chosen==='all';
+    const chosen=hall.value, all=chosen==='all', fleet=chosen==='captains-log';
     const trend=current.trend.map(d=>all?d:{bucket:d.bucket,total:d.halls?.[chosen]||0,articles:d.halls?.[chosen]||0});
     const n=all?current.total:current.halls.find(h=>h.id===chosen)?.views||0;
-    q('[data-period-label]').textContent=all?'選定期間網站瀏覽':'選定館藏文章點閱';
+    q('[data-period-label]').textContent=all?'選定期間網站瀏覽':fleet?'日誌與漫畫瀏覽':'選定館藏文章點閱';
     periodTotal.textContent=fmt(n)+' 次';
     share.textContent=current.total?decimal(100*current.articleViews/current.total)+'%':'—';
     legend.replaceChildren();
     if(all)legend.append(e('span','網站瀏覽','aml-analytics-legend-site'));
-    legend.append(e('span',all?'文章點閱':chosenName()+' · 文章點閱','aml-analytics-legend-article'));
+    legend.append(e('span',all?'文章點閱':chosenName()+(fleet?' · 瀏覽':' · 文章點閱'),'aml-analytics-legend-article'));
     chart.replaceChildren();
     if(!trend.length){chart.append(e('p','此期間尚無點閱紀錄。','aml-analytics-empty'));return;}
     const max=Math.max(1,...trend.map(d=>d.total)), step=Math.max(1,Math.ceil(max/4)), ceiling=step*4;
@@ -135,7 +135,7 @@
       if(trend.length<=31)for(let i=0;i<trend.length;i++){const dot=svg('circle',{cx:x(i),cy:y(trend[i][key]),r:trend.length===1?6:3,class:'aml-analytics-dot-'+cls});const title=svg('title');title.textContent=trend[i].bucket+'：'+fmt(trend[i][key])+' 次';dot.append(title);graphic.append(dot);}
     }
     const details=e('details'), summary=e('summary','查看趨勢數據表'), table=e('table'), head=e('thead'), tr=e('tr');
-    for(const label of all?['日期／月份','網站瀏覽','文章點閱']:['日期／月份','文章點閱']){const th=e('th',label);th.scope='col';tr.append(th);}
+    for(const label of all?['日期／月份','網站瀏覽','文章點閱']:['日期／月份',fleet?'日誌與漫畫瀏覽':'文章點閱']){const th=e('th',label);th.scope='col';tr.append(th);}
     head.append(tr);table.append(head);const body=e('tbody');
     for(const d of trend){const row=e('tr');for(const v of all?[d.bucket,fmt(d.total),fmt(d.articles)]:[d.bucket,fmt(d.articles)])row.append(e('td',v));body.append(row);}
     table.append(body);details.append(summary,table);chart.append(graphic,details);
