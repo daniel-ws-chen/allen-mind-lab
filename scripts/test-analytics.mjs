@@ -28,6 +28,8 @@ try{
   assert.equal(periodStart('week','2027-01-02'),'2026-12-27');
   assert.equal(periodStart('30days','2027-01-02'),'2026-12-04');
   assert.equal((await handleAnalytics(req('summary'),{})).status,503);
+  assert.equal((await handleAnalytics(req('total'),{})).status,503);
+  assert.deepEqual(await (await handleAnalytics(req('total'),env)).json(),{ok:true,total:0});
   assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
   assert.equal((await handleAnalytics(post('/articles/a'),env)).status,200);
   assert.equal((await handleAnalytics(post('/'),env)).status,200);
@@ -41,6 +43,11 @@ try{
   assert.equal(count.views,2);
   const summary=await (await handleAnalytics(req('summary?period=all'),env)).json();
   assert.equal(summary.total,3);assert.equal(summary.articleViews,2);assert.equal(summary.todayTotal,3);
+  const total=await handleAnalytics(req('total'),env);
+  assert.equal(total.headers.get('Cache-Control'),'no-store');
+  assert.deepEqual(await total.json(),{ok:true,total:summary.total});
+  assert.deepEqual(await (await handleAnalytics(req('total'),env)).json(),{ok:true,total:3});
+  assert.equal((await handleAnalytics(req('total',{method:'POST'}),env)).status,405);
   assert.equal(summary.halls[0].articleCount,1);
   assert.equal(summary.halls[0].views,2);assert.equal(summary.halls[1].views,2);
   assert.equal(summary.trend.at(-1).halls.ai,2);assert.equal(summary.rankings[0].title,'測試文章');

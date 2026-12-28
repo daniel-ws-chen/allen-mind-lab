@@ -27,6 +27,29 @@
     const footer=document.querySelector('.aml-article-footer-nav');
     if(footer){count=e('p', '載入文章點閱統計…','aml-analytics-count');footer.before(count);updateCount();}
   }
+  // Read-only homepage total; use the identical dataset as the library dashboard.
+  const homeTotal=document.querySelector('[data-aml-analytics-total]');
+  let homeTotalSerial=0;
+  async function updateHomeTotal(){
+    if(!homeTotal)return;
+    const token=++homeTotalSerial;
+    try{
+      const data=await api('total');
+      if(!Number.isSafeInteger(data.total)||data.total<0)throw Error('invalid total');
+      if(token!==homeTotalSerial)return;
+      homeTotal.textContent=fmt(data.total);
+      homeTotal.removeAttribute('aria-label');
+    }catch{
+      if(token!==homeTotalSerial)return;
+      homeTotal.textContent='—';
+      homeTotal.setAttribute('aria-label','累計瀏覽統計暫時無法取得');
+    }
+  }
+  if(homeTotal){
+    updateHomeTotal();
+    window.addEventListener('pageshow',event=>{if(event.persisted)updateHomeTotal()});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateHomeTotal()});
+  }
   async function record(){
     if(document.visibilityState!=='visible'||optout()) return;
     // Local per-page timestamp only; no user ID, session identifier or cookie.
@@ -34,7 +57,7 @@
     if(Date.now()-Number(get(key)||0)<30*60*1000)return;
     // If storage is unavailable, do not count; avoid refresh inflation.
     if(!set(key,String(Date.now())))return;
-    try{const result=await api('view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path})});if(result.counted){updateCount();dashboardRefresh?.();}}
+    try{const result=await api('view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path})});if(result.counted){updateCount();updateHomeTotal();dashboardRefresh?.();}}
     catch{try{localStorage.removeItem(PREFIX+key)}catch{}}
   }
   let timer;

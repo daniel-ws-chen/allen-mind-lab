@@ -48,6 +48,11 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       return json({ok:true,counted:true});
     }
     if(request.method!=='GET') return json({ok:false},405);
+    if(endpoint==='total') {
+      // Same date bounds and rows as summary?period=all, without loading article metadata or ranking/trend data.
+      const row=await db.prepare('SELECT COALESCE(SUM(views),0) AS total FROM analytics_daily WHERE day>=? AND day<=?').bind(periodStart('all',day),day).first();
+      return json({ok:true,total:Number(row.total)});
+    }
     if(endpoint==='count') {
       const path=url.searchParams.get('path')||'';
       const pages=await assetJson(env,url,'/data/analytics-pages.json');
