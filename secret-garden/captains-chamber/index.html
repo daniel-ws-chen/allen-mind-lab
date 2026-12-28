@@ -42,14 +42,6 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 .bedroom.night .scene img{filter:brightness(.34) saturate(.78)}
 @media(prefers-reduced-motion:reduce){.bedroom .scene img{transition:none}}
 #spa-status{max-width:min(90vw,440px);line-height:1.55;pointer-events:none}
-/* Afternoon nap poster — independent modal, no changes to other scenes. */
-#nap-open{margin-inline-start:6px}
-#nap-dialog{box-sizing:border-box;width:min(96vw,1450px);max-width:96vw;max-height:94svh;padding:0;margin:auto;border:1px solid #eed3a47a;border-radius:16px;background:#17110d;color:#fff1d9;overflow:auto}
-#nap-dialog::backdrop{background:#080a14e8}
-#nap-dialog img{display:block;width:100%;height:auto;max-height:calc(94svh - 64px);object-fit:contain;background:#17110d}
-#nap-dialog .nap-actions{display:flex;align-items:center;justify-content:flex-end;padding:8px 12px}
-#nap-dialog p{padding:24px;margin:0;text-align:center}
-@media(max-width:700px){#nap-open{margin:8px 0 0 0}#nap-dialog{border-radius:12px}#nap-dialog .nap-actions{justify-content:center}}
 </style>
 </head>
 <body>
@@ -57,12 +49,11 @@ h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2rem,4vw,3.5rem);fo
 <figure class="scene"><img id="portrait" src="./assets/sera-golden-sheep-relax.webp" width="1672" height="941" alt="曦兒身著紅金旗袍，在暖木書房的沙發上品茶，窗外可見星空。" fetchpriority="high"><button id="spa-entry" type="button" aria-label="曦兒流蘇，連按三次開啟星空泡泡浴"></button><button id="telescope-entry" type="button" aria-label="望遠鏡，連按三次開啟艦長留言審核室（新分頁）"></button><button id="bedroom-entry" type="button" aria-label="玫瑰花瓣，連按三次進入曦兒密寢" hidden></button><button id="bed-lamp" class="bedroom-hotspot" type="button" aria-label="床頭燈，切換明暗" aria-pressed="false" hidden></button><button id="bed-tablet" class="bedroom-hotspot" type="button" aria-label="平板，看盤彩蛋" hidden></button><button id="bed-sheep" class="bedroom-hotspot" type="button" aria-label="金羊布偶，吉祥話" hidden></button><button id="bed-sleep" class="bedroom-hotspot" type="button" aria-label="睡衣刺繡花朵，連按三次進入星海安眠" hidden></button><button id="sleep-lamp" class="bedroom-hotspot" type="button" aria-label="床頭燈，返回曦兒密寢" hidden></button><button id="bed-curtain" class="bedroom-hotspot" type="button" aria-label="窗簾，夜間休息模式" aria-pressed="false" hidden></button></figure>
 <div class="shade" aria-hidden="true"></div>
 <header id="toolbar"><span class="brand">ALLEN MIND LAB ／ SECRET CHAMBER</span><a href="../#arrival">⚓ 返回祕密花園</a></header>
-<section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><button id="nap-open" type="button" aria-haspopup="dialog" aria-controls="nap-dialog">午後小憩</button><p class="note">金羊迎春 · 休憩版</p></section>
+<section class="copy" id="copy"><h1>艦長室</h1><p id="greeting">歡迎回艦，艦長。先喝杯茶，休息片刻吧。</p><button id="quiet" type="button">片刻休憩</button><p class="note">金羊迎春 · 休憩版</p></section>
 </main>
 <button id="restore" type="button" hidden>結束休憩</button>
 <button id="spa-exit" type="button" hidden>返回艦長室</button>
 <p id="spa-status" role="status" hidden></p>
-<dialog id="nap-dialog" aria-label="午後小憩：曦兒午睡海報"><p id="nap-status" role="status">正在載入午後小憩海報…</p><img id="nap-poster" data-src="./assets/xier-afternoon-nap.webp" width="1672" height="941" alt="曦兒在陽光照耀的星海花園休憩，身旁有鹿角蕨、星種、茶杯與書。園丁午睡，花園照樣盛開。" hidden><div class="nap-actions"><button id="nap-close" type="button" autofocus>返回艦長室</button></div></dialog>
 <script>
 const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
 document.getElementById('greeting').textContent=hour>=5&&hour<12?'艦長，早安～先享受片刻晨光吧。':hour>=12&&hour<18?'艦長，回來啦！茶已溫好，先休息片刻吧。':hour>=18&&hour<23?'歡迎回艦，艦長。今天辛苦了，陪您看看星空。':'夜深了，艦長。今晚也該好好休息了。';
@@ -206,19 +197,5 @@ tablet.addEventListener('click',()=>{if(bedroom&&!sleeping)toast('艦長快看�
 const wishes=['金羊報喜，平安順心！','紅棒長虹，好運滿艙！','羊羊得意，星光常伴！','今晚好好休息，明日再起航！'];
 sheep.addEventListener('click',()=>{if(!bedroom||sleeping)return;let i=(lastSheep+1+Math.floor(Math.random()*(wishes.length-1)))%wishes.length;lastSheep=i;toast(wishes[i]);});
 exit.addEventListener('click',leaveSpa);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&spa)leaveSpa();});
-</script>
-<script>
-(() => {
- const open=document.getElementById('nap-open'),dialog=document.getElementById('nap-dialog'),close=document.getElementById('nap-close'),poster=document.getElementById('nap-poster'),status=document.getElementById('nap-status');
- poster.addEventListener('load',()=>{poster.hidden=false;status.hidden=true;});
- poster.addEventListener('error',()=>{poster.hidden=true;status.hidden=false;status.textContent='海報暫時無法載入，請關閉後再試一次。';poster.removeAttribute('src');});
- open.addEventListener('click',()=>{
-   if(dialog.open)return;
-   dialog.showModal();
-   if(!poster.hasAttribute('src')){status.textContent='正在載入午後小憩海報…';status.hidden=false;poster.hidden=true;poster.src=poster.dataset.src;}
- });
- close.addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
-})();
 </script>
 </body></html>

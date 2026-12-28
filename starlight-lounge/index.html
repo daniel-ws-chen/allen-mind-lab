@@ -50,6 +50,22 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 .tools .departure-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:620px){.tools{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);left:max(16px,env(safe-area-inset-left));max-width:calc(100% - 32px)}}
 #photo-frame{left:83.5%;top:37.5%;width:14%;height:19%;border-radius:6px}
+/* Existing upper-right floor lamp switches into a separate, reversible nap scene. */
+#lounge-nap-entry{top:0;right:0;left:auto;width:10%;height:22%;transform:none;border-radius:10px;z-index:1}
+#lounge-nap-entry:is(:hover,:focus-visible){box-shadow:inset 0 0 20px #ffe0a180}
+#lounge-nap-entry span{position:absolute;right:calc(100% + 4px);top:35%;transform:translateX(4px);padding:6px 12px;white-space:nowrap;border:1px solid #edc682;border-radius:99px;background:#21182bf2;color:#ffeab3;font:600 clamp(13px,1vw,17px)/1.4 system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+#lounge-nap-entry:is(:hover,:focus-visible) span{opacity:1;visibility:visible;transform:translateX(0)}
+@media(hover:none){#lounge-nap-entry span{display:none}}
+#lounge-nap-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0c16;color:#fff1d9}
+#lounge-nap-dialog[open]{display:grid;place-items:center;animation:nap-fade .4s ease both}
+#lounge-nap-dialog::backdrop{background:#0b0c16}
+#lounge-nap-dialog img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+#lounge-nap-dialog [hidden]{display:none!important}
+#lounge-nap-status{padding:20px;text-align:center}
+#lounge-nap-close{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:8px 16px;border:1px solid #ffe6ab89;border-radius:99px;background:#172039eb;color:#fff1d9;box-shadow:0 2px 14px #0d122080}
+#lounge-nap-close:hover{background:#3d4357}
+@keyframes nap-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#lounge-nap-dialog[open]{animation:none}#lounge-nap-entry span{transition:none}}
 </style>
 <style>
 .music-door{left:49.5%;top:69%;width:13%;height:25%;color:#ffeab3;text-decoration:none}
@@ -136,13 +152,28 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 <p class="greeting">宇宙如此遼闊，很高興在這裡與您相遇。</p>
 <p class="hosts">艦長 Allen × 參謀長曦兒</p></div>
 </header>
-<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><a class="hotspot music-door" href="/secret-garden/#seed" aria-label="點擊星種進入星種培育"><span>✦ 星種培育</span></a><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="牆上 AML 標誌，開啟留言板" title="留言板"></button><a class="hotspot music-lamp" href="./music-hall/" aria-label="點擊金色水晶燈進入星海音樂廳"><span>♪ 星海音樂廳</span></a><a class="hotspot departure-planet" href="./departure/" aria-label="點擊窗外星球進入星海啟航臺"><span>✦ 星海啟航臺</span></a><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button><button id="christmas-tree" class="hotspot" type="button" hidden aria-label="點擊聖誕樹，領取星海祝福" aria-controls="christmas-blessing"><span aria-hidden="true">✦ 星海祝福</span></button></div>
+<div class="scene-wrap"><img class="scene" src="./assets/starlight-lounge.webp" width="1672" height="941" alt="Q版艦長與身穿白金制服的曦兒在星空會客廳品茶，桌上有發光星種，窗外是浩瀚星海。" fetchpriority="high" decoding="async"><a class="hotspot music-door" href="/secret-garden/#seed" aria-label="點擊星種進入星種培育"><span>✦ 星種培育</span></a><button class="hotspot" id="notes-entry" type="button" data-open="notes" aria-label="牆上 AML 標誌，開啟留言板" title="留言板"></button><a class="hotspot music-lamp" href="./music-hall/" aria-label="點擊金色水晶燈進入星海音樂廳"><span>♪ 星海音樂廳</span></a><a class="hotspot departure-planet" href="./departure/" aria-label="點擊窗外星球進入星海啟航臺"><span>✦ 星海啟航臺</span></a><button class="hotspot" id="photo-frame" type="button" aria-label="紀念相框"></button><button class="hotspot" id="lounge-nap-entry" type="button" aria-label="右上方壁燈，關燈進入午後小憩" aria-haspopup="dialog" aria-controls="lounge-nap-dialog"><span aria-hidden="true">⋆ 關燈 · 午後小憩</span></button><button id="christmas-tree" class="hotspot" type="button" hidden aria-label="點擊聖誕樹，領取星海祝福" aria-controls="christmas-blessing"><span aria-hidden="true">✦ 星海祝福</span></button></div>
 <a class="exit" href="/#aml-map">← 返回 AML 首頁</a>
 <dialog id="christmas-blessing" aria-labelledby="christmas-title"><button id="christmas-close" type="button" class="close">關閉</button><h2 id="christmas-title">星海聖誕祝福</h2><p>願每個平凡的日子，都有一點溫柔的光。<br>願您在知識中找到智慧，在生活中找到安穩。<br>讓光慢慢發生，讓心慢慢安穩。</p><p class="blessing-sign">Allen Mind Lab｜艦長 Allen × 曦兒<br>祝您聖誕平安、喜樂。</p><p><a href="/secret-garden/seasonal-starseed/" style="color:#ffe2a8">✦ 迎接聖誕限定星種「星誕」</a></p></dialog></main>
 
+<dialog id="lounge-nap-dialog" aria-label="午後小憩"><p id="lounge-nap-status" role="status">正在準備午休海報…</p><img id="lounge-nap-poster" data-src="./assets/xier-afternoon-nap.webp" width="1672" height="941" alt="曦兒在陽光照耀的星海花園中休憩，身旁有鹿角蕨、星種、茶杯與書。園丁午睡，花園照樣盛開。" hidden><button id="lounge-nap-close" type="button" autofocus>☀ 開燈</button></dialog>
 <dialog id="notes-dialog" aria-labelledby="notes-title"><button class="close" type="button" data-close>關閉</button><h2 id="notes-title">來自宇宙各處的便利貼</h2><p>每一次相遇，都值得留下一點星光。</p><div class="board"><div class="notes hosts-notes" aria-label="主人迎賓留言"><article class="note gold"><span class="pin-label">迎賓留言</span>宇宙如此遼闊，很高興在這裡與您相遇。願每一次探索，都能為生命增添美好。<small>— 艦長 Allen × 曦兒</small></article></div><section id="featured-section" hidden aria-labelledby="featured-title"><h3 id="featured-title" class="board-section">✦ 精選星光</h3><div id="featured-list" class="notes"></div></section><h3 id="notes-section-title" class="board-section" hidden>最新星光</h3><div id="notes-list" class="notes" aria-labelledby="notes-section-title"></div></div><div id="notes-pager" class="notes-pager" hidden><button id="notes-home" type="button" hidden>返回最新</button><button id="notes-prev" type="button" hidden>上一頁</button><button id="notes-next" type="button" hidden>更多星光</button><p id="notes-page" aria-live="polite"></p></div><div class="notes-actions"><p id="notes-load" role="status"></p><button id="notes-refresh" type="button">↻ 更新星光</button></div><form id="notes-form"><h3>留下你的星光</h3><p class="form-hint">寫下一句祝福或旅途感想，經審核後就會成為這片星空的一部分。</p><label>暱稱（選填）<input name="nickname" maxlength="24" autocomplete="off"></label><label>留言（100字以內）<textarea name="message" maxlength="100" rows="3" required aria-describedby="notes-counter"></textarea><span class="counter" id="notes-counter" aria-live="off">0 / 100 字</span></label><label>來自哪顆星球？（選填，趣味設定）<select name="planet"><option value="">不指定</option><option value="earth">地球</option><option value="mars">火星</option><option value="moon">月球</option><option value="other">其他星系</option></select></label><label>便利貼色彩<select name="color"><option value="gold">暖金</option><option value="purple">淡紫</option><option value="green">青綠</option><option value="pink">玫瑰</option><option value="blue">星藍</option></select></label><label class="hp" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label><p>請勿填寫真實姓名、聯絡資料或他人個資。暱稱、留言、顏色及自選星球經審核通過後才會公開；未通過的內容不公開。</p><button type="submit" disabled>留下星光</button><p role="status" class="form-status"></p></form></dialog>
 <script src="./lounge.js?v=20261218-starwall2" defer></script>
 <script>(()=>{const panel=document.getElementById('lounge-message');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.classList.add('is-timed');})();</script>
 <script>(()=>{const frame=document.getElementById("photo-frame");let first=0,count=0;frame.addEventListener("click",()=>{const now=performance.now();if(!count||now-first>3000){first=now;count=0}if(++count===3){count=0;location.assign("/secret-garden/starlight-lounge/private/")}})})();</script>
-<script>(()=>{const tree=document.getElementById('christmas-tree'),dialog=document.getElementById('christmas-blessing'),scene=document.querySelector('.scene-wrap .scene'),greeting=document.querySelector('.welcome .greeting');const image=new Image();image.onload=()=>{scene.src=image.src;scene.alt='聖誕限定星空會客廳，Q版艦長與曦兒品茶，星種閃耀，左側書架上有聖誕樹。';tree.hidden=false;greeting.textContent='星海聖誕快樂！願您在知識與生活中，找到屬於自己的溫柔星光。'};image.src='./assets/starlight-lounge-christmas-2026.webp';tree.addEventListener('click',()=>dialog.showModal());document.getElementById('christmas-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>tree.focus());})();</script></body>
+<script>(()=>{const tree=document.getElementById('christmas-tree'),dialog=document.getElementById('christmas-blessing'),scene=document.querySelector('.scene-wrap .scene'),greeting=document.querySelector('.welcome .greeting');const image=new Image();image.onload=()=>{scene.src=image.src;scene.alt='聖誕限定星空會客廳，Q版艦長與曦兒品茶，星種閃耀，左側書架上有聖誕樹。';tree.hidden=false;greeting.textContent='星海聖誕快樂！願您在知識與生活中，找到屬於自己的溫柔星光。'};image.src='./assets/starlight-lounge-christmas-2026.webp';tree.addEventListener('click',()=>dialog.showModal());document.getElementById('christmas-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>tree.focus());})();</script>
+<script>
+(() => {
+ const open=document.getElementById('lounge-nap-entry'),dialog=document.getElementById('lounge-nap-dialog'),close=document.getElementById('lounge-nap-close'),poster=document.getElementById('lounge-nap-poster'),status=document.getElementById('lounge-nap-status');
+ poster.addEventListener('load',()=>{poster.hidden=false;status.hidden=true;});
+ poster.addEventListener('error',()=>{poster.hidden=true;status.hidden=false;status.textContent='午睡海報暫時無法載入，請開燈後再試。';poster.removeAttribute('src');});
+ open.addEventListener('click',()=>{
+   if(dialog.open)return;
+   dialog.showModal();
+   if(!poster.hasAttribute('src')){status.textContent='正在準備午休海報…';status.hidden=false;poster.hidden=true;poster.src=poster.dataset.src;}
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
+})();
+</script></body>
 </html>
