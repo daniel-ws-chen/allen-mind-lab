@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-28T14:55:00.000Z",
+  "generatedAt": "2026-12-28T15:35:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,7 +14,7 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 132,
+    "total": 133,
     "ot": 41,
     "mind": 21,
     "pbs": 30,
@@ -22,7 +22,7 @@
     "management": 56,
     "ai": 37,
     "notes": 21,
-    "captains-log": 2
+    "captains-log": 3
   },
   "featuredReading": [
     "pbs-capable-environments",
@@ -112,11 +112,58 @@
       "description": "記錄花園航艦的成長軌跡、重要發現、知識交流與航行里程碑。",
       "items": [
         "captains-log-001",
-        "captains-log-002"
+        "captains-log-002",
+        "captains-log-003"
       ]
     }
   },
   "articles": [
+    {
+      "slug": "captains-log-003",
+      "title": "向世界綻放，向內守護初心",
+      "summary": "從全球搜尋能見度到自主流量觀測，AML 逐漸形成多元的知識生態。本文回顧花園成長的航跡，並從人本 AI、心理韌性與永續經營的觀點，探討如何在持續發展的同時守護創作初心。",
+      "date": "2026-12-28",
+      "domains": [
+        "captains-log"
+      ],
+      "primaryDomain": "captains-log",
+      "crossDomains": [],
+      "tag": "AML 航行日誌",
+      "cardMeta": "2026.12.28 · AML 航行日誌 003",
+      "keywords": [
+        "第133篇",
+        "航行日誌",
+        "Captain's Log",
+        "知識生態",
+        "人本 AI",
+        "心理韌性",
+        "數位福祉",
+        "永續經營",
+        "Google Search Console",
+        "搜尋曝光",
+        "自主流量觀測",
+        "花園流量計數器"
+      ],
+      "articlePath": "/articles/captains-log-003.html",
+      "order": -133,
+      "canonical": "https://allenmindlab.com/articles/captains-log-003",
+      "hero": "/images/articles/captains-log-003.webp",
+      "ogImage": "/images/articles/captains-log-003.jpg",
+      "series": [
+        "captains-log"
+      ],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 如何在 AI 協作的洪流中，保有主控性與心理健康韌性",
+          "href": "/articles/human-centered-ai-resilience.html"
+        }
+      ],
+      "readingPaths": []
+    },
     {
       "slug": "human-centered-ai-resilience",
       "title": "如何在 AI 協作的洪流中，保有主控性與心理健康韌性",
@@ -160,6 +207,11 @@
           "kind": "previous",
           "label": "上一篇 ← 認知負債：當我們向AI借來智慧，誰來償還思考的代價？",
           "href": "/articles/ai-cognitive-debt.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 向世界綻放，向內守護初心 →",
+          "href": "/articles/captains-log-003.html"
         }
       ],
       "readingPaths": [],
