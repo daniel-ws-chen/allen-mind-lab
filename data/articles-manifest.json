@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-27T03:14:33.437Z",
+  "generatedAt": "2026-12-28T14:55:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,9 +14,9 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 131,
+    "total": 132,
     "ot": 41,
-    "mind": 20,
+    "mind": 21,
     "pbs": 30,
     "education": 31,
     "management": 56,
@@ -118,6 +118,54 @@
   },
   "articles": [
     {
+      "slug": "human-centered-ai-resilience",
+      "title": "如何在 AI 協作的洪流中，保有主控性與心理健康韌性",
+      "summary": "從 AI 額度不足、過剩及社會比較所引發的三種焦慮出發，結合人本 AI、心理學與職能治療觀點，探討如何維護自我價值、心理韌性、職能平衡與生活自主性。",
+      "date": "2026-12-28",
+      "domains": [
+        "mind"
+      ],
+      "primaryDomain": "mind",
+      "crossDomains": [],
+      "tag": "Mind & Well-being",
+      "cardMeta": "2026.12.28 · Mind & Well-being",
+      "keywords": [
+        "第132篇",
+        "人本 AI",
+        "Human-Centered AI",
+        "AI 額度焦慮",
+        "稀缺性焦慮",
+        "浪費性焦慮",
+        "仿效性焦慮",
+        "心理韌性",
+        "AI 協作",
+        "心理健康",
+        "職能平衡",
+        "自我價值",
+        "生活自主性",
+        "社會比較",
+        "自我決定理論"
+      ],
+      "articlePath": "/articles/human-centered-ai-resilience.html",
+      "order": -132,
+      "canonical": "https://allenmindlab.com/articles/human-centered-ai-resilience",
+      "hero": "/images/articles/aml-132-human-centered-ai.webp",
+      "ogImage": "/images/articles/aml-132-human-centered-ai.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 認知負債：當我們向AI借來智慧，誰來償還思考的代價？",
+          "href": "/articles/ai-cognitive-debt.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false
+    },
+    {
       "slug": "ai-cognitive-debt",
       "title": "認知負債：當我們向AI借來智慧，誰來償還思考的代價？",
       "summary": "從認知卸載與認知負債研究出發，提出 AML 認知資產管理模型，探討如何透過人機協作累積認知複利、善用效率紅利，建立兼顧能力成長與生活福祉的認知永續觀。",
@@ -159,6 +207,11 @@
           "kind": "previous",
           "label": "上一篇 ← AI 協作教學創新模式",
           "href": "/articles/ai-collaborative-teaching-model.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 如何在 AI 協作的洪流中，保有主控性與心理健康韌性 →",
+          "href": "/articles/human-centered-ai-resilience.html"
         }
       ],
       "readingPaths": [],
