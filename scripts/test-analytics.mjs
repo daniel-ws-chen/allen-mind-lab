@@ -11,12 +11,12 @@ const prep=(sql,args=[])=>({bind:(...v)=>prep(sql,v),first:async()=>db.prepare(s
 const manifest={articles:[{articlePath:'/articles/a.html',title:'測試文章',domains:['ai','ot']}],halls:{ai:'AI',ot:'OT'}};
 const dir=mkdtempSync(join(tmpdir(),'aml-analytics-'));
 try{
-  mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
+  mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'comics'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
   const html='<html><head></head><body>example</body></html>';
-  for(const p of ['index.html','articles/a.html','secret-garden/captains-chamber/index.html'])writeFileSync(join(dir,p),html);
-  writeFileSync(join(dir,'sitemap.xml'),'<loc>https://allenmindlab.com/</loc><loc>https://allenmindlab.com/secret-garden/captains-chamber/</loc>');
+  for(const p of ['index.html','articles/a.html','comics/01-noon-nap.html','secret-garden/captains-chamber/index.html'])writeFileSync(join(dir,p),html);
+  writeFileSync(join(dir,'sitemap.xml'),'<loc>https://allenmindlab.com/</loc><loc>https://allenmindlab.com/comics/01-noon-nap</loc><loc>https://allenmindlab.com/secret-garden/captains-chamber/</loc>');
   writeFileSync(join(dir,'data/articles-manifest.json'),JSON.stringify(manifest));
-  assert.deepEqual(buildAnalytics(dir),{pages:2,articles:1});
+  assert.deepEqual(buildAnalytics(dir),{pages:3,articles:1});
   assert.match(readFileSync(join(dir,'articles/a.html'),'utf8'),/data-aml-analytics-path="\/articles\/a"/);
   assert.equal(readFileSync(join(dir,'secret-garden/captains-chamber/index.html'),'utf8'),html);
   const pages=JSON.parse(readFileSync(join(dir,'data/analytics-pages.json'),'utf8'));
@@ -52,6 +52,11 @@ try{
   assert.equal(summary.halls[0].views,2);assert.equal(summary.halls[1].views,2);
   assert.equal(summary.trend.at(-1).halls.ai,2);assert.equal(summary.rankings[0].title,'測試文章');
   assert.equal((await (await handleAnalytics(req('summary?period=30days'),env)).json()).total,3);
+  assert.equal((await handleAnalytics(post('/comics/01-noon-nap'),env)).status,200);
+  assert.deepEqual(await (await handleAnalytics(req('count?path=%2Fcomics%2F01-noon-nap'),env)).json(),{ok:true,views:1});
+  assert.equal((await handleAnalytics(req('count?path=%2Fcomics%2Fmissing'),env)).status,404);
+  const afterComic=await (await handleAnalytics(req('summary?period=all'),env)).json();
+  assert.equal(afterComic.total,4);assert.equal(afterComic.articleViews,2);assert.equal(afterComic.articleCount,1);assert.equal(afterComic.rankings.length,1);
   assert.equal((await handleAnalytics(req('summary?period=invalid'),env)).status,400);
   assert.deepEqual(db.prepare('PRAGMA table_info(analytics_daily)').all().map(r=>r.name),['day','path','kind','views']);
   console.log('PASS: public allowlist, private exclusion, date boundary, API aggregation, cross-hall totals, bot/GPC/origin/rate-limit filtering, no identity columns, missing binding fallback');

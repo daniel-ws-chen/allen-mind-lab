@@ -56,7 +56,7 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
     if(endpoint==='count') {
       const path=url.searchParams.get('path')||'';
       const pages=await assetJson(env,url,'/data/analytics-pages.json');
-      if(pages[path]!=='article') return json({ok:false},404);
+      if(pages[path]!=='article' && !(pages[path]==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path))) return json({ok:false},404);
       const row=await db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE path=?').bind(path).first();
       return json({ok:true,views:Number(row.views)});
     }

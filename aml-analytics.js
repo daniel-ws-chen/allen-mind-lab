@@ -17,16 +17,18 @@
   }
   const e=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el};
   const article=script.dataset.amlAnalyticsType==='article';
+  const comic=script.dataset.amlAnalyticsType==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path);
   let count;
   async function updateCount(){
     if(!count)return;
-    try{const data=await api('count?path='+encodeURIComponent(path)); count.textContent='累計文章點閱 '+fmt(data.views)+' 次';}
-    catch{count.textContent='文章點閱統計暫未啟用或無法取得';}
+    try{const data=await api('count?path='+encodeURIComponent(path)); count.textContent=(comic?'累計漫畫瀏覽 ':'累計文章點閱 ')+fmt(data.views)+' 次';}
+    catch{count.textContent=comic?'漫畫瀏覽統計暫時無法取得':'文章點閱統計暫未啟用或無法取得';}
   }
   if(article){
     const footer=document.querySelector('.aml-article-footer-nav');
     if(footer){count=e('p', '載入文章點閱統計…','aml-analytics-count');footer.before(count);updateCount();}
   }
+  if(comic){count=document.querySelector('[data-aml-comic-count]');updateCount();}
   // Read-only homepage total; use the identical dataset as the library dashboard.
   const homeTotal=document.querySelector('[data-aml-analytics-total]');
   let homeTotalSerial=0;
