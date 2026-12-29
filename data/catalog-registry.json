@@ -628,6 +628,18 @@
       "date": "2026-12-28"
     },
     {
+      "id": "COM-004",
+      "kind": "comic",
+      "title": "種花種到國際舞台",
+      "url": "/comics/04-garden-goes-global.html",
+      "domains": [
+        "notes",
+        "captains-log"
+      ],
+      "summary": "澳洲與捷克的朋友相繼來信，鼓舞園丁勇敢走向世界；獲得 CSSDA 正式提名後，艦長意外開始拉票。",
+      "date": "2026-12-29"
+    },
+    {
       "id": "TOOL-001",
       "kind": "tool",
       "title": "管理風格探索館",

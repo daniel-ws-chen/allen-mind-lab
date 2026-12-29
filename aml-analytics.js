@@ -140,15 +140,32 @@
     for(const d of trend){const row=e('tr');for(const v of all?[d.bucket,fmt(d.total),fmt(d.articles)]:[d.bucket,fmt(d.articles)])row.append(e('td',v));body.append(row);}
     table.append(body);details.append(summary,table);chart.append(graphic,details);
   }
+  function renderComicRankings(data){
+    const list=q('[data-comic-rank]'),context=q('[data-comic-rank-context]');
+    if(!list)return;
+    if(context)context.textContent=period.options[period.selectedIndex].text+' · 全部漫畫';
+    list.replaceChildren();
+    if(!Array.isArray(data.comicRankings)){list.append(e('li','漫畫排行暫未取得','aml-analytics-empty'));return;}
+    const items=data.comicRankings.slice(0,10);
+    if(!items.length){list.append(e('li','此期間尚無漫畫瀏覽紀錄','aml-analytics-empty'));return;}
+    for(const item of items){
+      const li=e('li'),a=e('a',item.title);
+      if(/^\/comics\/[a-z0-9-]+$/.test(item.path))a.href=item.path;
+      li.append(a,e('strong',fmt(item.views)+' 次'));list.append(li);
+    }
+  }
   function render(data,all){
     current=data;
     const values={total:all.total,articleViews:all.articleViews,todayTotal:all.todayTotal,articleCount:all.articleCount};
-    for(const [key,value] of Object.entries(values))cards.querySelector('[data-kpi="'+key+'"]').textContent=fmt(value);
+    for(const [key,value] of Object.entries({...values,comicCount:all.comicCount,comicViews:all.comicViews})){
+      const el=cards.querySelector('[data-kpi="'+key+'"]');
+      if(el)el.textContent=Number.isFinite(value)?fmt(value):'—';
+    }
     const selection=hall.value;
     hall.replaceChildren(new Option('全站／全部館藏','all'));
     for(const h of data.halls)hall.add(new Option(h.name,h.id));
     if([...hall.options].some(o=>o.value===selection))hall.value=selection;
-    renderHalls();renderTrend();ranking();
+    renderHalls();renderTrend();ranking();renderComicRankings(data);
     state.textContent=all.firstDay?'統計自 '+all.firstDay+' 起；資料截至 '+data.day+'（臺北時間）。':'統計已連線，尚無有效點閱。';
   }
   hall.addEventListener('change',()=>{renderTrend();ranking()});
@@ -165,7 +182,7 @@
       current=null;
       state.textContent='統計暫未啟用或無法取得；此處不顯示推估數字。';
       for(const el of cards.querySelectorAll('[data-kpi]'))el.textContent='—';
-      chart.replaceChildren();halls.replaceChildren();rank.replaceChildren();legend.replaceChildren();periodTotal.textContent='—';share.textContent='—';
+      chart.replaceChildren();halls.replaceChildren();rank.replaceChildren();q('[data-comic-rank]')?.replaceChildren();legend.replaceChildren();periodTotal.textContent='—';share.textContent='—';
     }
   }
   dashboardRefresh=refresh;period.addEventListener('change',refresh);refresh();

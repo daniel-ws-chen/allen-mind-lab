@@ -64,23 +64,33 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       const period=url.searchParams.get('period')||'month';
       if(!validPeriod.has(period)) return json({ok:false},400);
       const start=periodStart(period,day);
-      const [manifest,pages,first,counts,trend,today]=await Promise.all([
+      const [manifest,pages,first,counts,trend,today,registry]=await Promise.all([
         assetJson(env,url,'/data/articles-manifest.json'),
         assetJson(env,url,'/data/analytics-pages.json'),
         db.prepare("SELECT value FROM analytics_metadata WHERE key='first_day'").first(),
         db.prepare('SELECT path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY path,kind').bind(start,day).all(),
         db.prepare("SELECT "+(period==='all'||period==='year'?'substr(day,1,7)':'day')+" AS bucket, path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY bucket,path,kind ORDER BY bucket").bind(start,day).all(),
-        db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE day=?').bind(day).first()
+        db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE day=?').bind(day).first(),
+        assetJson(env,url,'/data/catalog-registry.json').catch(()=>null)
       ]);
       const articles=new Map(manifest.articles.map(a=>[a.articlePath.replace(/\.html$/,''),a]));
       const comicPaths=new Set(Object.entries(pages).filter(([path,kind])=>kind==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path)).map(([path])=>path));
-      let total=0, articleViews=0;
+      const comicTitles=new Map((Array.isArray(registry?.publicRecords)?registry.publicRecords:[]).filter(r=>r.kind==='comic'&&typeof r.url==='string'&&typeof r.title==='string').map(r=>[r.url.replace(/\.html$/,''),r.title]));
+      let total=0, articleViews=0, comicViews=0;
+      const comicRankings=[];
       const rankings=[], halls=Object.fromEntries(Object.entries(manifest.halls).map(([id,name])=>[id,{id,name,views:0,articleCount:manifest.articles.filter(a=>a.domains.includes(id)).length}]));
       const fleet=halls['captains-log'];
       if(fleet){fleet.name+='（含動漫）';fleet.comicCount=comicPaths.size;fleet.itemCount=fleet.articleCount+fleet.comicCount;}
       for(const {path,kind,views} of counts.results) {
         total+=Number(views);
-        if(kind!=='article'){if(fleet&&kind==='page'&&comicPaths.has(path))fleet.views+=Number(views);continue;}
+        if(kind!=='article'){
+          if(kind==='page'&&comicPaths.has(path)){
+            const n=Number(views);comicViews+=n;
+            if(fleet)fleet.views+=n;
+            comicRankings.push({path,title:comicTitles.get(path)||path.split('/').pop(),views:n});
+          }
+          continue;
+        }
         articleViews+=Number(views);
         const a=articles.get(path);
         if(!a) continue;
@@ -103,8 +113,9 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
         while(cur<=end) {const bucket=cur.toISOString().slice(0,monthly?7:10);if(!buckets.has(bucket))buckets.set(bucket,{bucket,total:0,articles:0,halls:{}});if(monthly)cur.setUTCMonth(cur.getUTCMonth()+1);else cur.setUTCDate(cur.getUTCDate()+1);}
       }
       rankings.sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
+      comicRankings.sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
       return json({ok:true,period,day,firstDay:first?.value||null,total,articleViews,otherViews:total-articleViews,
-        todayTotal:Number(today.views),articleCount:manifest.articles.length,halls:Object.values(halls),rankings,trend:[...buckets.values()].sort((a,b)=>a.bucket.localeCompare(b.bucket))});
+        todayTotal:Number(today.views),articleCount:manifest.articles.length,comicCount:comicPaths.size,comicViews,comicRankings,halls:Object.values(halls),rankings,trend:[...buckets.values()].sort((a,b)=>a.bucket.localeCompare(b.bucket))});
     }
     return json({ok:false},404);
   } catch (_) {return json({ok:false,status:'unavailable'},503);}

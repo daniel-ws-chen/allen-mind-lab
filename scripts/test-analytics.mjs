@@ -9,6 +9,7 @@ const db=new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('../worker/analytics-schema.sql',import.meta.url),'utf8'));
 const prep=(sql,args=[])=>({bind:(...v)=>prep(sql,v),first:async()=>db.prepare(sql).get(...args),all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>db.prepare(sql).run(...args)});
 const manifest={articles:[{articlePath:'/articles/a.html',title:'測試文章',domains:['ai','ot']},{articlePath:'/articles/captains-log-001.html',title:'航行日誌',domains:['captains-log']}],halls:{ai:'AI',ot:'OT','captains-log':'AML 航行日誌'}};
+const registry={publicRecords:[{kind:'comic',url:'/comics/01-noon-nap.html',title:'說好今天要午睡'},{kind:'comic',url:'/comics/02-dream-coloring.html',title:'夢中的花園著色畫'}]};
 const dir=mkdtempSync(join(tmpdir(),'aml-analytics-'));
 try{
   mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'comics'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
@@ -21,7 +22,7 @@ try{
   assert.equal(readFileSync(join(dir,'secret-garden/captains-chamber/index.html'),'utf8'),html);
   const pages=JSON.parse(readFileSync(join(dir,'data/analytics-pages.json'),'utf8'));
   const env={ANALYTICS_DB:{prepare:prep,batch:async q=>{db.exec('BEGIN');try{for(const x of q)await x.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}},
-    ANALYTICS_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('articles-manifest')?manifest:pages)}};
+    ANALYTICS_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('articles-manifest')?manifest:new URL(req.url).pathname.includes('catalog-registry')?registry:pages)}};
   const req=(endpoint, init)=>new Request('https://allenmindlab.com/api/garden-analytics/'+endpoint,init);
   const post=(path,headers={})=>req('view',{method:'POST',headers:{Origin:'https://allenmindlab.com','Sec-Fetch-Site':'same-origin','Content-Type':'application/json','User-Agent':'Mozilla/5.0','CF-Connecting-IP':'192.0.2.1',...headers},body:JSON.stringify({path})});
   assert.equal(taipeiDay(new Date('2026-12-27T16:00:00Z')),'2026-12-28');
@@ -57,6 +58,7 @@ try{
   assert.equal((await handleAnalytics(req('count?path=%2Fcomics%2Fmissing'),env)).status,404);
   const afterComic=await (await handleAnalytics(req('summary?period=all'),env)).json();
   assert.equal(afterComic.total,4);assert.equal(afterComic.articleViews,2);assert.equal(afterComic.articleCount,2);assert.equal(afterComic.rankings.length,1);
+  assert.equal(afterComic.comicCount,2);assert.equal(afterComic.comicViews,1);assert.deepEqual(afterComic.comicRankings,[{path:'/comics/01-noon-nap',title:'說好今天要午睡',views:1}]);
   assert.equal(afterComic.halls.find(h=>h.id==='captains-log').views,1);
   assert.equal(afterComic.halls.find(h=>h.id==='captains-log').itemCount,3);
   assert.equal(afterComic.trend.at(-1).halls['captains-log'],1);
@@ -66,6 +68,7 @@ try{
   const combined=await (await handleAnalytics(req('summary?period=all'),env)).json();
   assert.equal(combined.total,7);assert.equal(combined.articleViews,3);assert.equal(combined.articleCount,2);
   assert.equal(combined.halls.find(h=>h.id==='captains-log').views,3);assert.equal(combined.trend.at(-1).halls['captains-log'],3);
+  assert.equal(combined.comicViews,2);assert.equal(combined.comicCount,2);assert.equal(combined.comicRankings.length,2);
   assert.equal(combined.rankings.length,2);assert.ok(combined.rankings.every(a=>a.path.startsWith('/articles/')));
   assert.equal((await handleAnalytics(req('summary?period=invalid'),env)).status,400);
   assert.deepEqual(db.prepare('PRAGMA table_info(analytics_daily)').all().map(r=>r.name),['day','path','kind','views']);

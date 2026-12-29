@@ -22,6 +22,8 @@ assert(merged.some(e=>e.catalogId==='DIA-001'&&e.type==='國際交流'));
 assert(merged.some(e=>e.catalogId==='ART-0131'&&e.type==='文章'));
 assert(merged.some(e=>e.catalogId==='LOG-003'&&e.type==='文章'&&e.catalogAliases.includes('ART-0133')));
 assert(merged.some(e=>e.catalogId==='COM-003'&&e.type==='動漫'));
+assert(merged.some(e=>e.catalogId==='COM-004'&&e.type==='動漫'));
+assert(c.count.comic>=4);
 assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'ART-0133','log','captains-log',c.halls)));
 assert(!c.entries.some(e=>globalThis.AMLCatalog.matches(e,'DIA-001','comic','',c.halls)));
 assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'DIA-001','dialogue','education',c.halls)));
