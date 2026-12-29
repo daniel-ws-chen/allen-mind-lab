@@ -3,6 +3,8 @@
 (function(root){
   'use strict';
   const kinds={article:'原創文章',log:'航行日誌',dialogue:'星海共讀',guest:'星海來稿',comic:'動漫',tool:'互動工具',learning:'自主學習',experience:'公開體驗'};
+  const kindEn={article:'Articles',log:'Captain’s Log',dialogue:'Cross-site Reading',guest:'Guest Contributions',comic:'Comics',tool:'Tools',learning:'Learning',experience:'Experiences'};
+  const domainEn={ot:'Occupational Therapy & Human Occupation',pbs:'Positive Behaviour Support',management:'Management & Leadership',education:'Education & Learning',ai:'AI × Practice',mind:'Mind & Well-being',notes:'AML Notes','captains-log':'Captain’s Log'};
   const groups={dialogue:'國際交流',guest:'國際交流',log:'航行日誌',comic:'動漫',tool:'工具',learning:'學習',experience:'體驗'};
   const normalizePath=p=>String(p||'').split(/[?#]/)[0].replace(/\.html$/,'').replace(/\/$/,'')||'/';
   const norm=s=>String(s??'').normalize('NFKC').toLowerCase().trim();
@@ -35,7 +37,7 @@
       for(const alias of e.urlAliases||[]){const k=normalizePath(alias);prior=prior||entries.get(k);entries.delete(k)}
       const type=e.legacyArticle?'文章':groups[e.kind]||'資源';
       const category=e.legacyArticle?(prior?.category||catalog.halls[e.primaryDomain]||kinds[e.kind]):kinds[e.kind];
-      const keys=[prior?.keywords,e.id,...(e.aliases||[]),...(e.keywords||[]),...(e.domains||[]).map(d=>catalog.halls[d]||d),e.author,e.country].filter(Boolean).join(' ');
+      const keys=[prior?.keywords,e.id,...(e.aliases||[]),...(e.keywords||[]),...(e.domains||[]).map(d=>catalog.halls[d]||d),...(e.domains||[]).map(d=>domainEn[d]||''),kindEn[e.kind],e.author,e.country].filter(Boolean).join(' ');
       entries.set(key,{...prior,title:e.title,url:e.url,type,legacyType:prior?.type,kind:e.kind,category,summary:e.summary||prior?.summary||'',keywords:keys,date:e.date||prior?.date||'',catalogId:e.id,catalogAliases:e.aliases||[]});
     }
     const hall=entries.get('/exchange');if(hall)entries.set('/exchange',{...hall,title:'星海交流館 Starbridge Exchange',category:'星海交流館',keywords:String(hall.keywords||'')+' 星海交流館 交流互動館 國際交流 星海來稿 星海共讀 AML 觀點回應'});
@@ -43,7 +45,7 @@
   }
   const matches=(e,query,kind,domain,halls)=>(
     (!kind||e.kind===kind)&&(!domain||e.domains.includes(domain))&&
-    norm(query).split(/\s+/).filter(Boolean).every(t=>norm([e.id,e.legacyNumber?'第'+e.legacyNumber+'篇':'',...(e.aliases||[]),e.title,e.summary,e.author,e.country,...(e.keywords||[]),...e.domains.map(d=>halls[d]||d)].join(' ')).includes(t)));
+    norm(query).split(/\s+/).filter(Boolean).every(t=>norm([e.id,e.legacyNumber?'第'+e.legacyNumber+'篇':'',...(e.aliases||[]),e.title,e.summary,e.author,e.country,...(e.keywords||[]),...e.domains.map(d=>halls[d]||d),...e.domains.map(d=>domainEn[d]||''),kindEn[e.kind]].join(' ')).includes(t)));
   let pending;
   function load(){
     if(!pending)pending=Promise.all(['/data/articles-manifest.json','/data/catalog-registry.json'].map(path=>fetch(path,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog unavailable');return r.json()}))).then(([m,r])=>build(m,r)).catch(err=>{pending=null;throw err});
@@ -54,8 +56,8 @@
     document.querySelectorAll('[data-catalog-count]').forEach(n=>{const k=n.dataset.catalogCount;n.textContent=Number.isInteger(catalog.count[k])?String(catalog.count[k]):'—'});
     const section=document.getElementById('master-catalog');if(!section)return;
     const q=section.querySelector('#catalog-query'),kind=section.querySelector('#catalog-kind'),domain=section.querySelector('#catalog-domain'),result=section.querySelector('#catalog-results'),status=section.querySelector('#catalog-status'),more=section.querySelector('#catalog-more');
-    for(const [k,v] of Object.entries(kinds)){const o=el('option',v);o.value=k;kind.append(o)}
-    for(const [k,v] of Object.entries(catalog.halls)){const o=el('option',v);o.value=k;domain.append(o)}
+    for(const [k,v] of Object.entries(kinds)){const o=el('option',v+' · '+kindEn[k]);o.value=k;kind.append(o)}
+    for(const [k,v] of Object.entries(catalog.halls)){const o=el('option',v+(domainEn[k]?' · '+domainEn[k]:''));o.value=k;domain.append(o)}
     let limit=12;
     function render(reset){
       if(reset)limit=12;

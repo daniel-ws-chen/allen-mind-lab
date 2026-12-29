@@ -27,3 +27,8 @@ assert(!c.entries.some(e=>globalThis.AMLCatalog.matches(e,'DIA-001','comic','',c
 assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'DIA-001','dialogue','education',c.halls)));
 for(const e of old)assert(merged.some(x=>globalThis.AMLCatalog.normalizePath(x.url)===globalThis.AMLCatalog.normalizePath(e.url)||registry.publicRecords.some(r=>(r.urlAliases||[]).includes(e.url)&&x.url===r.url)),'Lost search destination '+e.url);
 console.log(JSON.stringify(c.count,null,2));
+
+assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'guest contributions','guest','',c.halls))===c.entries.some(e=>e.kind==='guest'));
+assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'Management','article','management',c.halls)));
+assert(c.entries.some(e=>globalThis.AMLCatalog.matches(e,'Cross-site Reading','dialogue','',c.halls)));
+assert(merged.some(e=>e.catalogId==='DIA-001'&&e.keywords.includes('Cross-site Reading')));
