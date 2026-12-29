@@ -222,7 +222,7 @@ const loadAmlArticleManifest = (() => {
       library.after(log);
     });
     const order = [
-      {href:'/articles.html', label:'探索主題館藏', className:'aml-collection-entry aml-collection-entry--overview'},
+      {href:'/articles.html', label:'總館藏', className:'aml-collection-entry aml-collection-entry--overview'},
       {href:'/ot.html', label:'職能治療與人類職能', className:'aml-collection-entry aml-collection-entry--core aml-collection-entry--core-start'},
       {href:'/mind.html', label:'身心與福祉', className:'aml-collection-entry aml-collection-entry--core'},
       {href:'/pbs.html', label:'PBS 正向行為支持', className:'aml-collection-entry aml-collection-entry--core'},
@@ -231,7 +231,7 @@ const loadAmlArticleManifest = (() => {
       {href:'/ai.html', label:'AI × 實務', className:'aml-collection-entry aml-collection-entry--core'},
       {href:'/notes.html', label:'AML 小品集', className:'aml-collection-entry aml-collection-entry--notes'},
       {href:'/captains-log.html', label:'AML 航行日誌', className:'aml-collection-entry aml-collection-entry--log'},
-      {href:'/library.html', label:'搜尋全部文章', className:'aml-collection-entry aml-collection-entry--library'}
+      {href:'/library.html', label:'完整館藏搜尋', className:'aml-collection-entry aml-collection-entry--library'}
     ];
 
     document.querySelectorAll('.aml-desktop-links .aml-nav-group').forEach((details) => {
@@ -1900,3 +1900,41 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
     .then(([module,manifest])=>module.mountArticle(manifest))
     .catch(()=>console.warn('AML article collection unavailable'));
 }
+
+/* AML 4.1 — concise bilingual wayfinding, after public navigation normalization. */
+(function(){
+  const sections={'關於 AML':'About','主題館藏':'Library','閱讀路徑':'Reading','進階自學室':'Self-study','互動實驗室':'Lab','資源與聯繫':'Resources'};
+  const links={'/articles':'Knowledge Library','/library':'Catalog Search','/reading-paths':'Reading Pathways','/self-study':'Self-study Hub','/tools':'Interactive Lab','/exchange':'Starbridge Exchange','/contribute':'Submissions','/about':'About AML','/contact':'Contact','/resources':'Resources'};
+  const publicPages=new Set(['/','/index','/about','/articles','/library','/search','/ot','/pbs','/mind','/education','/management','/ai','/notes','/captains-log','/exchange','/exchange-001','/comics','/contribute','/contact','/resources','/reading-paths','/self-study','/tools','/research','/recognition','/publications','/speaking','/wish','/publishing-partnerships','/latest','/my-aml','/site-map','/privacy','/terms']);
+  const key=p=>(p||'').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+  function annotate(){
+    const path=key(location.pathname);
+    if(!publicPages.has(path)&&!/^\/articles\/[a-z0-9-]+$/.test(path)&&!/^\/[a-z0-9-]+-(?:learning|self-study)$/.test(path))return;
+    if(document.querySelector('meta[name="robots"][content*="noindex"]'))return;
+    const style=document.createElement('style');style.id='aml-bilingual-nav-style';
+    if(!document.getElementById(style.id)){
+      style.textContent=`
+      .aml-nav-caption{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:middle;gap:3px;line-height:1.15}
+      .aml-nav-caption small{font-size:.7rem;font-weight:500;line-height:1.15;letter-spacing:.015em;text-transform:none;color:inherit}
+      .aml-nav-group summary .aml-nav-caption{gap:3px;align-items:center}
+      .aml-nav-panel a .aml-nav-caption{white-space:normal;overflow-wrap:anywhere}
+      .aml-nav-panel a .aml-nav-caption small{font-size:.76rem}
+      .aml-mobile-menu .aml-mobile-label .aml-nav-caption{flex-direction:row;align-items:baseline;gap:7px;flex-wrap:wrap}
+      .aml-mobile-menu .aml-nav-caption small{font-size:.76rem}
+      `;
+      document.head.append(style);
+    }
+    function add(el,en){
+      if(!en||el.querySelector('.aml-nav-caption'))return;
+      const label=(el.textContent||'').trim();
+      const group=document.createElement('span');group.className='aml-nav-caption';
+      const zh=document.createElement('span');zh.textContent=label;
+      const english=document.createElement('small');english.lang='en';english.textContent=en;
+      group.append(zh,english);el.replaceChildren(group);
+    }
+    document.querySelectorAll('.aml-desktop-links .aml-nav-group > summary,.aml-mobile-menu .aml-mobile-label').forEach(el=>add(el,sections[el.textContent.trim()]));
+    document.querySelectorAll('.aml-nav-panel a[href],.aml-mobile-menu a[href]').forEach(a=>add(a,links[key(a.getAttribute('href'))]));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(annotate),{once:true});
+  else requestAnimationFrame(annotate);
+})();
