@@ -468,7 +468,11 @@
 #browse-articles > .eyebrow, #articles > .eyebrow, .aml-curated__head .eyebrow{color:#765523}
 #browse-articles > .lead, .aml-curated__head > p{color:#505e66}
 </style>
-</head>
+<style>
+.catalog-section{max-width:1180px;margin:28px auto;padding:clamp(20px,4vw,36px);border:1px solid #bdcec5;border-radius:18px;background:#f5f8f4;color:#173b35}
+.catalog-section h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.35;margin:0 0 8px}.catalog-section p{line-height:1.7;margin:0 0 14px}.catalog-section a{color:#173b35}.catalog-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:16px 0}.catalog-kpis div{background:#fff;border:1px solid #c6d7cb;border-radius:12px;padding:15px;min-width:0}.catalog-kpis strong{display:block;font-size:1.8rem;line-height:1.4;color:#18483b;font-variant-numeric:tabular-nums}.catalog-kpis span{font-size:.88rem;color:#36534d}.catalog-form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end;margin:18px 0}.catalog-form label{display:flex;flex-direction:column;gap:5px;font-weight:700;min-width:0}.catalog-form input,.catalog-form select{width:100%;min-height:44px;font:inherit;background:#fff;border:1px solid #668476;border-radius:8px;padding:8px;color:#173b35}.catalog-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.catalog-result{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #c6d7cb;padding:16px;border-radius:12px;text-decoration:none;overflow-wrap:anywhere;min-width:0}.catalog-result:hover{border-color:#476f5e;box-shadow:0 3px 12px #183b351a}.catalog-result strong{font-size:1.1rem;line-height:1.5}.catalog-result p{font-size:.9rem;margin:0;color:#435c51}.catalog-meta{font-size:.78rem;color:#466357}.catalog-section button{min-height:44px;padding:10px 18px;background:#18483b;color:#fff;font:inherit;font-weight:700;border:0;border-radius:8px;margin-top:14px}.catalog-section [hidden]{display:none!important}.catalog-section :is(a,button,input,select):focus-visible{outline:3px solid #917130;outline-offset:3px}.catalog-note{font-size:.88rem;color:#435c51}.catalog-section details>summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}.catalog-lead-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.catalog-section{margin:20px 4vw}.catalog-form,.catalog-results{grid-template-columns:1fr}.catalog-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body>
 <a class="aml-skip-link" href="#aml-main">跳到主要內容</a>
 <nav aria-label="主要導覽" class="aml-global-nav"><a class="aml-brand" href="/index.html">ALLEN MIND LAB</a><div class="aml-desktop-links">
@@ -481,13 +485,13 @@
 <main id="aml-main" tabindex="-1">
 <header class="hero aml-library-search-hero">
 <div class="eyebrow">Complete Library · 完整館藏</div>
-<h1>所有文章，都在這裡。</h1>
-<p>搜尋標題、摘要與關鍵字，或依主題篩選，找到此刻需要的知識。<a class="aml-library-picks-link" href="#aml-curated-title">探索本期精選 →</a></p>
+<h1>探索 AML 完整館藏</h1>
+<p>依館藏編碼、作品形式與主題搜尋；下方保留原有文章搜尋、精選及閱讀統計。<a class="aml-library-picks-link" href="#aml-curated-title">探索本期精選 →</a></p>
 </header><div class="aml-library-switch" role="navigation" aria-label="館藏探索入口"><div class="aml-library-switch__inner"><a href="/articles.html"><strong>主題館藏</strong><small>依興趣探索</small></a><a href="/library.html" aria-current="page"><strong>完整館藏</strong><small>依關鍵字搜尋</small></a><a href="/reading-paths.html"><strong>閱讀路徑</strong><small>依需求深入</small></a></div></div>
 
 
 
-<section class="aml-analytics" id="garden-analytics" data-aml-analytics-dashboard aria-labelledby="garden-analytics-title">
+<section class="catalog-section" id="master-catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">AML 統一館藏索引</h2><p>搜尋永久編碼、文章主題、國際交流、動漫、工具及學習資源。</p><div class="catalog-kpis"><div><span>既有文章（含日誌）</span><strong data-catalog-count="original">—</strong></div><div><span>國際交流作品</span><strong data-catalog-count="exchange">—</strong></div><div><span>動漫作品</span><strong data-catalog-count="comic">—</strong></div><div><span>互動工具</span><strong data-catalog-count="tool">—</strong></div><div><span>自主學習資源</span><strong data-catalog-count="learning">—</strong></div><div><span>公開體驗</span><strong data-catalog-count="experience">—</strong></div></div><p class="catalog-note">以上為已登錄公開作品數，既有文章含航行日誌；跨領域作品只計一次，未刊登作品及私人空間不列入。閱讀量與原始歷史統計維持下方既有定義。</p><details open><summary>依編碼、形式與領域搜尋</summary><form id="catalog-form" class="catalog-form" role="search"><label for="catalog-query">關鍵字或館藏編碼<input id="catalog-query" type="search" placeholder="例如 ART-0131、DIA-001、PBS"></label><label for="catalog-kind">作品形式<select id="catalog-kind"><option value="">全部作品</option></select></label><label for="catalog-domain">主題領域<select id="catalog-domain"><option value="">全部領域</option></select></label></form><p id="catalog-status" role="status" aria-live="polite">正在載入統一館藏…</p><div id="catalog-results" class="catalog-results"></div><button type="button" id="catalog-more" hidden>顯示更多館藏</button><noscript><p>請使用 <a href="/exchange.html">星海交流館</a> 或下方原有文章館藏。</p></noscript></details></section><section class="aml-analytics" id="garden-analytics" data-aml-analytics-dashboard aria-labelledby="garden-analytics-title">
 <header class="aml-analytics-header"><div><h2 id="garden-analytics-title">花園數據觀測站</h2><p class="aml-analytics-subtitle">AML Garden Analytics</p></div><p data-state role="status" aria-live="polite">正在取得統計…</p></header>
 <div class="aml-analytics-kpis" data-cards>
 <div><span>累計網站瀏覽</span><strong data-kpi="total">—</strong><small>次</small></div>
@@ -642,5 +646,5 @@ try{
 </script>
 <script defer="" src="/aml-site.js?v=20261126-lab2"></script>
 <script defer="" src="/aml-domain-sync.js"></script>
-</body>
+<script defer src="/aml-catalog.js?v=4.1"></script></body>
 </html>
