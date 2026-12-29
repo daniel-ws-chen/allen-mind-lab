@@ -87,9 +87,12 @@ jobs:
             for(const path of routes){
               await go(path);
               await check('Desktop cooperation menu '+path,async()=>{
-                const group=page.locator('.aml-desktop-links .aml-nav-group').filter({has:page.locator('summary').filter({hasText:/^資源與聯繫$/})});
+                const group=page.locator('.aml-desktop-links .aml-nav-group').filter({has:page.locator('a[href="/contact.html"]')});
                 assert.equal(await group.count(),1);
                 const summary=group.locator('summary');
+                await summary.locator('small[lang="en"]').waitFor({state:'visible'});
+                assert.equal(await summary.locator('.aml-nav-caption > span').textContent(),'資源與聯繫');
+                assert.equal(await summary.locator('small[lang="en"]').textContent(),'Resources');
                 if(!await group.evaluate(e=>e.open)) await summary.click();
                 for(const href of routes){
                   const link=group.locator('a[href="'+href+'"]');
@@ -105,6 +108,9 @@ jobs:
                 const toggle=page.locator('.aml-menu-toggle').first();
                 if(await toggle.getAttribute('aria-expanded')!=='true') await toggle.click();
                 const menu=page.locator('.aml-mobile-menu').first();
+                const english=menu.locator('.aml-mobile-label small[lang="en"]').filter({hasText:/^Resources$/});
+                await english.waitFor({state:'visible'});
+                assert.equal(await english.count(),1);
                 for(const href of routes){
                   const link=menu.locator('a[href="'+href+'"]');
                   assert.equal(await link.count(),1,href);
@@ -124,7 +130,9 @@ jobs:
             });
             await go('/contribute.html');
             await check('Contribution and collaboration templates',async()=>{
-              const links=await checkLinks(4);
+              const links=await checkLinks(5);
+              assert(links.map(x=>new URL(x)).some(x=>x.protocol==='mailto:'&&x.searchParams.get('subject')==='AML International Submission'));
+              assert(await page.locator('#international-submissions').isVisible());
               const gmail=links.map(x=>new URL(x)).filter(x=>x.protocol==='https:');
               assert(gmail.some(x=>x.searchParams.get('su')?.includes('投稿')));
               assert(gmail.some(x=>x.searchParams.get('su')?.includes('協作')));
