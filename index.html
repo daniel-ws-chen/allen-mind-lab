@@ -1432,19 +1432,18 @@ document.addEventListener('error',event=>{
 }
 </style>
 <style id="aml-cssda-vote-style">
-  /* Temporary CSSDA nomination: in document flow, clear of map hotspots. */
-  .aml-cssda-vote[hidden]{display:none!important}
+  /* CSSDA nomination status: in document flow, clear of map hotspots. */
   .aml-cssda-vote{display:flex;justify-content:flex-end;margin:12px 0 8px}
   .aml-cssda-vote a{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:60px;padding:8px 15px 8px 8px;border:1px solid #d8d2c4;border-radius:16px;background:#fffdf9;color:#182f38;text-decoration:none;line-height:1.4;box-shadow:0 3px 12px rgba(20,54,58,.06)}
   .aml-cssda-vote a:hover{background:#f4efe4;border-color:#9a783e}
   .aml-cssda-vote a:focus-visible{outline:3px solid #315d8b;outline-offset:3px}
-  .aml-cssda-vote img{display:block;flex:none;width:64px;height:64px}
-  .aml-cssda-vote img[hidden]{display:none}
+  .aml-cssda-vote .aml-cssda-badge{box-sizing:border-box;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid #d8d2c4;border-radius:10px;color:#182f38;background:#f4efe4;line-height:1.15;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+  .aml-cssda-vote .aml-cssda-badge small{font-size:.55rem;letter-spacing:.04em;margin-top:3px}
   .aml-cssda-vote span{min-width:0}
   .aml-cssda-vote strong,.aml-cssda-vote small{display:block}
   .aml-cssda-vote strong{font-size:.95rem}
   .aml-cssda-vote small{font-size:.79rem;color:#405456;margin-top:3px}
-  @media(max-width:760px){.aml-cssda-vote{justify-content:center;margin:12px auto}.aml-cssda-vote a{padding:8px 12px;gap:10px}.aml-cssda-vote img{width:52px;height:52px}}
+  @media(max-width:760px){.aml-cssda-vote{justify-content:center;margin:12px auto}.aml-cssda-vote a{padding:8px 12px;gap:10px}.aml-cssda-vote .aml-cssda-badge{width:52px;height:52px;font-size:.8rem}}
 </style>
 <style id="aml-home-comics-style">
 .aml-home-comics{padding:36px 5vw 42px;background:#f7f4ec}
@@ -1495,34 +1494,13 @@ document.addEventListener('error',event=>{
       </a>
     </div>
   </nav>
-  <!-- CSSDA official nomination: voting invitation, not an award claim. -->
-  <div class="aml-cssda-vote" id="amlCssdaVote" hidden>
-    <a href="https://www.cssdesignawards.com/sites/allen-mind-lab/51288/" aria-label="CSS Design Awards 國際設計競賽提名，前往官方頁面投票支持 AML / Vote for Allen Mind Lab">
-      <img data-src="https://www.cssdesignawards.com/images/2024/monogram/cssda-nominee-dark-vote.svg" width="64" height="64" alt="" decoding="async" referrerpolicy="no-referrer"/>
-      <span><strong>CSSDA 國際設計獎提名｜邀請投票</strong><small lang="en">CSS Design Awards Nominee · Vote here</small></span>
+  <!-- CSSDA official nomination: judging status, not an award claim. -->
+  <div class="aml-cssda-vote" id="amlCssdaVote">
+    <a href="https://www.cssdesignawards.com/sites/allen-mind-lab/51288/" aria-label="CSS Design Awards 國際設計競賽提名，感謝支持・國際評審進行中，查看官方參賽作品 / Thank you for your support · Judging in progress · View nominated site">
+      <span class="aml-cssda-badge" aria-hidden="true">CSSDA<small>NOMINEE</small></span>
+      <span><strong>感謝支持・國際評審進行中</strong><small lang="en">CSS Design Awards Nominee · Judging in progress</small></span>
     </a>
   </div>
-  <script id="aml-cssda-vote-timer">
-  (() => {
-    const banner = document.getElementById('amlCssdaVote');
-    if (!banner) return;
-    // Conservative cutoff derived from CSSDA's live countdown observed 2026-12-29.
-    const cutoff = Date.parse('2027-01-02T14:25:00+08:00');
-    const badge = banner.querySelector('img');
-    const refresh = () => {
-      const active = Date.now() < cutoff;
-      banner.hidden = !active;
-      if (active && badge && !badge.hasAttribute('src')) {
-        badge.addEventListener('error', () => { badge.hidden = true; }, {once:true});
-        badge.src = badge.dataset.src;
-      }
-      if (!active) clearInterval(timer);
-    };
-    const timer = window.setInterval(refresh, 30000);
-    refresh();
-    document.addEventListener('visibilitychange', refresh);
-  })();
-  </script>
   <div class="aml-route-cards" aria-label="手機版 AML 分館入口">
     <a href="/articles.html"><div><strong>📖 我想探索知識館藏</strong><span>從主題館藏開始</span></div><b>→</b></a>
     <a class="aml-route-card--guided" href="/reading-paths.html"><div><strong>🧭 我想找一條適合的閱讀路徑</strong><span>四大探索方向・八條閱讀航線</span></div><b>→</b></a>
