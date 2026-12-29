@@ -21,8 +21,8 @@
       const ident=registry.articleIdentities[a.slug];
       // New articles without assignment have a stable slug lookup; shown as pending,
       // never guessing their historical number. Release process registers final ID.
-      const kind=a.primaryDomain==='captains-log'?'log':'article';
-      insert({id:ident?.id||'ART-S-'+a.slug.toUpperCase(),aliases:ident?.aliases||[],legacyNumber:ident?.legacyNumber??null,pendingId:!ident,kind,legacyArticle:true,title:a.title,summary:a.summary||'',url:a.articlePath,domains:a.domains||[],primaryDomain:a.primaryDomain,date:a.date,author:'Allen Mind Lab',keywords:a.keywords||[],readingPaths:a.readingPaths||[],series:a.series||[],featured:a.featured===true});
+      const kind=a.primaryDomain==='captains-log'?'log':a.kind==='guest'?'guest':'article';
+      insert({id:ident?.id||'ART-S-'+a.slug.toUpperCase(),aliases:ident?.aliases||[],legacyNumber:ident?.legacyNumber??null,pendingId:!ident,kind,legacyArticle:true,title:a.title,summary:a.summary||'',url:a.articlePath,domains:a.domains||[],primaryDomain:a.primaryDomain,date:a.date,author:a.author||'Allen Mind Lab',country:a.country||'',keywords:a.keywords||[],readingPaths:a.readingPaths||[],series:a.series||[],featured:a.featured===true});
     }
     for(const e of registry.publicRecords)insert({...e,legacyArticle:false,aliases:e.aliases||[],domains:e.domains||[],keywords:e.keywords||[]});
     const count={total:entries.length,original:entries.filter(e=>e.legacyArticle).length};for(const k of Object.keys(kinds))count[k]=entries.filter(e=>e.kind===k).length;

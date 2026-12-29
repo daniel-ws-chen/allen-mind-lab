@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
 <channel>
+    <item>
+      <title>提醒不是規定：從個人自律走向友善的職場健康文化</title>
+      <link>https://allenmindlab.com/articles/workplace-movement-breaks</link>
+      <guid isPermaLink="true">https://allenmindlab.com/articles/workplace-movement-breaks</guid>
+      <pubDate>Tue, 29 Dec 2026 13:45:00 GMT</pubDate>
+      <description>捷克 Adam Hron 與 Allen Mind Lab 的首次正式跨國來稿交流，從久坐研究、短暫活動與職場自主性出發，探討如何透過組織支持、可近性及人本設計，讓活動休息自然融入工作日常。</description>
+    </item>
     <item><title>向世界綻放，向內守護初心</title><link>https://allenmindlab.com/articles/captains-log-003</link><guid isPermaLink="true">https://allenmindlab.com/articles/captains-log-003</guid><pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate><description>從全球搜尋能見度到自主流量觀測，AML 逐漸形成多元的知識生態。本文回顧花園成長的航跡，並從人本 AI、心理韌性與永續經營的觀點，探討如何在持續發展的同時守護創作初心。</description></item>
     <item><title>如何在 AI 協作的洪流中，保有主控性與心理健康韌性</title><link>https://allenmindlab.com/articles/human-centered-ai-resilience</link><guid isPermaLink="true">https://allenmindlab.com/articles/human-centered-ai-resilience</guid><pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate><description>從 AI 額度不足、過剩及社會比較所引發的三種焦慮出發，結合人本 AI、心理學與職能治療觀點，探討如何維護自我價值、心理韌性、職能平衡與生活自主性。</description></item>
     <item><title>認知負債：當我們向AI借來智慧，誰來償還思考的代價？</title><link>https://allenmindlab.com/articles/ai-cognitive-debt</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-cognitive-debt</guid><pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate><description>從認知卸載與認知負債研究出發，提出 AML 認知資產管理模型，探討如何透過人機協作累積認知複利、善用效率紅利，建立兼顧能力成長與生活福祉的認知永續觀。</description></item>
@@ -69,7 +76,7 @@
 <link>https://allenmindlab.com/</link>
 <description>Allen Mind Lab｜Notes from the Lab</description>
 <language>zh-TW</language>
-<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 13:45:00 GMT</lastBuildDate>
 <item><title>歷經 25 天的網站閉關修練，無障礙標章 GET！</title><link>https://allenmindlab.com/articles/aml-accessibility-25-days</link><guid isPermaLink="true">https://allenmindlab.com/articles/aml-accessibility-25-days</guid><pubDate>Fri, 30 Oct 2026 16:00:00 GMT</pubDate><description>歷經 25 天的網站閉關修練，AML 正式取得無障礙網站 A 級標章。這段反覆檢測與修正的歷程，也重新提醒我們：網站能看見，不代表每個人都能使用。</description></item>
 <item><title>局部的成功，有時候正是整體困境的開始</title><link>https://allenmindlab.com/articles/local-success-overall-dilemma</link><guid isPermaLink="true">https://allenmindlab.com/articles/local-success-overall-dilemma</guid><pubDate>Wed, 14 Oct 2026 07:00:00 GMT</pubDate><description>從利害關係人管理、整合順序與路徑依賴，探討階段性成功如何影響改革的整體目標。</description></item>
 <item><title>看得見的效率，與看不見的成本</title><link>https://allenmindlab.com/articles/visible-efficiency-hidden-costs</link><guid isPermaLink="true">https://allenmindlab.com/articles/visible-efficiency-hidden-costs</guid><pubDate>Wed, 14 Oct 2026 04:00:00 GMT</pubDate><description>從虛構企業情境，重新思考數位管理、隱形工作成本與組織整體效率。</description></item>

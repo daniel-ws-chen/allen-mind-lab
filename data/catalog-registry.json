@@ -572,6 +572,13 @@
     "why-learn-statistics-in-ai-era": {
       "id": "ART-L100",
       "aliases": []
+    },
+    "workplace-movement-breaks": {
+      "id": "SE-001",
+      "aliases": [
+        "ART-0134"
+      ],
+      "legacyNumber": 134
     }
   },
   "publicRecords": [

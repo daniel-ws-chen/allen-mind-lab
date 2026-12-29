@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-28T15:35:00.000Z",
+  "generatedAt": "2026-12-29T13:45:00.000Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,9 +14,9 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 133,
-    "ot": 41,
-    "mind": 21,
+    "total": 134,
+    "ot": 42,
+    "mind": 22,
     "pbs": 30,
     "education": 31,
     "management": 56,
@@ -119,6 +119,61 @@
   },
   "articles": [
     {
+      "slug": "workplace-movement-breaks",
+      "title": "提醒不是規定：從個人自律走向友善的職場健康文化",
+      "summary": "捷克 Adam Hron 與 Allen Mind Lab 的首次正式跨國來稿交流，從久坐研究、短暫活動與職場自主性出發，探討如何透過組織支持、可近性及人本設計，讓活動休息自然融入工作日常。",
+      "date": "2026-12-29",
+      "domains": [
+        "mind",
+        "ot"
+      ],
+      "primaryDomain": "mind",
+      "crossDomains": [
+        "ot"
+      ],
+      "tag": "Mind & Well-being × OT & Human Occupation",
+      "cardMeta": "2026.12.29 · Mind & Well-being × OT & Human Occupation",
+      "keywords": [
+        "第134篇",
+        "星海來稿",
+        "國際交流",
+        "臺灣",
+        "捷克",
+        "Adam Hron",
+        "HRON Recovery",
+        "職場健康",
+        "久坐",
+        "活動休息",
+        "組織支持",
+        "職能治療",
+        "工作自主性",
+        "bilingual",
+        "workplace movement breaks",
+        "A reminder is not a rule: Making movement breaks fit the workday"
+      ],
+      "articlePath": "/articles/workplace-movement-breaks.html",
+      "order": -134,
+      "canonical": "https://allenmindlab.com/articles/workplace-movement-breaks",
+      "hero": "/images/articles/workplace-movement-breaks-hero.webp",
+      "ogImage": "/images/articles/workplace-movement-breaks-hero.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 向世界綻放，向內守護初心",
+          "href": "/articles/captains-log-003.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false,
+      "kind": "guest",
+      "author": "Adam Hron",
+      "country": "捷克 Czech Republic",
+      "englishTitle": "A reminder is not a rule: Making movement breaks fit the workday"
+    },
+    {
       "slug": "captains-log-003",
       "title": "向世界綻放，向內守護初心",
       "summary": "從全球搜尋能見度到自主流量觀測，AML 逐漸形成多元的知識生態。本文回顧花園成長的航跡，並從人本 AI、心理韌性與永續經營的觀點，探討如何在持續發展的同時守護創作初心。",
@@ -160,6 +215,11 @@
           "kind": "previous",
           "label": "上一篇 ← 如何在 AI 協作的洪流中，保有主控性與心理健康韌性",
           "href": "/articles/human-centered-ai-resilience.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 提醒不是規定：從個人自律走向友善的職場健康文化 →",
+          "href": "/articles/workplace-movement-breaks.html"
         }
       ],
       "readingPaths": []
