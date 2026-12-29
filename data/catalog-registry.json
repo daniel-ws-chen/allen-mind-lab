@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": "1.0",
+  "articleSource": "/data/articles-manifest.json",
+  "articleIdentities": {
+    "aac-more-than-speech": {
+      "id": "ART-L001",
+      "aliases": []
+    },
+    "adhd-adolescent-development-support": {
+      "id": "ART-L002",
+      "aliases": []
+    },
+    "adult-adhd-sensory-processing": {
+      "id": "ART-L003",
+      "aliases": []
+    },
+    "ai-agent-business-trust": {
+      "id": "ART-0122",
+      "aliases": [],
+      "legacyNumber": 122
+    },
+    "ai-cognitive-debt": {
+      "id": "ART-0131",
+      "aliases": [],
+      "legacyNumber": 131
+    },
+    "ai-collaborative-teaching-model": {
+      "id": "ART-0130",
+      "aliases": [],
+      "legacyNumber": 130
+    },
+    "ai-cultivation-inner-life": {
+      "id": "ART-L004",
+      "aliases": []
+    },
+    "ai-demographics-change-management": {
+      "id": "ART-0121",
+      "aliases": [],
+      "legacyNumber": 121
+    },
+    "ai-era-teaching-learning": {
+      "id": "ART-L005",
+      "aliases": []
+    },
+    "ai-era-workplace-skills-new-challenge": {
+      "id": "ART-0102",
+      "aliases": [],
+      "legacyNumber": 102
+    },
+    "ai-human-civilization": {
+      "id": "ART-0128",
+      "aliases": [],
+      "legacyNumber": 128
+    },
+    "ai-human-occupation-moho": {
+      "id": "ART-L006",
+      "aliases": []
+    },
+    "ai-learning-accessibility-journey": {
+      "id": "ART-L007",
+      "aliases": []
+    },
+    "ai-literacy-how-much-is-enough": {
+      "id": "ART-L008",
+      "aliases": []
+    },
+    "ai-manager-leadership-human-ai-collaboration": {
+      "id": "ART-L009",
+      "aliases": []
+    },
+    "ai-manager-manage-people-and-ai": {
+      "id": "ART-L010",
+      "aliases": []
+    },
+    "ai-occupational-balance-new-equilibrium": {
+      "id": "ART-L011",
+      "aliases": []
+    },
+    "ai-practice-refined-learning": {
+      "id": "ART-L012",
+      "aliases": []
+    },
+    "ai-production-demand-restructuring": {
+      "id": "ART-0119",
+      "aliases": [],
+      "legacyNumber": 119
+    },
+    "ai-review-quality-collaboration": {
+      "id": "ART-L013",
+      "aliases": []
+    },
+    "ai-social-outsourcing-moho": {
+      "id": "ART-0117",
+      "aliases": [],
+      "legacyNumber": 117
+    },
+    "ai-tools-deep-collaboration": {
+      "id": "ART-L014",
+      "aliases": []
+    },
+    "ai-versus-ai": {
+      "id": "ART-0124",
+      "aliases": [],
+      "legacyNumber": 124
+    },
+    "aml-accessibility-25-days": {
+      "id": "ART-L015",
+      "aliases": []
+    },
+    "autism-support-intervention-map": {
+      "id": "ART-L016",
+      "aliases": []
+    },
+    "bearing-virtue-inclusive-inner-outer-harmony": {
+      "id": "ART-0100",
+      "aliases": [],
+      "legacyNumber": 100
+    },
+    "behavior-as-message-pbs": {
+      "id": "ART-L017",
+      "aliases": []
+    },
+    "captains-log-001": {
+      "id": "LOG-001",
+      "aliases": [
+        "ART-0118"
+      ],
+      "legacyNumber": 118
+    },
+    "captains-log-002": {
+      "id": "LOG-002",
+      "aliases": [
+        "ART-0127"
+      ],
+      "legacyNumber": 127
+    },
+    "captains-log-003": {
+      "id": "LOG-003",
+      "aliases": [
+        "ART-0133"
+      ],
+      "legacyNumber": 133
+    },
+    "care-work-redesign-labor-shortage": {
+      "id": "ART-L018",
+      "aliases": []
+    },
+    "care-workforce-scarcity": {
+      "id": "ART-0108",
+      "aliases": [],
+      "legacyNumber": 108
+    },
+    "care-workforce-supply-demand-gap": {
+      "id": "ART-0111",
+      "aliases": [],
+      "legacyNumber": 111
+    },
+    "caregiver-stress-coping-skills": {
+      "id": "ART-L019",
+      "aliases": []
+    },
+    "confidence-interval-95-meaning": {
+      "id": "ART-L020",
+      "aliases": []
+    },
+    "correlation-vs-causation": {
+      "id": "ART-L021",
+      "aliases": []
+    },
+    "crisis-management-support-system": {
+      "id": "ART-L022",
+      "aliases": []
+    },
+    "cultivation-first-thought": {
+      "id": "ART-L023",
+      "aliases": []
+    },
+    "digital-accessibility-easy-read-information-equity": {
+      "id": "ART-L024",
+      "aliases": []
+    },
+    "digital-communication-boundaries": {
+      "id": "ART-L025",
+      "aliases": []
+    },
+    "disability-aging-care": {
+      "id": "ART-L026",
+      "aliases": []
+    },
+    "disability-communication-skills": {
+      "id": "ART-L027",
+      "aliases": []
+    },
+    "disability-healthy-ageing-care-model": {
+      "id": "ART-0126",
+      "aliases": [],
+      "legacyNumber": 126
+    },
+    "disability-profiles-service-focus": {
+      "id": "ART-L028",
+      "aliases": []
+    },
+    "disability-service-field-judgment": {
+      "id": "ART-L029",
+      "aliases": []
+    },
+    "disability-system-map": {
+      "id": "ART-L030",
+      "aliases": []
+    },
+    "dragon-city-income-statistics": {
+      "id": "ART-L031",
+      "aliases": []
+    },
+    "election-polling-population-slider": {
+      "id": "ART-0106",
+      "aliases": [],
+      "legacyNumber": 106
+    },
+    "emptiness-meets-moho": {
+      "id": "ART-L032",
+      "aliases": []
+    },
+    "enter-the-play": {
+      "id": "ART-L033",
+      "aliases": []
+    },
+    "from-serving-one-person-to-policy-development": {
+      "id": "ART-L034",
+      "aliases": []
+    },
+    "helper-self-awareness": {
+      "id": "ART-L035",
+      "aliases": []
+    },
+    "helper-support-system": {
+      "id": "ART-L036",
+      "aliases": []
+    },
+    "human-centered-ai-resilience": {
+      "id": "ART-0132",
+      "aliases": [],
+      "legacyNumber": 132
+    },
+    "hypothesis-testing-p-value": {
+      "id": "ART-L037",
+      "aliases": []
+    },
+    "icf-life-function": {
+      "id": "ART-L038",
+      "aliases": []
+    },
+    "if-life-had-a-homepage": {
+      "id": "ART-L039",
+      "aliases": []
+    },
+    "inner-garden-harmony": {
+      "id": "ART-0120",
+      "aliases": [],
+      "legacyNumber": 120
+    },
+    "joy-of-hearing-dharma": {
+      "id": "ART-L040",
+      "aliases": []
+    },
+    "knowledge-garden-without-walls": {
+      "id": "ART-0116",
+      "aliases": [],
+      "legacyNumber": 116
+    },
+    "knowledge-worker-to-judgment-worker": {
+      "id": "ART-L041",
+      "aliases": []
+    },
+    "let-light-gently-grow": {
+      "id": "ART-L042",
+      "aliases": []
+    },
+    "life-after-fifty-every-decade": {
+      "id": "ART-L043",
+      "aliases": []
+    },
+    "like-a-dream-or-bubble": {
+      "id": "ART-0103",
+      "aliases": [],
+      "legacyNumber": 103
+    },
+    "linear-regression-prediction": {
+      "id": "ART-L044",
+      "aliases": []
+    },
+    "local-success-overall-dilemma": {
+      "id": "ART-L045",
+      "aliases": []
+    },
+    "lotus-mirror-one-thought-forward": {
+      "id": "ART-0101",
+      "aliases": [],
+      "legacyNumber": 101
+    },
+    "management-coach-leader-workflow": {
+      "id": "ART-L046",
+      "aliases": []
+    },
+    "management-no-single-right-answer": {
+      "id": "ART-L047",
+      "aliases": []
+    },
+    "management-pbs-cross-system-services": {
+      "id": "ART-L048",
+      "aliases": []
+    },
+    "medical-care-and-inner-practice": {
+      "id": "ART-L049",
+      "aliases": []
+    },
+    "next-generation-teacher-transformation-empowerment": {
+      "id": "ART-L050",
+      "aliases": []
+    },
+    "oden-in-the-minds-eye": {
+      "id": "ART-L051",
+      "aliases": []
+    },
+    "one-month-10000-pageviews": {
+      "id": "ART-L052",
+      "aliases": []
+    },
+    "ot-management-ai-collaborative-learning": {
+      "id": "ART-L053",
+      "aliases": []
+    },
+    "ot-management-ai-self-study-platform": {
+      "id": "ART-L054",
+      "aliases": []
+    },
+    "ot-management-care-transition-continuity": {
+      "id": "ART-L055",
+      "aliases": []
+    },
+    "ot-management-case-to-collective-action": {
+      "id": "ART-L056",
+      "aliases": []
+    },
+    "ot-management-cross-system-service-integration": {
+      "id": "ART-L057",
+      "aliases": []
+    },
+    "ot-management-decision-accountability": {
+      "id": "ART-L058",
+      "aliases": []
+    },
+    "ot-management-functions-quality-improvement": {
+      "id": "ART-L059",
+      "aliases": []
+    },
+    "ot-management-health-service-last-mile": {
+      "id": "ART-L060",
+      "aliases": []
+    },
+    "ot-management-interprofessional-cross-system-collaboration": {
+      "id": "ART-L061",
+      "aliases": []
+    },
+    "ot-management-kpi-data-pdca": {
+      "id": "ART-L062",
+      "aliases": []
+    },
+    "ot-management-leadership-team-change": {
+      "id": "ART-L063",
+      "aliases": []
+    },
+    "ot-management-needs-based-service-design": {
+      "id": "ART-L064",
+      "aliases": []
+    },
+    "ot-management-organizational-planning": {
+      "id": "ART-L065",
+      "aliases": []
+    },
+    "ot-management-professional-advocacy-system-improvement": {
+      "id": "ART-L066",
+      "aliases": []
+    },
+    "ot-management-public-policy-professional-practice": {
+      "id": "ART-L067",
+      "aliases": []
+    },
+    "ot-management-service-development-choice": {
+      "id": "ART-L068",
+      "aliases": []
+    },
+    "ot-management-strategy-swot": {
+      "id": "ART-L069",
+      "aliases": []
+    },
+    "ot-management-transition-support-life": {
+      "id": "ART-L070",
+      "aliases": []
+    },
+    "ot-management-why-management-matters": {
+      "id": "ART-L071",
+      "aliases": []
+    },
+    "ot-management-world-cafe-ai-collaboration": {
+      "id": "ART-L072",
+      "aliases": []
+    },
+    "pbs-being-seen": {
+      "id": "ART-L073",
+      "aliases": []
+    },
+    "pbs-capable-environments": {
+      "id": "ART-0105",
+      "aliases": [],
+      "legacyNumber": 105
+    },
+    "pbs-classroom-environment-teacher-student-conflict": {
+      "id": "ART-L074",
+      "aliases": []
+    },
+    "pbs-community-support-after-graduation": {
+      "id": "ART-0114",
+      "aliases": [],
+      "legacyNumber": 114
+    },
+    "pbs-crisis-safety-repair": {
+      "id": "ART-L075",
+      "aliases": []
+    },
+    "pbs-double-abc-relationships": {
+      "id": "ART-L076",
+      "aliases": []
+    },
+    "pbs-emotion-escalation-deescalation": {
+      "id": "ART-L077",
+      "aliases": []
+    },
+    "pbs-emotional-cycle-intervention-timing": {
+      "id": "ART-L078",
+      "aliases": []
+    },
+    "pbs-incident-organizational-support": {
+      "id": "ART-0107",
+      "aliases": [],
+      "legacyNumber": 107
+    },
+    "pbs-living-support-studio": {
+      "id": "ART-0104",
+      "aliases": [],
+      "legacyNumber": 104
+    },
+    "pbs-management-care-culture": {
+      "id": "ART-L079",
+      "aliases": []
+    },
+    "pbs-medical-to-life-stability": {
+      "id": "ART-0112",
+      "aliases": [],
+      "legacyNumber": 112
+    },
+    "pbs-plan-contextual-fit": {
+      "id": "ART-L080",
+      "aliases": []
+    },
+    "pbs-self-study-entry": {
+      "id": "ART-L081",
+      "aliases": []
+    },
+    "pbs-support-transition-real-life": {
+      "id": "ART-L082",
+      "aliases": []
+    },
+    "pbs-supportive-care-environment": {
+      "id": "ART-L083",
+      "aliases": []
+    },
+    "pbs-system-support-gap": {
+      "id": "ART-L084",
+      "aliases": []
+    },
+    "pbs-system-team-support": {
+      "id": "ART-L085",
+      "aliases": []
+    },
+    "research-update-ai-digital-burnout-meditation": {
+      "id": "ART-L086",
+      "aliases": []
+    },
+    "research-update-life-skills-bst-fire-safety": {
+      "id": "ART-L087",
+      "aliases": []
+    },
+    "resource-mapping-service-layout": {
+      "id": "ART-L088",
+      "aliases": []
+    },
+    "sampling-distribution-central-limit-theorem": {
+      "id": "ART-L089",
+      "aliases": []
+    },
+    "sampling-representativeness": {
+      "id": "ART-L090",
+      "aliases": []
+    },
+    "schedule-empty-space": {
+      "id": "ART-L091",
+      "aliases": []
+    },
+    "school-refusal-pbs-behavior-function": {
+      "id": "ART-L092",
+      "aliases": []
+    },
+    "screening-positive-predictive-value-bayes": {
+      "id": "ART-0110",
+      "aliases": [],
+      "legacyNumber": 110
+    },
+    "service-planning-less-is-more": {
+      "id": "ART-0109",
+      "aliases": [],
+      "legacyNumber": 109
+    },
+    "some-last-times-we-didnt-know": {
+      "id": "ART-L093",
+      "aliases": []
+    },
+    "star-sea-cultivation-journey": {
+      "id": "ART-0125",
+      "aliases": [],
+      "legacyNumber": 125
+    },
+    "support-not-doing-for": {
+      "id": "ART-L094",
+      "aliases": []
+    },
+    "system-optimization-accountability": {
+      "id": "ART-0113",
+      "aliases": [],
+      "legacyNumber": 113
+    },
+    "the-fourth-chair": {
+      "id": "ART-0115",
+      "aliases": [],
+      "legacyNumber": 115
+    },
+    "visible-efficiency-hidden-costs": {
+      "id": "ART-L095",
+      "aliases": []
+    },
+    "what-are-we-carrying": {
+      "id": "ART-L096",
+      "aliases": []
+    },
+    "when-compliance-stops-thinking": {
+      "id": "ART-L097",
+      "aliases": []
+    },
+    "when-helping-becomes-routine-management": {
+      "id": "ART-L098",
+      "aliases": []
+    },
+    "why-books-still-matter-ai-era": {
+      "id": "ART-L099",
+      "aliases": []
+    },
+    "why-i-expect-students-to-score-90": {
+      "id": "ART-0129",
+      "aliases": [],
+      "legacyNumber": 129
+    },
+    "why-learn-statistics-in-ai-era": {
+      "id": "ART-L100",
+      "aliases": []
+    }
+  },
+  "publicRecords": [
+    {
+      "id": "DIA-001",
+      "kind": "dialogue",
+      "title": "從閱讀到判斷：知識如何走進真實世界？",
+      "url": "/exchange-001.html",
+      "domains": [
+        "education",
+        "ai",
+        "management"
+      ],
+      "summary": "AML 與人間結構的跨站共讀，含 AML 觀點回應。",
+      "date": "2026-12-09",
+      "country": "澳洲",
+      "aliases": [
+        "DIALOGUE NO.001",
+        "交流紀錄 001"
+      ],
+      "author": "AML 編輯導讀"
+    },
+    {
+      "id": "COM-001",
+      "kind": "comic",
+      "title": "說好今天要午睡",
+      "url": "/comics/01-noon-nap.html",
+      "domains": [
+        "notes"
+      ],
+      "summary": "星海花園午休趣事。",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "COM-002",
+      "kind": "comic",
+      "title": "夢中的花園著色畫",
+      "url": "/comics/02-dream-coloring.html",
+      "domains": [
+        "notes"
+      ],
+      "summary": "夢中的花園與著色畫。",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "COM-003",
+      "kind": "comic",
+      "title": "公職護理師的三秒招募",
+      "url": "/comics/03-three-second-recruitment.html",
+      "domains": [
+        "management"
+      ],
+      "summary": "一通詢問大夜班的電話。",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "TOOL-001",
+      "kind": "tool",
+      "title": "管理風格探索館",
+      "url": "/tools/management/",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-002",
+      "kind": "tool",
+      "title": "行為功能探索館",
+      "url": "/tools/pbs/",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-003",
+      "kind": "tool",
+      "title": "自我覺察探索館",
+      "url": "/tools/self-awareness/",
+      "domains": [
+        "mind"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-004",
+      "kind": "tool",
+      "title": "AI 共作探索館",
+      "url": "/tools/ai/",
+      "domains": [
+        "ai"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-005",
+      "kind": "tool",
+      "title": "PBS 闖關島",
+      "url": "/tools/pbs-challenge-island.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-006",
+      "kind": "tool",
+      "title": "決策模擬艙",
+      "url": "/decision-simulator/",
+      "domains": [
+        "management",
+        "education"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-007",
+      "kind": "tool",
+      "title": "PBS 情境建構工作台",
+      "url": "/pbs-living-context-builder.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-008",
+      "kind": "tool",
+      "title": "PBS 行為分析與對策研擬智能助理",
+      "url": "/pbs-companion-web.html",
+      "domains": [
+        "pbs",
+        "ai"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-009",
+      "kind": "tool",
+      "title": "PBS 生活支持工作坊",
+      "url": "/pbs-living-support.html",
+      "domains": [
+        "pbs",
+        "ot"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-010",
+      "kind": "tool",
+      "title": "方案規劃與管理智能助理",
+      "url": "/tools/management-coach/",
+      "domains": [
+        "management",
+        "ai"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-011",
+      "kind": "tool",
+      "title": "跨系統轉銜規劃智能助理",
+      "url": "/tools/pbs-transition-assessment.html",
+      "domains": [
+        "pbs",
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。",
+      "urlAliases": [
+        "/pbs-transition-assessment.html"
+      ]
+    },
+    {
+      "id": "TOOL-012",
+      "kind": "tool",
+      "title": "樣本數規劃實驗室",
+      "url": "/tools/sample-size-planner/",
+      "domains": [
+        "education"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-013",
+      "kind": "tool",
+      "title": "95% 信賴區間實驗室",
+      "url": "/tools/confidence-interval-lab/",
+      "domains": [
+        "education"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-014",
+      "kind": "tool",
+      "title": "PBS 互動學習",
+      "url": "/tools/pbs-interactive/",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-015",
+      "kind": "tool",
+      "title": "感覺處理探索",
+      "url": "/tools/sensory/",
+      "domains": [
+        "ot"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-016",
+      "kind": "tool",
+      "title": "行為偵探",
+      "url": "/tools/behavior-detective.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-017",
+      "kind": "tool",
+      "title": "管理互動學習",
+      "url": "/tools/management-interactive/",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-018",
+      "kind": "tool",
+      "title": "進階管理情境",
+      "url": "/tools/management-advanced/",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-019",
+      "kind": "tool",
+      "title": "管理決策實驗室",
+      "url": "/tools/management-decision-lab/",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-020",
+      "kind": "tool",
+      "title": "管理公平挑戰",
+      "url": "/tools/management-fairness-challenge/",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-021",
+      "kind": "tool",
+      "title": "AI 共創實驗室",
+      "url": "/tools/ai-cocreation-lab/",
+      "domains": [
+        "ai"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "TOOL-022",
+      "kind": "tool",
+      "title": "AI 判斷挑戰",
+      "url": "/tools/ai-judgment-challenge/",
+      "domains": [
+        "ai"
+      ],
+      "summary": "公開互動實驗室工具。"
+    },
+    {
+      "id": "EDU-001",
+      "kind": "learning",
+      "title": "管理實務學習路徑",
+      "url": "/management-learning.html",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-002",
+      "kind": "learning",
+      "title": "PBS 實務學習路徑",
+      "url": "/pbs-learning.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-003",
+      "kind": "learning",
+      "title": "助人者永續實踐",
+      "url": "/helper-learning.html",
+      "domains": [
+        "mind",
+        "ot"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-004",
+      "kind": "learning",
+      "title": "ADHD × 自我理解",
+      "url": "/adhd-self-understanding-learning.html",
+      "domains": [
+        "mind",
+        "ot"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-005",
+      "kind": "learning",
+      "title": "跨越治療室",
+      "url": "/ot-beyond-clinic-learning.html",
+      "domains": [
+        "ot"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-006",
+      "kind": "learning",
+      "title": "認識身心障礙學習路徑",
+      "url": "/disability-learning.html",
+      "domains": [
+        "ot"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-007",
+      "kind": "learning",
+      "title": "AI × 專業實踐",
+      "url": "/ai-practice-learning.html",
+      "domains": [
+        "ai"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-008",
+      "kind": "learning",
+      "title": "統計與證據思維",
+      "url": "/statistics-evidence-learning.html",
+      "domains": [
+        "education"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-009",
+      "kind": "learning",
+      "title": "管理學自學路徑",
+      "url": "/management-self-study.html",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-010",
+      "kind": "learning",
+      "title": "管理學自學測驗",
+      "url": "/management-self-study-quiz.html",
+      "domains": [
+        "management"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-011",
+      "kind": "learning",
+      "title": "PBS 自學路徑",
+      "url": "/pbs-self-study.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-012",
+      "kind": "learning",
+      "title": "PBS 自學總複習",
+      "url": "/pbs-self-study-quiz.html",
+      "domains": [
+        "pbs"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EDU-013",
+      "kind": "learning",
+      "title": "認識身心障礙自學",
+      "url": "/disability-self-study.html",
+      "domains": [
+        "ot",
+        "education"
+      ],
+      "summary": "公開閱讀路徑或自主學習資源。"
+    },
+    {
+      "id": "EXP-001",
+      "kind": "experience",
+      "title": "星海修仙圖 3.0",
+      "url": "/tools/star-sea-cultivation/",
+      "domains": [
+        "notes",
+        "ai"
+      ],
+      "summary": "公開 AI 共作體驗。"
+    }
+  ]
+}

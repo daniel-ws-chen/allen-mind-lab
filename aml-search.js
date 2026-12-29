@@ -1,6 +1,7 @@
 (function(){
   'use strict';
-  const data=Array.isArray(window.AML_SEARCH_INDEX)?window.AML_SEARCH_INDEX:[];
+  let data=Array.isArray(window.AML_SEARCH_INDEX)?window.AML_SEARCH_INDEX:[];
+  const typeMatches=(x,t)=>t==='全部'||x.type===t||x.legacyType===t||(t==='航行日誌'&&x.kind==='log');
   const form=document.getElementById('search-form'), input=document.getElementById('q'), out=document.getElementById('results'), count=document.getElementById('result-count'), empty=document.getElementById('empty');
   let activeType='全部';
   const norm=s=>(s||'').toString().toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim();
@@ -57,6 +58,7 @@
     const all=[title,keys,summary,cat,type].join(' ');
     let n=0;
     const nq=norm(q);
+    if(nq && [item.catalogId,...(item.catalogAliases||[])].some(id=>norm(id)===nq))return 1000;
     if(nq && title===nq)n+=180;
     else if(nq && fieldMatch(title,nq))n+=90;
     else if(nq && fieldMatch(summary,nq))n+=24;
@@ -131,10 +133,10 @@
     for(const {x} of matches) totals.set(x.type,(totals.get(x.type)||0)+1);
     filters.forEach(b=>{
       const type=b.dataset.type;
-      const total=type==='全部'?matches.length:(totals.get(type)||0);
+      const total=matches.filter(({x})=>typeMatches(x,type)).length;
       b.textContent=type+' '+total;
     });
-    const found=matches.filter(r=>activeType==='全部'||r.x.type===activeType).sort((a,b)=>b.s-a.s || (b.x.date||'').localeCompare(a.x.date||''));
+    const found=matches.filter(r=>typeMatches(r.x,activeType)).sort((a,b)=>b.s-a.s || (b.x.date||'').localeCompare(a.x.date||''));
     count.textContent=`找到 ${found.length} 筆相關內容${activeType==='全部'?'':' · '+activeType}`;
     if(!found.length){
       empty.hidden=false;
@@ -161,7 +163,7 @@
     const frag=document.createDocumentFragment();
     found.forEach(({x})=>{
       const a=document.createElement('a'); a.className='result'; a.href=x.url;
-      a.innerHTML=`<div class="result-top"><span class="badge">${esc(x.category||x.type)}</span>${x.date?`<span class="result-date">${esc(x.date.replaceAll('-','.'))}</span>`:''}</div><h2>${highlight(x.title,ts)}</h2><p>${highlight(x.summary||'前往查看內容。',ts)}</p><span class="go">前往內容 →</span>`;
+      a.innerHTML=`<div class="result-top"><span class="badge">${esc(x.category||x.type)}${x.catalogId?' · '+esc(x.catalogId):''}</span>${x.date?`<span class="result-date">${esc(x.date.replaceAll('-','.'))}</span>`:''}</div><h2>${highlight(x.title,ts)}</h2><p>${highlight(x.summary||'前往查看內容。',ts)}</p><span class="go">前往內容 →</span>`;
       frag.appendChild(a);
     }); out.appendChild(frag);
   }
@@ -185,4 +187,5 @@
     if(e.key==='/' && !e.isComposing && !e.metaKey && !e.altKey && !e.ctrlKey && !/input|textarea|select/i.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus();}
   });
   const q=params.get('q')||''; if(q){input.value=q;render(false);}
+  if(window.AMLCatalog)window.AMLCatalog.load().then(catalog=>{data=window.AMLCatalog.mergeSearch(data,catalog);if(input.value.trim())render(false);}).catch(()=>{/* legacy search remains usable */});
 })();
