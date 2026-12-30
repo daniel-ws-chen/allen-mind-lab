@@ -652,6 +652,19 @@
       "date": "2026-12-29"
     },
     {
+      "id": "COM-005",
+      "kind": "comic",
+      "title": "越忙，越要練功！",
+      "url": "/comics/05-make-time-for-qigong.html",
+      "domains": [
+        "notes",
+        "mind",
+        "captains-log"
+      ],
+      "summary": "忙碌的生活中，定期氣功團練更顯重要。艦長與曦兒的日常趣事，提醒我們在工作之外，也為自己保留修習與休息的時間。",
+      "date": "2026-12-31"
+    },
+    {
       "id": "TOOL-001",
       "kind": "tool",
       "title": "管理風格探索館",
