@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-29T13:45:00.000Z",
+  "generatedAt": "2026-12-30T01:02:47.768Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,12 +14,12 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 134,
-    "ot": 42,
-    "mind": 22,
+    "total": 135,
+    "ot": 43,
+    "mind": 23,
     "pbs": 30,
     "education": 31,
-    "management": 56,
+    "management": 57,
     "ai": 37,
     "notes": 21,
     "captains-log": 3
@@ -119,6 +119,58 @@
   },
   "articles": [
     {
+      "slug": "mentally-healthy-workplace",
+      "title": "營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡",
+      "summary": "工作必須完成，員工健康也必須受到重視。本文結合管理學與職能治療，提出領導統御四維平衡模式，探討如何透過個別化支持、心理安全感、公平正義及因才適任，營造兼顧員工福祉與組織效能的健康職場。",
+      "date": "2026-12-30",
+      "domains": [
+        "management",
+        "mind",
+        "ot"
+      ],
+      "primaryDomain": "management",
+      "crossDomains": [
+        "mind",
+        "ot"
+      ],
+      "tag": "Management & Leadership × Mind & Well-being × OT & Human Occupation",
+      "cardMeta": "2026.12.30 · Management & Leadership × Mind & Well-being × OT & Human Occupation",
+      "keywords": [
+        "第135篇",
+        "職場心理健康",
+        "領導統御",
+        "組織正義",
+        "個別化支持",
+        "心理安全感",
+        "因才適任",
+        "職能治療",
+        "組織效能",
+        "工作要求－資源模式",
+        "PEO",
+        "職場身心健康"
+      ],
+      "articlePath": "/articles/mentally-healthy-workplace.html",
+      "order": -135,
+      "canonical": "https://allenmindlab.com/articles/mentally-healthy-workplace",
+      "hero": "/images/articles/mentally-healthy-workplace-hero.webp",
+      "ogImage": "/images/articles/mentally-healthy-workplace-hero.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 提醒不是規定：從個人自律走向友善的職場健康文化",
+          "href": "/articles/workplace-movement-breaks.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false,
+      "author": "陳威勝 Allen Chen",
+      "englishTitle": "Creating a Mentally Healthy Workplace: Balancing Leadership, Individualized Support, and Organizational Effectiveness"
+    },
+    {
       "slug": "workplace-movement-breaks",
       "title": "提醒不是規定：從個人自律走向友善的職場健康文化",
       "summary": "捷克 Adam Hron 與 Allen Mind Lab 的首次正式跨國來稿交流，從久坐研究、短暫活動與職場自主性出發，探討如何透過組織支持、可近性及人本設計，讓活動休息自然融入工作日常。",
@@ -164,6 +216,11 @@
           "kind": "previous",
           "label": "上一篇 ← 向世界綻放，向內守護初心",
           "href": "/articles/captains-log-003.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡 →",
+          "href": "/articles/mentally-healthy-workplace.html"
         }
       ],
       "readingPaths": [],
