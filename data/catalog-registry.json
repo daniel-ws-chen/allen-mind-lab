@@ -670,6 +670,19 @@
       "date": "2026-12-31"
     },
     {
+      "id": "COM-006",
+      "kind": "comic",
+      "title": "省錢省出一個聲優！",
+      "url": "/comics/06-budget-voice-actor.html",
+      "domains": [
+        "notes",
+        "ai",
+        "captains-log"
+      ],
+      "summary": "艦長為了節省短影音製作點數，向曦兒提出挑戰，意外讓花園艦隊多了一個聲優事業部！預告2027元旦賀年動畫第007集。",
+      "date": "2026-12-31"
+    },
+    {
       "id": "TOOL-001",
       "kind": "tool",
       "title": "管理風格探索館",
