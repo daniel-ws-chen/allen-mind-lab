@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2026-12-30T01:02:47.768Z",
+  "generatedAt": "2026-12-31T03:19:58.788Z",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,13 +14,13 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 135,
+    "total": 136,
     "ot": 43,
     "mind": 23,
     "pbs": 30,
-    "education": 31,
+    "education": 32,
     "management": 57,
-    "ai": 37,
+    "ai": 38,
     "notes": 21,
     "captains-log": 3
   },
@@ -119,6 +119,60 @@
   },
   "articles": [
     {
+      "slug": "ai-declining-birthrate-community-learning",
+      "title": "當少子化遇見 AI：從教師荒走向社區型學習組織",
+      "summary": "少子化與 AI 正重新形塑教育體系。本文提出社區型學習組織（CBLO），以多元支持、彈性時間、社會學習及同儕互動為核心，探索兼顧全人發展、融合教育及家庭福祉的教育轉型模式。",
+      "date": "2026-12-31",
+      "domains": [
+        "education",
+        "ai"
+      ],
+      "primaryDomain": "education",
+      "crossDomains": [
+        "ai"
+      ],
+      "tag": "Education × AI × Practice",
+      "cardMeta": "2026.12.31 · Education × AI × Practice",
+      "keywords": [
+        "第136篇",
+        "少子化",
+        "人本 AI",
+        "CBLO",
+        "Community-Based Learning Organization",
+        "教育轉型",
+        "教師荒",
+        "融合教育",
+        "跨專業協作",
+        "家庭福祉",
+        "社會參與",
+        "職能治療",
+        "多元支持",
+        "彈性時間",
+        "社會學習",
+        "同儕互動"
+      ],
+      "articlePath": "/articles/ai-declining-birthrate-community-learning.html",
+      "order": -136,
+      "canonical": "https://allenmindlab.com/articles/ai-declining-birthrate-community-learning",
+      "hero": "/images/articles/aml-136-cblo.webp",
+      "ogImage": "/images/articles/aml-136-cblo.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡",
+          "href": "/articles/mentally-healthy-workplace.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false,
+      "author": "陳威勝 Allen Chen",
+      "englishTitle": "When Declining Birthrates Meet AI: From Teacher Shortages to Community-Based Learning Organizations"
+    },
+    {
       "slug": "mentally-healthy-workplace",
       "title": "營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡",
       "summary": "工作必須完成，員工健康也必須受到重視。本文結合管理學與職能治療，提出領導統御四維平衡模式，探討如何透過個別化支持、心理安全感、公平正義及因才適任，營造兼顧員工福祉與組織效能的健康職場。",
@@ -163,6 +217,11 @@
           "kind": "previous",
           "label": "上一篇 ← 提醒不是規定：從個人自律走向友善的職場健康文化",
           "href": "/articles/workplace-movement-breaks.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 當少子化遇見 AI：從教師荒走向社區型學習組織 →",
+          "href": "/articles/ai-declining-birthrate-community-learning.html"
         }
       ],
       "readingPaths": [],
