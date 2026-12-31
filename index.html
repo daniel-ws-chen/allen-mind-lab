@@ -1599,10 +1599,10 @@ document.addEventListener('error',event=>{
 </section>
 <section class="aml-home-comics" id="aml-home-comics" aria-labelledby="amlHomeComicTitle">
   <div class="aml-home-comics__inner">
-    <div class="aml-home-comics__head"><div><h2 id="amlHomeComicTitle">最新動漫</h2><p class="aml-home-comics__count"><span id="amlHomeComicCount">6 篇原創漫畫</span> · <span id="amlHomeCreativeCount">文章與漫畫合計 142 篇</span></p></div><a href="/comics.html">探索 AML 動漫館 →</a></div>
-    <a id="amlHomeComicCard" class="aml-home-comics__card" href="/comics/06-budget-voice-actor.html">
-      <img src="/images/comics/aml-comic-006.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async">
-      <div><div class="aml-home-comics__meta">2026.12.31 · 第 006 篇</div><h3>省錢省出一個聲優！</h3><p>艦長為了節省短影音製作點數，向曦兒提出挑戰，意外讓花園艦隊多了一個聲優事業部！預告2027元旦賀年動畫第007集。</p><span class="aml-home-comics__cta">閱讀漫畫 →</span></div>
+    <div class="aml-home-comics__head"><div><h2 id="amlHomeComicTitle">最新動漫</h2><p class="aml-home-comics__count"><span id="amlHomeComicCount">7 篇原創動漫</span> · <span id="amlHomeCreativeCount">文章與動漫合計 143 篇</span></p></div><a href="/comics.html">探索 AML 動漫館 →</a></div>
+    <a id="amlHomeComicCard" class="aml-home-comics__card" href="/comics/07-new-year-star-voyage.html">
+      <img src="/images/comics/aml-video-007-poster.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+      <div><div class="aml-home-comics__meta">2027.01.01 · 第 007 集</div><h3>2027・星海新航程</h3><p>AML 花園艦隊元旦特別企劃：曦兒獻聲，30 秒賀年動畫，感謝花園旅人一路相伴，迎向星海新航程。</p><span class="aml-home-comics__cta">觀看動畫 →</span></div>
     </a>
   </div>
 </section>
@@ -1848,8 +1848,8 @@ const amlHomeManifest = (async () => {
     const registry=await response.json();
     if(!Array.isArray(registry.publicRecords))throw Error('catalog invalid');
     const comics=registry.publicRecords.filter(c=>c.kind==='comic'&&/^COM-\d+$/.test(c.id)&&/^\/comics\/[a-z0-9-]+\.html$/.test(c.url)&&typeof c.title==='string');
-    count.textContent=comics.length+' 篇原創漫畫';
-    amlHomeManifest.then(m=>{total.textContent='文章與漫畫合計 '+(m.articles.length+comics.length)+' 篇';}).catch(()=>{total.textContent='文章與漫畫分開統計';});
+    count.textContent=comics.length+' 篇原創動漫';
+    amlHomeManifest.then(m=>{total.textContent='文章與動漫合計 '+(m.articles.length+comics.length)+' 篇';}).catch(()=>{total.textContent='文章與動漫分開統計';});
     const latest=comics.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||Number(b.id.slice(4))-Number(a.id.slice(4)))[0];
     if(!latest||card.getAttribute('href')===latest.url||interacted)return;
     // The registry identifies the latest work; the gallery owns the actual cover.

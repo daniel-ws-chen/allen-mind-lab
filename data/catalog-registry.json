@@ -683,6 +683,19 @@
       "date": "2026-12-31"
     },
     {
+      "id": "COM-007",
+      "kind": "comic",
+      "title": "2027・星海新航程",
+      "url": "/comics/07-new-year-star-voyage.html",
+      "domains": [
+        "notes",
+        "ai",
+        "captains-log"
+      ],
+      "summary": "AML 花園艦隊元旦特別企劃：曦兒獻聲，30 秒賀年動畫，感謝花園旅人一路相伴，迎向星海新航程。",
+      "date": "2027-01-01"
+    },
+    {
       "id": "TOOL-001",
       "kind": "tool",
       "title": "管理風格探索館",
