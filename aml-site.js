@@ -1907,7 +1907,7 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
     '關於 AML':'About','主題館藏':'Library','閱讀路徑':'Reading','進階自學室':'Self-study',
     '互動實驗室':'Lab','資源與聯繫':'Resources',
     '知識館藏':'Knowledge Library','探索內容':'Explore','學習與互動':'Learning & Tools',
-    '個人學習':'Personal Learning','其他資源':'Other Resources'
+    '個人學習':'Personal Learning','其他資源':'Other Resources','全站導覽':'Site Directory'
   };
   const links={
     '/':'Home','/index':'Home','/about':'About AML','/research':'Research',
@@ -1945,7 +1945,7 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
   }
   function annotate(){
     const path=key(location.pathname);
-    if(!publicPages.has(path)&&!/^\/(?:articles|comics|star-ocean-news)\/[a-z0-9-]+$/.test(path)&&!/^\/[a-z0-9-]+-(?:learning|self-study)$/.test(path))return;
+    if(!publicPages.has(path)&&!/^\/(?:articles|comics|news|star-ocean-news)\/[a-z0-9-]+$/.test(path)&&!/^\/[a-z0-9-]+-(?:learning|self-study)$/.test(path))return;
     if(document.querySelector('meta[name="robots"][content*="noindex"]'))return;
     const style=document.createElement('style');style.id='aml-bilingual-nav-style';
     if(!document.getElementById(style.id)){
@@ -1973,7 +1973,7 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
       const english=document.createElement('small');english.lang='en';english.textContent=en;
       group.append(zh,english);el.append(group);
     }
-    document.querySelectorAll('.aml-desktop-links .aml-nav-group > summary,.aml-mobile-menu .aml-mobile-label,.aml-footer-group h3,.aml-footer-group h4').forEach(el=>add(el,sections[el.textContent.trim()]));
+    document.querySelectorAll('.aml-desktop-links .aml-nav-group > summary,.aml-mobile-menu .aml-mobile-label,.aml-footer-group h3,.aml-footer-group h4,.aml-garden-footer summary,.aml-global-footer summary').forEach(el=>add(el,sections[el.textContent.trim()]));
     document.querySelectorAll('.aml-desktop-links a[href],.aml-mobile-menu a[href],.aml-footer-links a[href]').forEach(a=>add(a,linkEnglish(a)));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(annotate),{once:true});
