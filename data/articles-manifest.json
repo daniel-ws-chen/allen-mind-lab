@@ -14,14 +14,14 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 136,
+    "total": 137,
     "ot": 43,
     "mind": 23,
     "pbs": 30,
     "education": 32,
     "management": 57,
     "ai": 38,
-    "notes": 21,
+    "notes": 22,
     "captains-log": 3
   },
   "featuredReading": [
@@ -119,6 +119,50 @@
   },
   "articles": [
     {
+      "slug": "lighting-lamps-life-wisdom",
+      "title": "點燈，不一定要搶頭香",
+      "summary": "每年點光明燈、文昌燈，總習慣搶在第一天排隊。今年換個思維，試著避開人潮，重新思考時間成本與生活品質。從點燈談管理智慧，也提醒自己，祈求外在光明之餘，莫忘點亮內在的心燈。",
+      "date": "2027-01-01",
+      "domains": [
+        "notes"
+      ],
+      "primaryDomain": "notes",
+      "crossDomains": [],
+      "tag": "AML Notes",
+      "cardMeta": "2027.01.01 · AML Notes",
+      "keywords": [
+        "第137篇",
+        "點燈",
+        "光明燈",
+        "文昌燈",
+        "生活智慧",
+        "時間管理",
+        "機會成本",
+        "策略思維",
+        "心靈修習",
+        "新年祈願"
+      ],
+      "articlePath": "/articles/lighting-lamps-life-wisdom.html",
+      "order": -137,
+      "canonical": "https://allenmindlab.com/articles/lighting-lamps-life-wisdom",
+      "hero": "/images/articles/lighting-lamps-life-wisdom-hero.webp",
+      "ogImage": "/images/articles/lighting-lamps-life-wisdom-hero.webp",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 當少子化遇見 AI：從教師荒走向社區型學習組織",
+          "href": "/articles/ai-declining-birthrate-community-learning.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": true,
+      "author": "陳威勝 Allen Chen"
+    },
+    {
       "slug": "ai-declining-birthrate-community-learning",
       "title": "當少子化遇見 AI：從教師荒走向社區型學習組織",
       "summary": "少子化與 AI 正重新形塑教育體系。本文提出社區型學習組織（CBLO），以多元支持、彈性時間、社會學習及同儕互動為核心，探索兼顧全人發展、融合教育及家庭福祉的教育轉型模式。",
@@ -165,6 +209,11 @@
           "kind": "previous",
           "label": "上一篇 ← 營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡",
           "href": "/articles/mentally-healthy-workplace.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 點燈，不一定要搶頭香 →",
+          "href": "/articles/lighting-lamps-life-wisdom.html"
         }
       ],
       "readingPaths": [],
