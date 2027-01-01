@@ -681,4 +681,10 @@
   </url>
   <url><loc>https://allenmindlab.com/articles/ai-declining-birthrate-community-learning</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://allenmindlab.com/articles/lighting-lamps-life-wisdom</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://allenmindlab.com/star-ocean-news</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
