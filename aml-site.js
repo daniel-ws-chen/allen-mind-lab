@@ -1655,7 +1655,7 @@ const loadAmlArticleManifest = (() => {
     ['知識館藏',[['/articles.html','主題館藏'],['/library.html','完整館藏'],['/reading-paths.html','閱讀路徑'],['/search.html','搜尋 AML']]],
     ['進階自學室',[['/self-study.html','進階自學室總覽'],['/management-self-study.html','管理學自學'],['/pbs-self-study.html','PBS 自學'],['/disability-self-study.html','認識身心障礙自學']]],
     ['互動實驗室',[['/tools.html','互動實驗室總覽'],['/tools.html#explore','互動探索艙'],['/tools.html#challenge','情境挑戰艙'],['/tools.html#support','智能支援艙'],['/tools.html#research','統計實驗艙']]],
-    ['資源與聯繫',[['/resources.html','精選資源'],['/exchange.html','星海交流館'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流'],['/contact.html','聯繫 AML']]],
+    ['資源與聯繫',[['/resources.html','精選資源'],['/exchange.html','星海交流館'],['/star-ocean-news.html','星海新聞台'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流'],['/contact.html','聯繫 AML']]],
     ['個人學習',[['/my-aml.html','我的 AML']]]
   ];
   function normalize(){
@@ -1684,7 +1684,7 @@ const loadAmlArticleManifest = (() => {
 /* AML 3.7 · consistent public participation links in existing footers. */
 (function(){
   function syncPartnershipFooter(){
-    const items=[['/exchange.html','星海交流館'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流']];
+    const items=[['/exchange.html','星海交流館'],['/star-ocean-news.html','星海新聞台'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流']];
     const normalize=p=>p.replace(/\.html\/?$/,'').replace(/\/$/,'');
     document.querySelectorAll('footer.aml-global-footer,footer.aml-garden-footer').forEach(footer=>{
       const group=Array.from(footer.querySelectorAll('.aml-footer-group')).find(g=>g.querySelector('h3,h4')?.textContent.trim()==='資源與聯繫');
@@ -1705,7 +1705,7 @@ const loadAmlArticleManifest = (() => {
 
 /* AML 3.7 · public cooperation entries in desktop and mobile navigation. */
 (function(){
-  const items=[['/exchange.html','星海交流館'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流']];
+  const items=[['/exchange.html','星海交流館'],['/star-ocean-news.html','星海新聞台'],['/contribute.html','投稿與協作'],['/wish.html','AML 許願池'],['/publishing-partnerships.html','出版社專區'],['/speaking.html','講座與專業交流']];
   const key=p=>(p||'').replace(/\.html\/?$/,'').replace(/\/$/,'');
   function sync(){
     document.querySelectorAll('.aml-desktop-links .aml-nav-group').forEach(g=>{
@@ -1904,8 +1904,8 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
 /* AML 4.1 — concise bilingual wayfinding, after public navigation normalization. */
 (function(){
   const sections={'關於 AML':'About','主題館藏':'Library','閱讀路徑':'Reading','進階自學室':'Self-study','互動實驗室':'Lab','資源與聯繫':'Resources'};
-  const links={'/articles':'Knowledge Library','/library':'Catalog Search','/reading-paths':'Reading Pathways','/self-study':'Self-study Hub','/tools':'Interactive Lab','/exchange':'Starbridge Exchange','/contribute':'Submissions','/about':'About AML','/contact':'Contact','/resources':'Resources'};
-  const publicPages=new Set(['/','/index','/about','/articles','/library','/search','/ot','/pbs','/mind','/education','/management','/ai','/notes','/captains-log','/exchange','/exchange-001','/comics','/contribute','/contact','/resources','/reading-paths','/self-study','/tools','/research','/recognition','/publications','/speaking','/wish','/publishing-partnerships','/latest','/my-aml','/site-map','/privacy','/terms']);
+  const links={'/articles':'Knowledge Library','/library':'Catalog Search','/reading-paths':'Reading Pathways','/self-study':'Self-study Hub','/tools':'Interactive Lab','/exchange':'Starbridge Exchange','/star-ocean-news':'Star Ocean News','/contribute':'Submissions','/about':'About AML','/contact':'Contact','/resources':'Resources'};
+  const publicPages=new Set(['/','/index','/about','/articles','/library','/search','/ot','/pbs','/mind','/education','/management','/ai','/notes','/captains-log','/exchange','/star-ocean-news','/exchange-001','/comics','/contribute','/contact','/resources','/reading-paths','/self-study','/tools','/research','/recognition','/publications','/speaking','/wish','/publishing-partnerships','/latest','/my-aml','/site-map','/privacy','/terms']);
   const key=p=>(p||'').replace(/\.html$/,'').replace(/\/$/,'')||'/';
   function annotate(){
     const path=key(location.pathname);
