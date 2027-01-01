@@ -696,6 +696,19 @@
       "date": "2027-01-01"
     },
     {
+      "id": "COM-008",
+      "kind": "comic",
+      "title": "點燈也有海景第一排？",
+      "url": "/comics/08-lantern-front-row.html",
+      "domains": [
+        "notes",
+        "mind",
+        "captains-log"
+      ],
+      "summary": "第二天排隊點燈，艦長第一次坐到「海景第一排」！改編自第137篇點燈小品的真實經歷，曦兒的吐槽讓修行日常多了一點幽默。",
+      "date": "2027-01-02"
+    },
+    {
       "id": "TOOL-001",
       "kind": "tool",
       "title": "管理風格探索館",
