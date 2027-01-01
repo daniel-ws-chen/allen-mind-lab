@@ -1901,39 +1901,80 @@ if (/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(location.pathname)) {
     .catch(()=>console.warn('AML article collection unavailable'));
 }
 
-/* AML 4.1 — concise bilingual wayfinding, after public navigation normalization. */
+/* AML — complete bilingual directory, after public navigation normalization. */
 (function(){
-  const sections={'關於 AML':'About','主題館藏':'Library','閱讀路徑':'Reading','進階自學室':'Self-study','互動實驗室':'Lab','資源與聯繫':'Resources'};
-  const links={'/articles':'Knowledge Library','/library':'Catalog Search','/reading-paths':'Reading Pathways','/self-study':'Self-study Hub','/tools':'Interactive Lab','/exchange':'Starbridge Exchange','/star-ocean-news':'Star Ocean News','/contribute':'Submissions','/about':'About AML','/contact':'Contact','/resources':'Resources'};
+  const sections={
+    '關於 AML':'About','主題館藏':'Library','閱讀路徑':'Reading','進階自學室':'Self-study',
+    '互動實驗室':'Lab','資源與聯繫':'Resources',
+    '知識館藏':'Knowledge Library','探索內容':'Explore','學習與互動':'Learning & Tools',
+    '個人學習':'Personal Learning','其他資源':'Other Resources'
+  };
+  const links={
+    '/':'Home','/index':'Home','/about':'About AML','/research':'Research',
+    '/publications':'Publications & Works','/recognition':'Recognition',
+    '/articles':'Knowledge Library','/ot':'OT & Human Occupation','/mind':'Mind & Well-being',
+    '/pbs':'Positive Behavior Support','/education':'Education & Learning',
+    '/management':'Management & Leadership','/ai':'AI × Practice','/notes':'AML Notes',
+    '/captains-log':"Captain’s Log",'/library':'Catalog Search','/search':'Search AML',
+    '/reading-paths':'Reading Pathways','/management-learning':'Management in Practice',
+    '/pbs-learning':'PBS in Practice','/helper-learning':'Sustainable Helping Practices',
+    '/disability-learning':'Understanding Disability','/ot-beyond-clinic-learning':'OT Beyond the Clinic',
+    '/ai-practice-learning':'AI × Professional Practice','/statistics-evidence-learning':'Statistics & Evidence',
+    '/adhd-self-understanding-learning':'ADHD × Self-understanding',
+    '/self-study':'Self-study Hub','/management-self-study':'Management Self-study',
+    '/pbs-self-study':'PBS Self-study','/disability-self-study':'Disability Self-study',
+    '/tools':'Interactive Lab','/tools#explore':'Interactive Exploration Bay',
+    '/tools#challenge':'Scenario Challenge Bay','/tools#support':'Intelligent Support Bay',
+    '/tools#research':'Statistics Lab','/tools#lab-halls':'Interactive Exploration Bay',
+    '/tools#practice-tools':'Intelligent Support Bay',
+    '/resources':'Resources','/exchange':'Starbridge Exchange','/star-ocean-news':'Star Ocean News',
+    '/contribute':'Submissions','/wish':'AML Wish','/publishing-partnerships':'Publishing Partnerships',
+    '/speaking':'Talks & Professional Exchange','/contact':'Contact',
+    '/comics':'AML Comics','/my-aml':'My AML','/latest':'Latest Articles','/site-map':'Sitemap',
+    '/privacy':'Privacy','/terms':'Terms','/starlight-lounge':'Starlight Lounge'
+  };
   const publicPages=new Set(['/','/index','/about','/articles','/library','/search','/ot','/pbs','/mind','/education','/management','/ai','/notes','/captains-log','/exchange','/star-ocean-news','/exchange-001','/comics','/contribute','/contact','/resources','/reading-paths','/self-study','/tools','/research','/recognition','/publications','/speaking','/wish','/publishing-partnerships','/latest','/my-aml','/site-map','/privacy','/terms']);
-  const key=p=>(p||'').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+  const key=p=>(p||'').replace(/\.html\/?$/,'').replace(/\/$/,'')||'/';
+  function linkEnglish(a){
+    try{
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(u.origin!==location.origin)return;
+      const path=key(u.pathname);
+      return links[path+u.hash]||links[path];
+    }catch(_){}
+  }
   function annotate(){
     const path=key(location.pathname);
-    if(!publicPages.has(path)&&!/^\/articles\/[a-z0-9-]+$/.test(path)&&!/^\/[a-z0-9-]+-(?:learning|self-study)$/.test(path))return;
+    if(!publicPages.has(path)&&!/^\/(?:articles|comics|star-ocean-news)\/[a-z0-9-]+$/.test(path)&&!/^\/[a-z0-9-]+-(?:learning|self-study)$/.test(path))return;
     if(document.querySelector('meta[name="robots"][content*="noindex"]'))return;
     const style=document.createElement('style');style.id='aml-bilingual-nav-style';
     if(!document.getElementById(style.id)){
       style.textContent=`
-      .aml-nav-caption{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:middle;gap:3px;line-height:1.15}
-      .aml-nav-caption small{font-size:.7rem;font-weight:500;line-height:1.15;letter-spacing:.015em;text-transform:none;color:inherit}
+      .aml-nav-caption{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:middle;gap:3px;line-height:1.2;max-width:100%;min-width:0}
+      .aml-nav-caption small{font-size:.7rem;font-weight:500;line-height:1.2;letter-spacing:.015em;text-transform:none;color:inherit}
       .aml-nav-group summary .aml-nav-caption{gap:3px;align-items:center}
-      .aml-nav-panel a .aml-nav-caption{white-space:normal;overflow-wrap:anywhere}
+      .aml-nav-panel a .aml-nav-caption,.aml-mobile-menu a .aml-nav-caption,.aml-footer-group .aml-nav-caption{white-space:normal;overflow-wrap:anywhere}
       .aml-nav-panel a .aml-nav-caption small{font-size:.76rem}
       .aml-mobile-menu .aml-mobile-label .aml-nav-caption{flex-direction:row;align-items:baseline;gap:7px;flex-wrap:wrap}
-      .aml-mobile-menu .aml-nav-caption small{font-size:.76rem}
+      .aml-mobile-menu .aml-nav-caption small,.aml-footer-group .aml-nav-caption small{font-size:.76rem}
+      .aml-desktop-links .aml-nav-panel{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto}
+      .aml-footer-group h3 .aml-nav-caption,.aml-footer-group h4 .aml-nav-caption{gap:3px}
       `;
       document.head.append(style);
     }
     function add(el,en){
-      if(!en||el.querySelector('.aml-nav-caption'))return;
+      if(!en||el.querySelector('.aml-nav-caption,[lang="en"]'))return;
       const label=(el.textContent||'').trim();
+      if(!/[\u3400-\u9fff]/.test(label)||label.toLowerCase().includes(en.toLowerCase()))return;
       const group=document.createElement('span');group.className='aml-nav-caption';
-      const zh=document.createElement('span');zh.textContent=label;
+      const zh=document.createElement('span');
+      // Keep any original inline icons, text or accessibility markup.
+      while(el.firstChild)zh.appendChild(el.firstChild);
       const english=document.createElement('small');english.lang='en';english.textContent=en;
-      group.append(zh,english);el.replaceChildren(group);
+      group.append(zh,english);el.append(group);
     }
-    document.querySelectorAll('.aml-desktop-links .aml-nav-group > summary,.aml-mobile-menu .aml-mobile-label').forEach(el=>add(el,sections[el.textContent.trim()]));
-    document.querySelectorAll('.aml-nav-panel a[href],.aml-mobile-menu a[href]').forEach(a=>add(a,links[key(a.getAttribute('href'))]));
+    document.querySelectorAll('.aml-desktop-links .aml-nav-group > summary,.aml-mobile-menu .aml-mobile-label,.aml-footer-group h3,.aml-footer-group h4').forEach(el=>add(el,sections[el.textContent.trim()]));
+    document.querySelectorAll('.aml-desktop-links a[href],.aml-mobile-menu a[href],.aml-footer-links a[href]').forEach(a=>add(a,linkEnglish(a)));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(annotate),{once:true});
   else requestAnimationFrame(annotate);
