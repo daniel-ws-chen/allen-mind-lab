@@ -495,26 +495,21 @@
 <header class="aml-analytics-header"><div><h2 id="garden-analytics-title">花園數據觀測站</h2><p class="aml-analytics-subtitle">AML Garden Analytics</p></div><p data-state role="status" aria-live="polite">正在取得統計…</p></header>
 <div class="aml-analytics-kpis" data-cards>
 <div><span>累計網站瀏覽</span><strong data-kpi="total">—</strong><small>次</small></div>
-<div><span>累計文章點閱</span><strong data-kpi="articleViews">—</strong><small>次</small></div>
 <div><span>今日網站瀏覽</span><strong data-kpi="todayTotal">—</strong><small>次</small></div>
-<div><span>知識文章（含日誌）</span><strong data-kpi="articleCount">—</strong><small>篇</small></div>
-<div><span>原創漫畫</span><strong data-kpi="comicCount">—</strong><small>篇</small></div>
-<div><span>累計漫畫瀏覽</span><strong data-kpi="comicViews">—</strong><small>次</small></div>
 </div>
 <details class="aml-analytics-expansion"><summary>探索閱讀趨勢、各館藏與人氣作品</summary>
 <div class="aml-analytics-filters">
 <label>統計期間 <select data-period><option value="today">今日</option><option value="week">近7日</option><option value="30days" selected>近30日</option><option value="month">本月</option><option value="year">今年</option><option value="all">累計</option></select></label>
-<label>趨勢與文章排行 <select data-hall><option value="all">全站／全部館藏</option></select></label>
+<label>館藏分類 <select data-hall><option value="all">全站／全部館藏</option></select></label>
 </div>
 <div class="aml-analytics-period-kpis">
 <div><span data-period-label>選定期間瀏覽</span><strong data-period-total>—</strong></div>
-<div><span>全站文章瀏覽占比</span><strong data-share>—</strong></div>
+<div><span data-share-label>作品瀏覽占全站比例</span><strong data-share>—</strong></div>
 </div>
 <div class="aml-analytics-grid">
 <div class="aml-analytics-panel aml-analytics-panel--wide"><h3>瀏覽趨勢</h3><div data-legend class="aml-analytics-legend"></div><div data-trend></div></div>
-<div class="aml-analytics-panel"><h3>各館藏閱讀熱度</h3><label>比較方式 <select data-hall-metric><option value="views">總點閱量</option><option value="average">每篇平均點閱量</option></select></label><p>比較全部館藏；跨館文章各館均列計。航行日誌含動漫館，各篇只計一次有效瀏覽；其餘館別與人氣文章排行仍按文章計算；人氣漫畫另列。平均值以目前館藏篇數計算，未校正上架時間。</p><div data-halls></div></div>
-<div class="aml-analytics-panel"><h3>人氣文章 TOP 10</h3><p data-rank-context>選定期間 · 全部館藏</p><ol class="aml-analytics-rank" data-rank></ol></div>
-<div class="aml-analytics-panel aml-analytics-panel--wide"><h3>人氣漫畫 TOP 10</h3><p data-comic-rank-context>選定期間 · 全部漫畫</p><ol class="aml-analytics-rank" data-comic-rank></ol><p>漫畫瀏覽獨立列計，已包含於全站瀏覽及航行日誌館藏熱度，不重複加總。</p></div>
+<div class="aml-analytics-panel"><h3>各館藏閱讀熱度</h3><label>比較方式 <select data-hall-metric><option value="views">總點閱量</option><option value="average">每篇平均點閱量</option></select></label><p>跨館文章各館均列計；航行日誌含動漫，新聞只計全文，不含新聞台入口。館藏熱度不可直接加總；平均值未校正上架時間。</p><div data-halls></div></div>
+<div class="aml-analytics-panel"><h3>人氣作品 TOP 10</h3><p data-rank-context>選定期間 · 全部館藏</p><ol class="aml-analytics-rank" data-rank></ol></div>
 </div>
 <p class="aml-analytics-note">本統計為公開納入頁面的有效瀏覽次數，不是獨立訪客人數。相同瀏覽器、相同頁面30分鐘內避免重複計數；排除私密頁面、已知機器人及拒絕統計的瀏覽器。不保存識別碼、原始IP或個別瀏覽歷程於統計資料庫。</p>
 <button type="button" data-optout aria-pressed="false">不將此瀏覽器納入統計</button>

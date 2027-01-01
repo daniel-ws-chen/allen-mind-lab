@@ -12,17 +12,21 @@ const manifest={articles:[{articlePath:'/articles/a.html',title:'測試文章',d
 const registry={publicRecords:[{kind:'comic',url:'/comics/01-noon-nap.html',title:'說好今天要午睡'},{kind:'comic',url:'/comics/02-dream-coloring.html',title:'夢中的花園著色畫'}]};
 const dir=mkdtempSync(join(tmpdir(),'aml-analytics-'));
 try{
-  mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'comics'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
+  mkdirSync(join(dir,'data'));mkdirSync(join(dir,'articles'));mkdirSync(join(dir,'comics'));mkdirSync(join(dir,'news'));mkdirSync(join(dir,'secret-garden/captains-chamber'),{recursive:true});
   const html='<html><head></head><body>example</body></html>';
   for(const p of ['index.html','articles/a.html','articles/captains-log-001.html','comics/01-noon-nap.html','comics/02-dream-coloring.html','comics.html','secret-garden/captains-chamber/index.html'])writeFileSync(join(dir,p),html);
-  writeFileSync(join(dir,'sitemap.xml'),'<loc>https://allenmindlab.com/</loc><loc>https://allenmindlab.com/comics/01-noon-nap</loc><loc>https://allenmindlab.com/comics/02-dream-coloring</loc><loc>https://allenmindlab.com/comics</loc><loc>https://allenmindlab.com/secret-garden/captains-chamber/</loc>');
+  writeFileSync(join(dir,'news/001-test.html'),'<html><head><title>新聞測試｜SONN 星海新聞台</title></head><body>news</body></html>');
+  writeFileSync(join(dir,'star-ocean-news.html'),html);
+  writeFileSync(join(dir,'sitemap.xml'),'<loc>https://allenmindlab.com/</loc><loc>https://allenmindlab.com/comics/01-noon-nap</loc><loc>https://allenmindlab.com/comics/02-dream-coloring</loc><loc>https://allenmindlab.com/comics</loc><loc>https://allenmindlab.com/news/001-test</loc><loc>https://allenmindlab.com/star-ocean-news</loc><loc>https://allenmindlab.com/secret-garden/captains-chamber/</loc>');
   writeFileSync(join(dir,'data/articles-manifest.json'),JSON.stringify(manifest));
-  assert.deepEqual(buildAnalytics(dir),{pages:6,articles:2});
+  assert.deepEqual(buildAnalytics(dir),{pages:8,articles:2});
   assert.match(readFileSync(join(dir,'articles/a.html'),'utf8'),/data-aml-analytics-path="\/articles\/a"/);
   assert.equal(readFileSync(join(dir,'secret-garden/captains-chamber/index.html'),'utf8'),html);
   const pages=JSON.parse(readFileSync(join(dir,'data/analytics-pages.json'),'utf8'));
+  const newsTitles=JSON.parse(readFileSync(join(dir,'data/analytics-news-titles.json'),'utf8'));
+  assert.equal(newsTitles['/news/001-test'],'新聞測試');
   const env={ANALYTICS_DB:{prepare:prep,batch:async q=>{db.exec('BEGIN');try{for(const x of q)await x.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}},
-    ANALYTICS_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('articles-manifest')?manifest:new URL(req.url).pathname.includes('catalog-registry')?registry:pages)}};
+    ANALYTICS_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async req=>Response.json(new URL(req.url).pathname.includes('articles-manifest')?manifest:new URL(req.url).pathname.includes('catalog-registry')?registry:new URL(req.url).pathname.includes('analytics-news-titles')?newsTitles:pages)}};
   const req=(endpoint, init)=>new Request('https://allenmindlab.com/api/garden-analytics/'+endpoint,init);
   const post=(path,headers={})=>req('view',{method:'POST',headers:{Origin:'https://allenmindlab.com','Sec-Fetch-Site':'same-origin','Content-Type':'application/json','User-Agent':'Mozilla/5.0','CF-Connecting-IP':'192.0.2.1',...headers},body:JSON.stringify({path})});
   assert.equal(taipeiDay(new Date('2026-12-27T16:00:00Z')),'2026-12-28');
@@ -70,6 +74,16 @@ try{
   assert.equal(combined.halls.find(h=>h.id==='captains-log').views,3);assert.equal(combined.trend.at(-1).halls['captains-log'],3);
   assert.equal(combined.comicViews,2);assert.equal(combined.comicCount,2);assert.equal(combined.comicRankings.length,2);
   assert.equal(combined.rankings.length,2);assert.ok(combined.rankings.every(a=>a.path.startsWith('/articles/')));
+  assert.equal((await handleAnalytics(post('/news/001-test'),env)).status,200);
+  assert.equal((await handleAnalytics(post('/star-ocean-news'),env)).status,200);
+  const afterNews=await (await handleAnalytics(req('summary?period=all'),env)).json();
+  assert.equal(afterNews.total,9);assert.equal(afterNews.articleViews,3);assert.equal(afterNews.comicViews,2);
+  assert.equal(afterNews.newsCount,1);assert.equal(afterNews.newsViews,1);
+  assert.deepEqual(afterNews.newsRankings,[{path:'/news/001-test',title:'新聞測試',views:1}]);
+  assert.equal(afterNews.halls.find(h=>h.id==='news').views,1);assert.equal(afterNews.trend.at(-1).halls.news,1);
+  assert.equal(afterNews.trend.at(-1).halls['works-comic'],2);
+  assert.deepEqual(await (await handleAnalytics(req('count?path=%2Fnews%2F001-test'),env)).json(),{ok:true,views:1});
+  assert.equal((await handleAnalytics(req('count?path=%2Fnews%2Fmissing'),env)).status,404);
   assert.equal((await handleAnalytics(req('summary?period=invalid'),env)).status,400);
   assert.deepEqual(db.prepare('PRAGMA table_info(analytics_daily)').all().map(r=>r.name),['day','path','kind','views']);
   console.log('PASS: public allowlist, private exclusion, date boundary, API aggregation, cross-hall totals, bot/GPC/origin/rate-limit filtering, no identity columns, missing binding fallback');

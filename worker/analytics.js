@@ -10,6 +10,7 @@ export function periodStart(period,day) {
   if(period==='year') return day.slice(0,4)+'-01-01';
   return '0000-01-01';
 }
+const isNews=path=>/^\/news\/[a-z0-9-]+$/.test(path);
 const validPeriod = new Set(['today','week','30days','month','year','all']);
 const bot = /bot|crawler|spider|headless|preview|slurp|curl|wget|python|facebookexternalhit/i;
 async function assetJson(env,url,path) {
@@ -56,7 +57,7 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
     if(endpoint==='count') {
       const path=url.searchParams.get('path')||'';
       const pages=await assetJson(env,url,'/data/analytics-pages.json');
-      if(pages[path]!=='article' && !(pages[path]==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path))) return json({ok:false},404);
+      if(pages[path]!=='article' && !(pages[path]==='page'&&(/^\/comics\/[a-z0-9-]+$/.test(path)||isNews(path)))) return json({ok:false},404);
       const row=await db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE path=?').bind(path).first();
       return json({ok:true,views:Number(row.views)});
     }
@@ -64,21 +65,24 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       const period=url.searchParams.get('period')||'month';
       if(!validPeriod.has(period)) return json({ok:false},400);
       const start=periodStart(period,day);
-      const [manifest,pages,first,counts,trend,today,registry]=await Promise.all([
+      const [manifest,pages,first,counts,trend,today,registry,newsTitles]=await Promise.all([
         assetJson(env,url,'/data/articles-manifest.json'),
         assetJson(env,url,'/data/analytics-pages.json'),
         db.prepare("SELECT value FROM analytics_metadata WHERE key='first_day'").first(),
         db.prepare('SELECT path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY path,kind').bind(start,day).all(),
         db.prepare("SELECT "+(period==='all'||period==='year'?'substr(day,1,7)':'day')+" AS bucket, path, kind, SUM(views) AS views FROM analytics_daily WHERE day>=? AND day<=? GROUP BY bucket,path,kind ORDER BY bucket").bind(start,day).all(),
         db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM analytics_daily WHERE day=?').bind(day).first(),
-        assetJson(env,url,'/data/catalog-registry.json').catch(()=>null)
+        assetJson(env,url,'/data/catalog-registry.json').catch(()=>null),
+        assetJson(env,url,'/data/analytics-news-titles.json').catch(()=>({}))
       ]);
       const articles=new Map(manifest.articles.map(a=>[a.articlePath.replace(/\.html$/,''),a]));
       const comicPaths=new Set(Object.entries(pages).filter(([path,kind])=>kind==='page'&&/^\/comics\/[a-z0-9-]+$/.test(path)).map(([path])=>path));
       const comicTitles=new Map((Array.isArray(registry?.publicRecords)?registry.publicRecords:[]).filter(r=>r.kind==='comic'&&typeof r.url==='string'&&typeof r.title==='string').map(r=>[r.url.replace(/\.html$/,''),r.title]));
-      let total=0, articleViews=0, comicViews=0;
-      const comicRankings=[];
+      const newsPaths=new Set(Object.entries(pages).filter(([path,kind])=>kind==='page'&&isNews(path)).map(([path])=>path));
+      let total=0, articleViews=0, comicViews=0, newsViews=0;
+      const comicRankings=[],newsRankings=[];
       const rankings=[], halls=Object.fromEntries(Object.entries(manifest.halls).map(([id,name])=>[id,{id,name,views:0,articleCount:manifest.articles.filter(a=>a.domains.includes(id)).length}]));
+      halls.news={id:'news',name:'星海新聞台',views:0,articleCount:newsPaths.size};
       const fleet=halls['captains-log'];
       if(fleet){fleet.name+='（含動漫）';fleet.comicCount=comicPaths.size;fleet.itemCount=fleet.articleCount+fleet.comicCount;}
       for(const {path,kind,views} of counts.results) {
@@ -88,6 +92,10 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
             const n=Number(views);comicViews+=n;
             if(fleet)fleet.views+=n;
             comicRankings.push({path,title:comicTitles.get(path)||path.split('/').pop(),views:n});
+          }
+          if(kind==='page'&&newsPaths.has(path)){
+            const n=Number(views);newsViews+=n;halls.news.views+=n;
+            newsRankings.push({path,title:typeof newsTitles?.[path]==='string'?newsTitles[path]:path.split('/').pop(),views:n});
           }
           continue;
         }
@@ -101,7 +109,11 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       for(const {bucket,path,kind,views} of trend.results) {
         const row=buckets.get(bucket)||{bucket,total:0,articles:0,halls:{}};
         row.total+=Number(views); if(kind==='article') {row.articles+=Number(views); for(const id of articles.get(path)?.domains||[]) row.halls[id]=(row.halls[id]||0)+Number(views);}
-        if(fleet&&kind==='page'&&comicPaths.has(path))row.halls['captains-log']=(row.halls['captains-log']||0)+Number(views);
+        if(kind==='page'&&comicPaths.has(path)){
+          row.halls['works-comic']=(row.halls['works-comic']||0)+Number(views);
+          if(fleet)row.halls['captains-log']=(row.halls['captains-log']||0)+Number(views);
+        }
+        if(kind==='page'&&newsPaths.has(path))row.halls.news=(row.halls.news||0)+Number(views);
         buckets.set(bucket,row);
       }
       // Fill data gaps after first observed day only, so zero days are not visually compressed.
@@ -114,8 +126,9 @@ export async function handleAnalytics(request,env,url=new URL(request.url)) {
       }
       rankings.sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
       comicRankings.sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
+      newsRankings.sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
       return json({ok:true,period,day,firstDay:first?.value||null,total,articleViews,otherViews:total-articleViews,
-        todayTotal:Number(today.views),articleCount:manifest.articles.length,comicCount:comicPaths.size,comicViews,comicRankings,halls:Object.values(halls),rankings,trend:[...buckets.values()].sort((a,b)=>a.bucket.localeCompare(b.bucket))});
+        todayTotal:Number(today.views),articleCount:manifest.articles.length,comicCount:comicPaths.size,comicViews,comicRankings,newsCount:newsPaths.size,newsViews,newsRankings,halls:Object.values(halls),rankings,trend:[...buckets.values()].sort((a,b)=>a.bucket.localeCompare(b.bucket))});
     }
     return json({ok:false},404);
   } catch (_) {return json({ok:false,status:'unavailable'},503);}
