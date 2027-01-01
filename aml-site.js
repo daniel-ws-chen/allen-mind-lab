@@ -112,14 +112,14 @@ const loadAmlArticleManifest = (() => {
       .aml-nav-group[data-aml-study-nav] .aml-nav-panel .aml-study-subnav--pbs::before,.aml-nav-group[data-aml-selfstudy-nav] .aml-nav-panel .aml-study-subnav--pbs::before{background:#8bf2c6;box-shadow:0 0 13px rgba(139,242,198,.42)}\n      .aml-nav-group[data-aml-study-nav] .aml-nav-panel .aml-study-subnav--disability::before,.aml-nav-group[data-aml-selfstudy-nav] .aml-nav-panel .aml-study-subnav--disability::before{background:#d7a84f;box-shadow:0 0 13px rgba(215,168,79,.36)}
       .aml-nav-group .aml-nav-panel a:hover,.aml-nav-group .aml-nav-panel a:focus-visible{background:linear-gradient(90deg,rgba(215,168,79,.08),rgba(111,103,255,.04));outline:none}
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel{min-width:270px}
-      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--overview{font-weight:800;color:#173d63;padding-top:.9rem;padding-bottom:.85rem}
+      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--overview{font-weight:800;padding-top:.9rem;padding-bottom:.85rem}
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--overview::before{background:#315d8b;box-shadow:0 0 10px rgba(49,93,139,.28)}
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--core-start,
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--notes,
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--library{border-top:1px solid rgba(15,23,42,.10);margin-top:.22rem;padding-top:.82rem}
       .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--notes::before{background:#9a6d9f;box-shadow:0 0 10px rgba(154,109,159,.28)}
-      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--library{font-weight:750;color:#173d63}
-      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--library::before{content:"⌕";width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:.95rem;font-weight:900;line-height:1;color:#315d8b}
+      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--library{font-weight:750}
+      .aml-nav-group[data-aml-collection-nav] .aml-nav-panel a.aml-collection-entry--library::before{content:"⌕";width:auto;height:auto;border-radius:0;background:none;box-shadow:none;font-size:.95rem;font-weight:900;line-height:1;color:inherit}
 
       /* AML inner-page hero normalization — keep homepage and article detail pages unchanged. */
       body.aml-inner-compact-hero .hero,
