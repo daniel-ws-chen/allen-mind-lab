@@ -589,6 +589,16 @@
       "id": "ART-0136",
       "aliases": [],
       "legacyNumber": 136
+    },
+    "lighting-lamps-life-wisdom": {
+      "id": "ART-0137",
+      "aliases": [],
+      "legacyNumber": 137
+    },
+    "ai-token-cognitive-freedom": {
+      "id": "ART-0138",
+      "aliases": [],
+      "legacyNumber": 138
     }
   },
   "publicRecords": [

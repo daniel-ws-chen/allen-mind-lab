@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
 <channel>
+    <item><title>本來無一事，何必耗 Token</title><link>https://allenmindlab.com/articles/ai-token-cognitive-freedom</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-token-cognitive-freedom</guid><pubDate>Sat, 02 Jan 2027 18:00:00 +0800</pubDate><description>借 AI 之鏡，觀自身之心。從 Token、推理模式與心理內耗出發，提出認知資源適配原則，結合後設認知與東方哲思，探索適切思考、適時放下與自在生活的智慧。</description></item>
     <item><title>點燈，不一定要搶頭香</title><link>https://allenmindlab.com/articles/lighting-lamps-life-wisdom</link><guid isPermaLink="true">https://allenmindlab.com/articles/lighting-lamps-life-wisdom</guid><pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate><description>從新年點燈談人生的時間配置與選擇智慧。</description></item>
     <item><title>當少子化遇見 AI：從教師荒走向社區型學習組織</title><link>https://allenmindlab.com/articles/ai-declining-birthrate-community-learning</link><guid isPermaLink="true">https://allenmindlab.com/articles/ai-declining-birthrate-community-learning</guid><pubDate>Thu, 31 Dec 2026 11:15:00 GMT</pubDate><description>少子化與 AI 正重新形塑教育體系。本文提出社區型學習組織（CBLO），以多元支持、彈性時間、社會學習及同儕互動為核心，探索兼顧全人發展、融合教育及家庭福祉的教育轉型模式。</description></item>
     <item>
@@ -85,7 +86,7 @@
 <link>https://allenmindlab.com/</link>
 <description>Allen Mind Lab｜Notes from the Lab</description>
 <language>zh-TW</language>
-<lastBuildDate>Tue, 29 Dec 2026 13:45:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 18:00:00 +0800</lastBuildDate>
 <item><title>歷經 25 天的網站閉關修練，無障礙標章 GET！</title><link>https://allenmindlab.com/articles/aml-accessibility-25-days</link><guid isPermaLink="true">https://allenmindlab.com/articles/aml-accessibility-25-days</guid><pubDate>Fri, 30 Oct 2026 16:00:00 GMT</pubDate><description>歷經 25 天的網站閉關修練，AML 正式取得無障礙網站 A 級標章。這段反覆檢測與修正的歷程，也重新提醒我們：網站能看見，不代表每個人都能使用。</description></item>
 <item><title>局部的成功，有時候正是整體困境的開始</title><link>https://allenmindlab.com/articles/local-success-overall-dilemma</link><guid isPermaLink="true">https://allenmindlab.com/articles/local-success-overall-dilemma</guid><pubDate>Wed, 14 Oct 2026 07:00:00 GMT</pubDate><description>從利害關係人管理、整合順序與路徑依賴，探討階段性成功如何影響改革的整體目標。</description></item>
 <item><title>看得見的效率，與看不見的成本</title><link>https://allenmindlab.com/articles/visible-efficiency-hidden-costs</link><guid isPermaLink="true">https://allenmindlab.com/articles/visible-efficiency-hidden-costs</guid><pubDate>Wed, 14 Oct 2026 04:00:00 GMT</pubDate><description>從虛構企業情境，重新思考數位管理、隱形工作成本與組織整體效率。</description></item>

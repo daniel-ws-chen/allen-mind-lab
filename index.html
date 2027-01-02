@@ -1339,6 +1339,10 @@ document.addEventListener('error',event=>{
 @media(max-width:820px){.aml-latest-home{padding:18px 4vw 48px}.aml-latest-home__head{align-items:start;flex-direction:column}.aml-latest-home__grid{grid-template-columns:1fr}}
 </style>
 <style id="aml-reading-layout">
+.aml-latest-home__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aml-latest-home__grid>.aml-latest-card:first-child{grid-column:1/-1}
+.aml-latest-home__grid>.aml-latest-card:first-child img{aspect-ratio:auto;object-fit:contain}
+@media(max-width:820px){.aml-latest-home__grid{grid-template-columns:1fr}.aml-latest-home__grid>.aml-latest-card:first-child{display:flex;padding:0 16px 16px;gap:8px}.aml-latest-home__grid>.aml-latest-card:first-child img{width:calc(100% + 32px);margin:0 -16px 6px;border-radius:0}}
 /* Home reading sections: use existing article art without cropping poster text. */
 .aml-latest-home,#featured-reading{max-width:none;padding:48px 5vw 52px}
 .aml-latest-home__head,.aml-latest-home__grid,#featured-reading .container{width:100%;max-width:1120px;margin-inline:auto;padding:0}
@@ -1588,14 +1592,13 @@ document.addEventListener('error',event=>{
 
 <section class="aml-latest-home" aria-labelledby="amlLatestTitle">
   <div class="aml-latest-home__head">
-    <div><div class="eyebrow">LATEST FROM AML</div><h2 id="amlLatestTitle">最新文章</h2><p><span id="aml-home-article-count" style="display:inline-block;color:#455e60" data-aml-count="total" data-aml-count-template="全站收錄 {count} 篇文章">全站收錄 137 篇文章</span></p></div>
+    <div><div class="eyebrow">LATEST FROM AML</div><h2 id="amlLatestTitle">最新文章</h2><p><span id="aml-home-article-count" style="display:inline-block;color:#455e60" data-aml-count="total" data-aml-count-template="全站收錄 {count} 篇文章">全站收錄 138 篇文章</span></p></div>
     <div class="aml-latest-links"><a class="aml-latest-home__all" href="/captains-log.html">AML 航行日誌 →</a><a class="aml-latest-home__all" href="/latest.html">更多最新文章 →</a></div>
   </div>
   <div class="aml-latest-home__grid" id="amlLatestGrid">
+<a class="aml-latest-card" href="/articles/ai-token-cognitive-freedom.html"><img src="/images/articles/aml-138-token-freedom.webp" loading="lazy" decoding="async" alt="本來無一事，何必耗 Token：大安修行風格的橫式海報，呈現觀自在的生命哲思"><small>2027.01.02 · Mind &amp; Well-being</small><strong>本來無一事，何必耗 Token</strong><span>借 AI 之鏡，觀自身之心。從 Token、推理模式與心理內耗出發，提出認知資源適配原則，結合後設認知與東方哲思，探索適切思考、適時放下與自在生活的智慧。</span><b>閱讀文章 →</b></a>
 <a class="aml-latest-card" href="/articles/lighting-lamps-life-wisdom.html"><img src="/images/articles/lighting-lamps-life-wisdom-hero.png" loading="lazy" decoding="async" alt="點燈，不一定要搶頭香：道家修行風格燈火海報"><small>2027.01.01 · AML Notes</small><strong>點燈，不一定要搶頭香</strong><span>從新年點燈談人生的時間配置與選擇智慧，點亮外在的燈，也點亮內在的心。</span><b>閱讀文章 →</b></a>
 <a class="aml-latest-card" href="/articles/ai-declining-birthrate-community-learning.html"><img src="/images/articles/aml-136-cblo.webp" loading="lazy" decoding="async" alt="當少子化遇見 AI：AI 與社區共創未來教育，孩子在多元支持、彈性時間、社會學習與同儕互動中共同成長。"><small>2026.12.31 · Education × AI × Practice</small><strong>當少子化遇見 AI：從教師荒走向社區型學習組織</strong><span>少子化與 AI 正重新形塑教育體系。本文提出社區型學習組織（CBLO），以多元支持、彈性時間、社會學習及同儕互動為核心，探索兼顧全人發展、融合教育及家庭福祉的教育轉型模式。</span><b>閱讀文章 →</b></a>
-<a class="aml-latest-card" href="/articles/mentally-healthy-workplace.html"><img src="/images/articles/mentally-healthy-workplace-hero.webp" loading="lazy" decoding="async" alt="共創心理健康職場：明亮溫暖的工作環境，象徵信任、支持與共同成長。"><small>2026.12.30 · Management &amp; Leadership × Mind &amp; Well-being × OT &amp; Human Occupation</small><strong>營造有助於員工心理健康的職場環境：領導統御、個別化支持與組織效能的平衡</strong><span>工作必須完成，員工健康也必須受到重視。本文結合管理學與職能治療，提出領導統御四維平衡模式，探討如何透過個別化支持、心理安全感、公平正義及因才適任，營造兼顧員工福祉與組織效能的健康職場。</span><b>閱讀文章 →</b></a>
-<a class="aml-latest-card" href="/articles/workplace-movement-breaks.html"><img src="/images/articles/workplace-movement-breaks-hero.webp" loading="lazy" decoding="async" alt="臺灣與捷克國旗交流主視覺，辦公室員工選擇短暫活動，提醒不是規定。"><small>2026.12.29 · Mind &amp; Well-being × OT &amp; Human Occupation</small><strong>提醒不是規定：從個人自律走向友善的職場健康文化</strong><span>捷克 Adam Hron 與 Allen Mind Lab 的首次正式跨國來稿交流，從久坐研究、短暫活動與職場自主性出發，探討如何透過組織支持、可近性及人本設計，讓活動休息自然融入工作日常。</span><b>閱讀文章 →</b></a>
 </div>
   <p id="amlLatestNotice" class="aml-latest-home__status" role="status" hidden>目前顯示上次更新的文章。<a href="/library.html">瀏覽完整館藏 →</a></p>
   <noscript><a href="/library.html">瀏覽完整館藏 →</a></noscript>

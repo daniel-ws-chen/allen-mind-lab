@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "Allen Mind Lab",
-  "generatedAt": "2027-01-01T00:00:00+08:00",
+  "generatedAt": "2027-01-02T18:00:00+08:00",
   "sourceOfTruth": "/data/articles-manifest.json",
   "halls": {
     "ot": "職能治療與人類職能",
@@ -14,9 +14,9 @@
     "captains-log": "AML 航行日誌"
   },
   "counts": {
-    "total": 137,
+    "total": 138,
     "ot": 43,
-    "mind": 23,
+    "mind": 24,
     "pbs": 30,
     "education": 32,
     "management": 57,
@@ -119,6 +119,51 @@
   },
   "articles": [
     {
+      "slug": "ai-token-cognitive-freedom",
+      "title": "本來無一事，何必耗 Token",
+      "summary": "借 AI 之鏡，觀自身之心。從 Token、推理模式與心理內耗出發，提出認知資源適配原則，結合後設認知與東方哲思，探索適切思考、適時放下與自在生活的智慧。",
+      "date": "2027-01-02",
+      "domains": [
+        "mind"
+      ],
+      "primaryDomain": "mind",
+      "crossDomains": [],
+      "tag": "Mind & Well-being",
+      "cardMeta": "2027.01.02 · Mind & Well-being",
+      "keywords": [
+        "第138篇",
+        "AI",
+        "Token",
+        "後設認知",
+        "認知資源",
+        "心理內耗",
+        "反芻思考",
+        "CRMP",
+        "修行",
+        "觀自在"
+      ],
+      "articlePath": "/articles/ai-token-cognitive-freedom.html",
+      "order": -138,
+      "canonical": "https://allenmindlab.com/articles/ai-token-cognitive-freedom",
+      "hero": "/images/articles/aml-138-token-freedom.webp",
+      "ogImage": "/images/articles/aml-138-token-freedom.jpg",
+      "series": [],
+      "featured": false,
+      "featuredRank": null,
+      "featuredMeta": null,
+      "navigation": [
+        {
+          "kind": "previous",
+          "label": "上一篇 ← 點燈，不一定要搶頭香",
+          "href": "/articles/lighting-lamps-life-wisdom.html"
+        }
+      ],
+      "readingPaths": [],
+      "isNote": false,
+      "author": "陳威勝 Allen Chen",
+      "englishTitle": "Why Waste Tokens on Nothing?"
+    },
+    {
       "slug": "lighting-lamps-life-wisdom",
       "title": "點燈，不一定要搶頭香",
       "summary": "每年點光明燈、文昌燈，總習慣搶在第一天排隊。今年換個思維，試著避開人潮，重新思考時間成本與生活品質。從點燈談管理智慧，也提醒自己，祈求外在光明之餘，莫忘點亮內在的心燈。",
@@ -156,6 +201,11 @@
           "kind": "previous",
           "label": "上一篇 ← 少子化與 AI 雙趨勢：社區型學習組織",
           "href": "/articles/ai-declining-birthrate-community-learning.html"
+        },
+        {
+          "kind": "next",
+          "label": "下一篇 本來無一事，何必耗 Token →",
+          "href": "/articles/ai-token-cognitive-freedom.html"
         }
       ],
       "readingPaths": [],
